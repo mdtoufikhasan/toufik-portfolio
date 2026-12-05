@@ -2549,16 +2549,20 @@ function Footer({ navigate }) {
         </div>
       </footer>
 
-      <CircleButton
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Back to top"
-        className={`fixed right-6 bottom-6 w-12 h-12 z-[500] chamfer-top-right bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal font-extrabold text-lg transition-all duration-300 ${
+      <div
+        className={`fixed right-5 bottom-5 sm:right-6 sm:bottom-6 z-[500] transition-all duration-300 ${
           showTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
       >
-        ↑
-      </CircleButton>
+        <CircleButton
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          className="w-12 h-12 chamfer-top-right bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal font-extrabold text-lg"
+        >
+          ↑
+        </CircleButton>
+      </div>
     </>
   );
 }
