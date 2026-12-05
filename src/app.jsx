@@ -917,16 +917,15 @@ function HeroThreeCanvas() {
 
       let rafId = null;
       const clock = new THREE.Clock();
+      let lastRender = 0;
 
-      // Measure first frame render cost: if hardware-accelerated (< 28ms), run smooth 60fps loop.
-      // If running on a slow/software WebGL renderer, render a crisp static frame to keep main-thread TBT near 0ms.
-      const t0 = performance.now();
-      renderer.render(scene, camera);
-      const firstFrameMs = performance.now() - t0;
-
-      const animate = () => {
+      const animate = (now = 0) => {
         rafId = requestAnimationFrame(animate);
         if (!inView) return;
+        // Cap at ~60fps cleanly without starving the main thread
+        if (now - lastRender < 16) return;
+        lastRender = now;
+
         const t = clock.getElapsedTime();
         ringMat.uniforms.uTime.value = t;
 
@@ -947,9 +946,7 @@ function HeroThreeCanvas() {
         renderer.render(scene, camera);
       };
 
-      if (firstFrameMs < 28) {
-        animate();
-      }
+      animate();
 
       cleanupFn = () => {
         if (rafId) cancelAnimationFrame(rafId);
