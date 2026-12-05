@@ -1118,7 +1118,7 @@ function HomePage({ navigate }) {
 
             <div className="gsap-reveal">
               <div className="relative border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-black overflow-hidden aspect-[4/3.8] w-full mb-8">
-                <img src="public/assets/toufik-portrait.jpg" alt="Md Toufik Hasan Portrait" className="w-full h-full object-cover object-top" />
+                <img src="assets/toufik-portrait.jpg" alt="Md Toufik Hasan Portrait" className="w-full h-full object-cover object-top" />
               </div>
 
               <div className="space-y-4 text-base leading-[1.65] opacity-75 mb-8">
@@ -1712,7 +1712,7 @@ function AboutPage({ navigate }) {
               style={{ clipPath: 'polygon(40px 0, 100% 0, 100% 100%, 0 100%, 0 40px)' }}
             >
               <img
-                src="public/assets/toufik-portrait.jpg"
+                src="assets/toufik-portrait.jpg"
                 alt="Md Toufik Hasan Portrait"
                 className="w-full h-full object-cover object-top"
               />
