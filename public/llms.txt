@@ -1,0 +1,25 @@
+# TOUFIK — Md Toufik Hasan
+
+> Personal portfolio of Md Toufik Hasan (TOUFIK), a CMS Developer and Digital Marketing Specialist based in Dhaka, Bangladesh, serving clients globally.
+
+## Core Services
+- **WordPress Development**: Custom themes, Elementor, WooCommerce, ACF Pro, Core Web Vitals speed optimization.
+- **Shopify Stores**: Custom Liquid sections, D2C storefronts, subscription flows, conversion rate optimization (CRO).
+- **Wix & Squarespace**: Wix Studio, Squarespace brand websites, custom CSS/JS enhancements.
+- **Digital Marketing (SEO · AIO · GEO)**:
+  - **SEO**: Technical SEO, On-Page SEO, Local SEO, Site Architecture.
+  - **AIO (AI Optimization)**: Optimizing entities and content for Google AI Overviews and AI search engines.
+  - **GEO (Generative Engine Optimization)**: Structured Schema markup and citation strategies for ChatGPT, Claude, Perplexity, and Gemini.
+
+## Key Pages
+- Home: /
+- Project Archive (My Works): /#/works
+- About (Systems Manifesto): /#/about
+- Skills & Mastery: /#/skills
+- Contact (The Uplink): /#/contact
+
+## Contact
+- Email: mdtoufikhasan35@gmail.com
+- Phone / WhatsApp: +8801712548165
+- Location: Dhaka, Bangladesh (GMT+6)
+- GitHub: https://github.com/mdtoufikhasan

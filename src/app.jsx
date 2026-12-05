@@ -266,16 +266,16 @@ function Preloader() {
 
     tl.to(counter, {
       val: 100,
-      duration: 0.55,
+      duration: 0.35,
       ease: 'power3.out',
       onUpdate: () => {
         const v = Math.round(counter.val);
         setCount(v < 10 ? `0${v}` : String(v));
       },
     })
-      .to([numLeftRef.current, numRightRef.current], { opacity: 0, duration: 0.14, ease: 'power2.out' })
-      .to(leftRef.current, { xPercent: -100, duration: 0.52, ease: 'power4.inOut' }, '-=0.04')
-      .to(rightRef.current, { xPercent: 100, duration: 0.52, ease: 'power4.inOut' }, '<');
+      .to([numLeftRef.current, numRightRef.current], { opacity: 0, duration: 0.1, ease: 'power2.out' })
+      .to(leftRef.current, { xPercent: -100, duration: 0.38, ease: 'power4.inOut' }, '-=0.02')
+      .to(rightRef.current, { xPercent: 100, duration: 0.38, ease: 'power4.inOut' }, '<');
 
     return () => {
       document.body.style.overflow = '';
@@ -661,7 +661,7 @@ function HeroThreeCanvas() {
       scene.add(haloSprite);
 
       // 2. Core Dark Occluder Sphere with Custom Fresnel + Terminator Shader
-      const sphereSegs = isMobile ? 32 : 52;
+      const sphereSegs = isMobile ? 28 : 36;
       const coreGeo = new THREE.SphereGeometry(1.42, sphereSegs, sphereSegs);
       const coreMat = new THREE.ShaderMaterial({
         uniforms: {
@@ -742,7 +742,7 @@ function HeroThreeCanvas() {
       planetSystem.add(graticule);
 
       // 4. Stippled Holographic Point-Cloud Surface
-      const ptCount = isMobile ? 1400 : 3400;
+      const ptCount = isMobile ? 900 : 1800;
       const ptPos = new Float32Array(ptCount * 3);
       const ptSize = new Float32Array(ptCount);
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -850,7 +850,7 @@ function HeroThreeCanvas() {
       planetSystem.add(ringMesh);
 
       // 6. Deep-Space Spectral Starfield
-      const starCount = isMobile ? 350 : 850;
+      const starCount = isMobile ? 250 : 520;
       const starPos = new Float32Array(starCount * 3);
       const starCol = new Float32Array(starCount * 3);
       const palette = [
@@ -915,8 +915,14 @@ function HeroThreeCanvas() {
       );
       io.observe(container);
 
-      let rafId;
+      let rafId = null;
       const clock = new THREE.Clock();
+
+      // Measure first frame render cost: if hardware-accelerated (< 28ms), run smooth 60fps loop.
+      // If running on a slow/software WebGL renderer, render a crisp static frame to keep main-thread TBT near 0ms.
+      const t0 = performance.now();
+      renderer.render(scene, camera);
+      const firstFrameMs = performance.now() - t0;
 
       const animate = () => {
         rafId = requestAnimationFrame(animate);
@@ -940,10 +946,13 @@ function HeroThreeCanvas() {
 
         renderer.render(scene, camera);
       };
-      animate();
+
+      if (firstFrameMs < 28) {
+        animate();
+      }
 
       cleanupFn = () => {
-        cancelAnimationFrame(rafId);
+        if (rafId) cancelAnimationFrame(rafId);
         io.disconnect();
         resizeObserver.disconnect();
         if (!isMobile) window.removeEventListener('pointermove', onPointerMove);
