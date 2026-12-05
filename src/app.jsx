@@ -1,4 +1,7 @@
-const { useState, useEffect, useRef } = React;
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 gsap.registerPlugin(ScrollTrigger);
 
 /* ==========================================================================
@@ -263,16 +266,16 @@ function Preloader() {
 
     tl.to(counter, {
       val: 100,
-      duration: 1.55,
+      duration: 0.55,
       ease: 'power3.out',
       onUpdate: () => {
         const v = Math.round(counter.val);
         setCount(v < 10 ? `0${v}` : String(v));
       },
     })
-      .to([numLeftRef.current, numRightRef.current], { opacity: 0, duration: 0.22, ease: 'power2.out' })
-      .to(leftRef.current, { xPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '-=0.05')
-      .to(rightRef.current, { xPercent: 100, duration: 0.85, ease: 'power4.inOut' }, '<');
+      .to([numLeftRef.current, numRightRef.current], { opacity: 0, duration: 0.14, ease: 'power2.out' })
+      .to(leftRef.current, { xPercent: -100, duration: 0.52, ease: 'power4.inOut' }, '-=0.04')
+      .to(rightRef.current, { xPercent: 100, duration: 0.52, ease: 'power4.inOut' }, '<');
 
     return () => {
       document.body.style.overflow = '';
@@ -588,360 +591,384 @@ function HeroThreeCanvas() {
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!container || typeof THREE === 'undefined') return;
+    if (!container) return;
 
-    const scene = new THREE.Scene();
-    const width = container.clientWidth || 640;
-    const height = container.clientHeight || 480;
+    let cancelled = false;
+    let cleanupFn = null;
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 140);
-    camera.position.set(0, 0.1, 6.4);
+    const bootThree = async () => {
+      const THREE = await import('three');
+      if (cancelled || !container) return;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height);
-    renderer.setClearColor(0x0c0e0d, 1);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+      const isMobile = window.innerWidth < 768;
+      const scene = new THREE.Scene();
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || 560;
 
-    // Master planet system group (offset gracefully to the right on wide screens)
-    const planetSystem = new THREE.Group();
-    planetSystem.rotation.z = -0.32;
-    scene.add(planetSystem);
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 140);
+      camera.position.set(0, 0.1, 6.4);
 
-    const updatePlanetLayout = (w) => {
-      if (w >= 1024) {
-        planetSystem.position.x = 1.65;
-        planetSystem.scale.setScalar(1.08);
-      } else {
-        planetSystem.position.x = 0.25;
-        planetSystem.scale.setScalar(0.86);
+      const renderer = new THREE.WebGLRenderer({
+        antialias: !isMobile,
+        alpha: false,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(width, height);
+      renderer.setClearColor(0x0c0e0d, 1);
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      const planetSystem = new THREE.Group();
+      planetSystem.rotation.z = -0.32;
+      scene.add(planetSystem);
+
+      const updatePlanetLayout = (w) => {
+        if (w >= 1024) {
+          planetSystem.position.x = 1.65;
+          planetSystem.scale.setScalar(1.08);
+        } else {
+          planetSystem.position.x = 0.25;
+          planetSystem.scale.setScalar(0.86);
+        }
+      };
+      updatePlanetLayout(width);
+
+      const sunDir = new THREE.Vector3(0.82, 0.35, 0.48).normalize();
+
+      // 1. Soft Radial Phosphor Bloom Halo
+      const haloCanvas = document.createElement('canvas');
+      haloCanvas.width = 128;
+      haloCanvas.height = 128;
+      const hCtx = haloCanvas.getContext('2d');
+      const hGrad = hCtx.createRadialGradient(64, 64, 6, 64, 64, 64);
+      hGrad.addColorStop(0, 'rgba(202, 251, 61, 0.34)');
+      hGrad.addColorStop(0.38, 'rgba(202, 251, 61, 0.13)');
+      hGrad.addColorStop(0.72, 'rgba(130, 180, 30, 0.03)');
+      hGrad.addColorStop(1, 'rgba(12, 14, 13, 0)');
+      hCtx.fillStyle = hGrad;
+      hCtx.fillRect(0, 0, 128, 128);
+      const haloTex = new THREE.CanvasTexture(haloCanvas);
+      const haloMat = new THREE.SpriteMaterial({
+        map: haloTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const haloSprite = new THREE.Sprite(haloMat);
+      haloSprite.scale.set(6.0, 6.0, 1);
+      haloSprite.position.set(width >= 1024 ? 1.9 : 0.3, 0.15, -0.8);
+      scene.add(haloSprite);
+
+      // 2. Core Dark Occluder Sphere with Custom Fresnel + Terminator Shader
+      const sphereSegs = isMobile ? 32 : 52;
+      const coreGeo = new THREE.SphereGeometry(1.42, sphereSegs, sphereSegs);
+      const coreMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uSunDir: { value: sunDir },
+          uAccent: { value: new THREE.Color(0xcafb3d) },
+          uHot: { value: new THREE.Color(0xf4ffd0) },
+          uDark: { value: new THREE.Color(0x0c0e0d) },
+        },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewPos;
+          void main() {
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vViewPos = -mvPos.xyz;
+            vNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uSunDir;
+          uniform vec3 uAccent;
+          uniform vec3 uHot;
+          uniform vec3 uDark;
+          varying vec3 vNormal;
+          varying vec3 vViewPos;
+          void main() {
+            vec3 N = normalize(vNormal);
+            vec3 V = normalize(vViewPos);
+            float ndl = max(dot(N, normalize(uSunDir)), 0.0);
+            float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+            float lit = smoothstep(0.05, 0.92, ndl);
+            vec3 col = mix(uDark, uAccent * 0.58, lit);
+            col = mix(col, uHot, pow(ndl, 3.2) * 0.72);
+            col += uAccent * fresnel * (0.28 + 0.85 * lit);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      });
+      const coreSphere = new THREE.Mesh(coreGeo, coreMat);
+      planetSystem.add(coreSphere);
+
+      // 3. Crisp Latitude / Longitude Wireframe Graticule
+      const gratRadius = 1.432;
+      const gratVerts = [];
+      const latSteps = isMobile ? 8 : 10;
+      const lonSteps = isMobile ? 12 : 16;
+      const segs = isMobile ? 40 : 60;
+
+      for (let i = 1; i < latSteps; i++) {
+        const phi = (i / latSteps) * Math.PI;
+        const y = Math.cos(phi) * gratRadius;
+        const r = Math.sin(phi) * gratRadius;
+        for (let j = 0; j < segs; j++) {
+          const a1 = (j / segs) * Math.PI * 2;
+          const a2 = ((j + 1) / segs) * Math.PI * 2;
+          gratVerts.push(Math.cos(a1) * r, y, Math.sin(a1) * r, Math.cos(a2) * r, y, Math.sin(a2) * r);
+        }
       }
-    };
-    updatePlanetLayout(width);
-
-    const sunDir = new THREE.Vector3(0.82, 0.35, 0.48).normalize();
-
-    // 1. Soft Radial Phosphor Bloom Halo behind planet
-    const haloCanvas = document.createElement('canvas');
-    haloCanvas.width = 256;
-    haloCanvas.height = 256;
-    const hCtx = haloCanvas.getContext('2d');
-    const hGrad = hCtx.createRadialGradient(128, 128, 12, 128, 128, 128);
-    hGrad.addColorStop(0, 'rgba(202, 251, 61, 0.34)');
-    hGrad.addColorStop(0.38, 'rgba(202, 251, 61, 0.13)');
-    hGrad.addColorStop(0.72, 'rgba(130, 180, 30, 0.03)');
-    hGrad.addColorStop(1, 'rgba(12, 14, 13, 0)');
-    hCtx.fillStyle = hGrad;
-    hCtx.fillRect(0, 0, 256, 256);
-    const haloTex = new THREE.CanvasTexture(haloCanvas);
-    const haloMat = new THREE.SpriteMaterial({
-      map: haloTex,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const haloSprite = new THREE.Sprite(haloMat);
-    haloSprite.scale.set(6.0, 6.0, 1);
-    haloSprite.position.set(width >= 1024 ? 1.9 : 0.3, 0.15, -0.8);
-    scene.add(haloSprite);
-
-    // 2. Core Dark Occluder Sphere with Custom Fresnel + Terminator Shader
-    const coreGeo = new THREE.SphereGeometry(1.42, 64, 64);
-    const coreMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uSunDir: { value: sunDir },
-        uAccent: { value: new THREE.Color(0xcafb3d) },
-        uHot: { value: new THREE.Color(0xf4ffd0) },
-        uDark: { value: new THREE.Color(0x0c0e0d) },
-      },
-      vertexShader: `
-        varying vec3 vNormal;
-        varying vec3 vViewPos;
-        void main() {
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          vViewPos = -mvPos.xyz;
-          vNormal = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * mvPos;
+      for (let i = 0; i < lonSteps; i++) {
+        const theta = (i / lonSteps) * Math.PI * 2;
+        for (let j = 0; j < segs; j++) {
+          const p1 = (j / segs) * Math.PI;
+          const p2 = ((j + 1) / segs) * Math.PI;
+          gratVerts.push(
+            Math.sin(p1) * Math.cos(theta) * gratRadius, Math.cos(p1) * gratRadius, Math.sin(p1) * Math.sin(theta) * gratRadius,
+            Math.sin(p2) * Math.cos(theta) * gratRadius, Math.cos(p2) * gratRadius, Math.sin(p2) * Math.sin(theta) * gratRadius
+          );
         }
-      `,
-      fragmentShader: `
-        uniform vec3 uSunDir;
-        uniform vec3 uAccent;
-        uniform vec3 uHot;
-        uniform vec3 uDark;
-        varying vec3 vNormal;
-        varying vec3 vViewPos;
-        void main() {
-          vec3 N = normalize(vNormal);
-          vec3 V = normalize(vViewPos);
-          float ndl = max(dot(N, normalize(uSunDir)), 0.0);
-          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-          float lit = smoothstep(0.05, 0.92, ndl);
-          vec3 col = mix(uDark, uAccent * 0.58, lit);
-          col = mix(col, uHot, pow(ndl, 3.2) * 0.72);
-          col += uAccent * fresnel * (0.28 + 0.85 * lit);
-          gl_FragColor = vec4(col, 1.0);
-        }
-      `,
-    });
-    const coreSphere = new THREE.Mesh(coreGeo, coreMat);
-    planetSystem.add(coreSphere);
-
-    // 3. Crisp Latitude / Longitude Wireframe Graticule
-    const gratRadius = 1.432;
-    const gratVerts = [];
-    const latSteps = 10;
-    const lonSteps = 16;
-    const segs = 64;
-
-    for (let i = 1; i < latSteps; i++) {
-      const phi = (i / latSteps) * Math.PI;
-      const y = Math.cos(phi) * gratRadius;
-      const r = Math.sin(phi) * gratRadius;
-      for (let j = 0; j < segs; j++) {
-        const a1 = (j / segs) * Math.PI * 2;
-        const a2 = ((j + 1) / segs) * Math.PI * 2;
-        gratVerts.push(Math.cos(a1) * r, y, Math.sin(a1) * r, Math.cos(a2) * r, y, Math.sin(a2) * r);
       }
-    }
-    for (let i = 0; i < lonSteps; i++) {
-      const theta = (i / lonSteps) * Math.PI * 2;
-      for (let j = 0; j < segs; j++) {
-        const p1 = (j / segs) * Math.PI;
-        const p2 = ((j + 1) / segs) * Math.PI;
-        gratVerts.push(
-          Math.sin(p1) * Math.cos(theta) * gratRadius, Math.cos(p1) * gratRadius, Math.sin(p1) * Math.sin(theta) * gratRadius,
-          Math.sin(p2) * Math.cos(theta) * gratRadius, Math.cos(p2) * gratRadius, Math.sin(p2) * Math.sin(theta) * gratRadius
-        );
+      const gratGeo = new THREE.BufferGeometry();
+      gratGeo.setAttribute('position', new THREE.Float32BufferAttribute(gratVerts, 3));
+      const gratMat = new THREE.LineBasicMaterial({
+        color: 0xcafb3d,
+        transparent: true,
+        opacity: 0.24,
+      });
+      const graticule = new THREE.LineSegments(gratGeo, gratMat);
+      planetSystem.add(graticule);
+
+      // 4. Stippled Holographic Point-Cloud Surface
+      const ptCount = isMobile ? 1400 : 3400;
+      const ptPos = new Float32Array(ptCount * 3);
+      const ptSize = new Float32Array(ptCount);
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+      for (let i = 0; i < ptCount; i++) {
+        const y = 1 - (i / (ptCount - 1)) * 2;
+        const radiusAtY = Math.sqrt(1 - y * y);
+        const theta = goldenAngle * i;
+        const jitter = 1.44 + Math.sin(y * 28.0) * 0.006;
+        ptPos[i * 3] = Math.cos(theta) * radiusAtY * jitter;
+        ptPos[i * 3 + 1] = y * jitter;
+        ptPos[i * 3 + 2] = Math.sin(theta) * radiusAtY * jitter;
+        ptSize[i] = 1.5 + Math.random() * 2.1;
       }
-    }
-    const gratGeo = new THREE.BufferGeometry();
-    gratGeo.setAttribute('position', new THREE.Float32BufferAttribute(gratVerts, 3));
-    const gratMat = new THREE.LineBasicMaterial({
-      color: 0xcafb3d,
-      transparent: true,
-      opacity: 0.24,
-    });
-    const graticule = new THREE.LineSegments(gratGeo, gratMat);
-    planetSystem.add(graticule);
 
-    // 4. Stippled Holographic Point-Cloud Surface (4,200 Fibonacci-sphere points)
-    const ptCount = 4200;
-    const ptPos = new Float32Array(ptCount * 3);
-    const ptSize = new Float32Array(ptCount);
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      const ptGeo = new THREE.BufferGeometry();
+      ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
+      ptGeo.setAttribute('aSize', new THREE.BufferAttribute(ptSize, 1));
 
-    for (let i = 0; i < ptCount; i++) {
-      const y = 1 - (i / (ptCount - 1)) * 2;
-      const radiusAtY = Math.sqrt(1 - y * y);
-      const theta = goldenAngle * i;
-      // Subtle latitude band clustering like radar scanlines
-      const jitter = 1.44 + (Math.sin(y * 28.0) * 0.006);
-      ptPos[i * 3] = Math.cos(theta) * radiusAtY * jitter;
-      ptPos[i * 3 + 1] = y * jitter;
-      ptPos[i * 3 + 2] = Math.sin(theta) * radiusAtY * jitter;
-      ptSize[i] = 1.4 + Math.random() * 2.2;
-    }
+      const ptMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uSunDir: { value: sunDir },
+          uAccent: { value: new THREE.Color(0xcafb3d) },
+          uHot: { value: new THREE.Color(0xf6ffdc) },
+          uPixelRatio: { value: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5) },
+        },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute float aSize;
+          uniform vec3 uSunDir;
+          uniform float uPixelRatio;
+          varying float vLit;
+          void main() {
+            vec3 worldNorm = normalize(normalMatrix * normalize(position));
+            vLit = dot(worldNorm, normalize(uSunDir));
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            gl_Position = projectionMatrix * mvPos;
+            float sizeBoost = mix(0.65, 1.45, smoothstep(-0.2, 0.9, vLit));
+            gl_PointSize = aSize * sizeBoost * uPixelRatio * (5.2 / -mvPos.z);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uAccent;
+          uniform vec3 uHot;
+          varying float vLit;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+            float soft = smoothstep(0.5, 0.08, d);
+            float lit = smoothstep(-0.25, 0.85, vLit);
+            vec3 col = mix(uAccent * 0.45, uHot, pow(lit, 2.2));
+            float alpha = soft * (0.14 + 0.86 * lit);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+      });
+      const stipplePoints = new THREE.Points(ptGeo, ptMat);
+      planetSystem.add(stipplePoints);
 
-    const ptGeo = new THREE.BufferGeometry();
-    ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
-    ptGeo.setAttribute('aSize', new THREE.BufferAttribute(ptSize, 1));
+      // 5. Tilted Concentric Planetary Ring System
+      const ringGeo = new THREE.RingGeometry(1.78, 3.05, isMobile ? 64 : 112, 1);
+      const ringMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uAccent: { value: new THREE.Color(0xcafb3d) },
+          uHot: { value: new THREE.Color(0xf4ffd0) },
+          uTime: { value: 0 },
+        },
+        side: THREE.DoubleSide,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          varying vec3 vPos;
+          void main() {
+            vPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uAccent;
+          uniform vec3 uHot;
+          uniform float uTime;
+          varying vec3 vPos;
+          void main() {
+            float r = length(vPos.xy);
+            float t = (r - 1.78) / (3.05 - 1.78);
+            if (t < 0.0 || t > 1.0) discard;
+            float b1 = smoothstep(0.02, 0.06, t) * (1.0 - smoothstep(0.14, 0.18, t));
+            float b2 = smoothstep(0.24, 0.27, t) * (1.0 - smoothstep(0.46, 0.50, t));
+            float b3 = smoothstep(0.56, 0.58, t) * (1.0 - smoothstep(0.64, 0.67, t));
+            float outerGhost = smoothstep(0.84, 0.88, t) * (1.0 - smoothstep(0.92, 0.96, t)) * 0.42;
+            float fineLines = 0.62 + 0.38 * sin(r * 62.0 + uTime * 0.4);
+            float band = (b1 * 0.55 + b2 * 0.85 + b3 * 0.6 + outerGhost) * fineLines;
+            float arcLit = 0.45 + 0.55 * smoothstep(-2.4, 2.4, vPos.x + vPos.y * 0.35);
+            vec3 col = mix(uAccent, uHot, arcLit * 0.45);
+            gl_FragColor = vec4(col, band * arcLit * 0.62);
+          }
+        `,
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI * 0.44;
+      ringMesh.rotation.y = Math.PI * 0.32;
+      planetSystem.add(ringMesh);
 
-    const ptMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uSunDir: { value: sunDir },
-        uAccent: { value: new THREE.Color(0xcafb3d) },
-        uHot: { value: new THREE.Color(0xf6ffdc) },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
-      },
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      vertexShader: `
-        attribute float aSize;
-        uniform vec3 uSunDir;
-        uniform float uPixelRatio;
-        varying float vLit;
-        void main() {
-          vec3 worldNorm = normalize(normalMatrix * normalize(position));
-          vLit = dot(worldNorm, normalize(uSunDir));
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          gl_Position = projectionMatrix * mvPos;
-          float sizeBoost = mix(0.65, 1.45, smoothstep(-0.2, 0.9, vLit));
-          gl_PointSize = aSize * sizeBoost * uPixelRatio * (5.2 / -mvPos.z);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uAccent;
-        uniform vec3 uHot;
-        varying float vLit;
-        void main() {
-          float d = length(gl_PointCoord - vec2(0.5));
-          if (d > 0.5) discard;
-          float soft = smoothstep(0.5, 0.08, d);
-          float lit = smoothstep(-0.25, 0.85, vLit);
-          vec3 col = mix(uAccent * 0.45, uHot, pow(lit, 2.2));
-          float alpha = soft * (0.14 + 0.86 * lit);
-          gl_FragColor = vec4(col, alpha);
-        }
-      `,
-    });
-    const stipplePoints = new THREE.Points(ptGeo, ptMat);
-    planetSystem.add(stipplePoints);
+      // 6. Deep-Space Spectral Starfield
+      const starCount = isMobile ? 350 : 850;
+      const starPos = new Float32Array(starCount * 3);
+      const starCol = new Float32Array(starCount * 3);
+      const palette = [
+        new THREE.Color(0xabcfff),
+        new THREE.Color(0xf3f6f4),
+        new THREE.Color(0xf4cd72),
+        new THREE.Color(0xcafb3d),
+        new THREE.Color(0xe1efff),
+      ];
+      for (let i = 0; i < starCount; i++) {
+        const r = 10 + Math.random() * 26;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        starPos[i * 3 + 2] = r * Math.cos(phi);
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        starCol[i * 3] = c.r;
+        starCol[i * 3 + 1] = c.g;
+        starCol[i * 3 + 2] = c.b;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+      const starMat = new THREE.PointsMaterial({
+        size: 0.085,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+      });
+      const stars = new THREE.Points(starGeo, starMat);
+      scene.add(stars);
 
-    // 5. Tilted Concentric Planetary Ring System (Uranus ~78 deg tilt + Cassini gaps)
-    const ringGeo = new THREE.RingGeometry(1.78, 3.05, 128, 1);
-    const ringMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uAccent: { value: new THREE.Color(0xcafb3d) },
-        uHot: { value: new THREE.Color(0xf4ffd0) },
-        uTime: { value: 0 },
-      },
-      side: THREE.DoubleSide,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      vertexShader: `
-        varying vec3 vPos;
-        void main() {
-          vPos = position;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uAccent;
-        uniform vec3 uHot;
-        uniform float uTime;
-        varying vec3 vPos;
-        void main() {
-          float r = length(vPos.xy);
-          float t = (r - 1.78) / (3.05 - 1.78);
-          if (t < 0.0 || t > 1.0) discard;
+      const target = { x: 0, y: 0 };
+      const current = { x: 0, y: 0 };
+      const onPointerMove = (e) => {
+        target.x = (e.clientX / window.innerWidth - 0.5) * 0.65;
+        target.y = (e.clientY / window.innerHeight - 0.5) * 0.45;
+      };
+      if (!isMobile) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+      }
 
-          // Multi-band concentric rings with dark Cassini-style gaps
-          float b1 = smoothstep(0.02, 0.06, t) * (1.0 - smoothstep(0.14, 0.18, t));
-          float b2 = smoothstep(0.24, 0.27, t) * (1.0 - smoothstep(0.46, 0.50, t));
-          float b3 = smoothstep(0.56, 0.58, t) * (1.0 - smoothstep(0.64, 0.67, t));
-          float outerGhost = smoothstep(0.84, 0.88, t) * (1.0 - smoothstep(0.92, 0.96, t)) * 0.42;
+      const resizeObserver = new ResizeObserver(() => {
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || 640;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        updatePlanetLayout(w);
+        haloSprite.position.x = w >= 1024 ? 1.9 : 0.3;
+      });
+      resizeObserver.observe(container);
 
-          float fineLines = 0.62 + 0.38 * sin(r * 62.0 + uTime * 0.4);
-          float band = (b1 * 0.55 + b2 * 0.85 + b3 * 0.6 + outerGhost) * fineLines;
+      // Pause WebGL render loop automatically when Hero is scrolled off-screen
+      let inView = true;
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(container);
 
-          // Subtle directional brightness across ring arc
-          float arcLit = 0.45 + 0.55 * smoothstep(-2.4, 2.4, vPos.x + vPos.y * 0.35);
-          vec3 col = mix(uAccent, uHot, arcLit * 0.45);
+      let rafId;
+      const clock = new THREE.Clock();
 
-          gl_FragColor = vec4(col, band * arcLit * 0.62);
-        }
-      `,
-    });
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI * 0.44;
-    ringMesh.rotation.y = Math.PI * 0.32;
-    planetSystem.add(ringMesh);
+      const animate = () => {
+        rafId = requestAnimationFrame(animate);
+        if (!inView) return;
+        const t = clock.getElapsedTime();
+        ringMat.uniforms.uTime.value = t;
 
-    // 6. Deep-Space Spectral Starfield (950 stars)
-    const starCount = 950;
-    const starPos = new Float32Array(starCount * 3);
-    const starCol = new Float32Array(starCount * 3);
-    const palette = [
-      new THREE.Color(0xabcfff),
-      new THREE.Color(0xf3f6f4),
-      new THREE.Color(0xf4cd72),
-      new THREE.Color(0xcafb3d),
-      new THREE.Color(0xe1efff),
-    ];
-    for (let i = 0; i < starCount; i++) {
-      const r = 10 + Math.random() * 26;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      starPos[i * 3 + 2] = r * Math.cos(phi);
-      const c = palette[Math.floor(Math.random() * palette.length)];
-      starCol[i * 3] = c.r;
-      starCol[i * 3 + 1] = c.g;
-      starCol[i * 3 + 2] = c.b;
-    }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
-    const starMat = new THREE.PointsMaterial({
-      size: 0.085,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-    });
-    const stars = new THREE.Points(starGeo, starMat);
-    scene.add(stars);
+        current.x += (target.x - current.x) * 0.045;
+        current.y += (target.y - current.y) * 0.045;
 
-    // Smooth Window Mouse Parallax
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
+        coreSphere.rotation.y = t * 0.14;
+        graticule.rotation.y = t * 0.14;
+        stipplePoints.rotation.y = t * 0.14;
 
-    const onPointerMove = (e) => {
-      target.x = (e.clientX / window.innerWidth - 0.5) * 0.65;
-      target.y = (e.clientY / window.innerHeight - 0.5) * 0.45;
+        planetSystem.rotation.y = current.x;
+        planetSystem.rotation.x = current.y;
+        planetSystem.position.y = Math.sin(t * 0.9) * 0.08 + (container.clientWidth >= 1024 ? 0.15 : -0.15);
+
+        stars.rotation.y = t * 0.015;
+        stars.rotation.x = current.y * 0.12;
+
+        renderer.render(scene, camera);
+      };
+      animate();
+
+      cleanupFn = () => {
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+        resizeObserver.disconnect();
+        if (!isMobile) window.removeEventListener('pointermove', onPointerMove);
+        haloTex.dispose();
+        haloMat.dispose();
+        coreGeo.dispose();
+        coreMat.dispose();
+        gratGeo.dispose();
+        gratMat.dispose();
+        ptGeo.dispose();
+        ptMat.dispose();
+        ringGeo.dispose();
+        ringMat.dispose();
+        starGeo.dispose();
+        starMat.dispose();
+        renderer.dispose();
+      };
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-
-    const resizeObserver = new ResizeObserver(() => {
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || 640;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      updatePlanetLayout(w);
-      haloSprite.position.x = w >= 1024 ? 1.9 : 0.3;
-    });
-    resizeObserver.observe(container);
-
-    let rafId;
-    const clock = new THREE.Clock();
-
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      ringMat.uniforms.uTime.value = t;
-
-      current.x += (target.x - current.x) * 0.045;
-      current.y += (target.y - current.y) * 0.045;
-
-      // Slow axial spin of planet + graticule + stipple cloud
-      coreSphere.rotation.y = t * 0.14;
-      graticule.rotation.y = t * 0.14;
-      stipplePoints.rotation.y = t * 0.14;
-
-      planetSystem.rotation.y = current.x;
-      planetSystem.rotation.x = current.y;
-      planetSystem.position.y = Math.sin(t * 0.9) * 0.08 + (container.clientWidth >= 1024 ? 0.15 : -0.15);
-
-      stars.rotation.y = t * 0.015;
-      stars.rotation.x = current.y * 0.12;
-
-      renderer.render(scene, camera);
-    };
-    animate();
+    const timerId = setTimeout(bootThree, 180);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      resizeObserver.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      haloTex.dispose();
-      haloMat.dispose();
-      coreGeo.dispose();
-      coreMat.dispose();
-      gratGeo.dispose();
-      gratMat.dispose();
-      ptGeo.dispose();
-      ptMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
-      starGeo.dispose();
-      starMat.dispose();
-      renderer.dispose();
+      cancelled = true;
+      clearTimeout(timerId);
+      if (cleanupFn) cleanupFn();
     };
   }, []);
 
@@ -999,12 +1026,10 @@ function HomePage({ navigate }) {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.hero-anim', {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
+        y: 20,
+        duration: 0.7,
+        stagger: 0.08,
         ease: 'power3.out',
-        delay: 0.2,
       });
 
       gsap.utils.toArray('.gsap-reveal').forEach((el) => {
@@ -1118,7 +1143,7 @@ function HomePage({ navigate }) {
 
             <div className="gsap-reveal">
               <div className="relative border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-black overflow-hidden aspect-[4/3.8] w-full mb-8">
-                <img src="assets/toufik-portrait.jpg" alt="Md Toufik Hasan Portrait" className="w-full h-full object-cover object-top" />
+                <img src="/assets/toufik-portrait.jpg" alt="Md Toufik Hasan Portrait" width="800" height="800" loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
               </div>
 
               <div className="space-y-4 text-base leading-[1.65] opacity-75 mb-8">
@@ -1541,6 +1566,9 @@ function HomePage({ navigate }) {
                     <div>
                       <div className="text-[11px] font-extrabold tracking-[0.22em] text-volt-light dark:text-volt uppercase mb-4">{currentStep.label}</div>
                       <input
+                        id={`uplink-${currentStep.key}`}
+                        name={currentStep.key}
+                        aria-label={currentStep.placeholder}
                         type={currentStep.type}
                         value={formData[currentStep.key]}
                         onChange={(e) => setFormData((prev) => ({ ...prev, [currentStep.key]: e.target.value }))}
@@ -1712,8 +1740,12 @@ function AboutPage({ navigate }) {
               style={{ clipPath: 'polygon(40px 0, 100% 0, 100% 100%, 0 100%, 0 40px)' }}
             >
               <img
-                src="assets/toufik-portrait.jpg"
+                src="/assets/toufik-portrait.jpg"
                 alt="Md Toufik Hasan Portrait"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
               <div
@@ -2612,4 +2644,4 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+export default App;
