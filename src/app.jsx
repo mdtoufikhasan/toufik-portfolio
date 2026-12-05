@@ -1,0 +1,2615 @@
+const { useState, useEffect, useRef } = React;
+gsap.registerPlugin(ScrollTrigger);
+
+/* ==========================================================================
+   DATA — TOUFIK (CMS DEVELOPER & DIGITAL MARKETING: SEO, AIO, GEO)
+   ========================================================================== */
+const CAPABILITIES = [
+  {
+    code: 'CMS SYSTEMS // 01',
+    title: 'WORDPRESS DEVELOPMENT',
+    tabName: 'WORDPRESS',
+    desc: 'Custom WordPress websites, Elementor & WooCommerce builds, ACF architectures, and Core Web Vitals tuning engineered for effortless management and rapid scaling.',
+    tags: ['WORDPRESS', 'WOOCOMMERCE', 'ELEMENTOR', 'ACF PRO', 'SPEED TUNING'],
+    num: '01',
+  },
+  {
+    code: 'E-COMMERCE // 02',
+    title: 'SHOPIFY STORES',
+    tabName: 'SHOPIFY STORES',
+    desc: 'Conversion-engineered Shopify storefronts, custom Liquid sections, high-AOV product funnels, payment integrations, and mobile-first shopping experiences.',
+    tags: ['SHOPIFY', 'LIQUID', 'THEME DESIGN', 'CRO', 'STORE SETUP'],
+    num: '02',
+  },
+  {
+    code: 'WEB PLATFORMS // 03',
+    title: 'WIX & SQUARESPACE',
+    tabName: 'WIX & SQUARESPACE',
+    desc: 'Pixel-precise Wix, Wix Studio, and Squarespace websites crafted with custom CSS/JS enhancements, brand polish, and easy client self-editing.',
+    tags: ['WIX', 'WIX STUDIO', 'SQUARESPACE', 'CUSTOM CSS', 'BRAND UI'],
+    num: '03',
+  },
+  {
+    code: 'DIGITAL MARKETING // 04',
+    title: 'SEO · AIO · GEO GROWTH',
+    tabName: 'DIGITAL MARKETING',
+    desc: 'Future-proof search marketing combining traditional SEO, AI Optimization (AIO), and Generative Engine Optimization (GEO) to capture top rankings across Google, ChatGPT, Perplexity & AI Overviews.',
+    tags: ['SEO', 'AIO', 'GEO', 'SCHEMA MARKUP', 'AI SEARCH', 'ANALYTICS'],
+    num: '04',
+  },
+];
+
+const STACK_ROWS = [
+  {
+    category: 'CMS PLATFORMS',
+    items: ['WordPress', 'Shopify', 'Wix', 'Wix Studio', 'Squarespace', 'WooCommerce', 'Elementor', 'ACF Pro'],
+  },
+  {
+    category: 'SEO · AIO · GEO',
+    items: ['Technical SEO', 'On-Page SEO', 'AIO Optimization', 'GEO Strategy', 'Schema Markup', 'AI Overview Rank', 'Local SEO', 'Content Architecture'],
+  },
+  {
+    category: 'DIGITAL MARKETING',
+    items: ['Google Analytics 4', 'Search Console', 'Ahrefs', 'SEMrush', 'Meta Ads', 'Google Ads', 'Conversion Tracking', 'CRO'],
+  },
+  {
+    category: 'WEB & SPEED CORE',
+    items: ['HTML5', 'CSS3', 'JavaScript', 'Liquid', 'Cloudflare', 'Core Web Vitals', 'PageSpeed 95+', 'GitHub'],
+  },
+];
+
+const ARCHIVE_PROJECTS = [
+  { title: 'BuyMyLand', domain: 'BUYMYLAND.COM', cat: 'WORDPRESS', badge: 'REAL ESTATE', headline: 'LAND ACQUISITION\nPORTAL', sub: 'Interactive map listings & instant valuation', desc: 'High-converting property listing platform with custom post types, live geo-filters, and lightning-fast search.', tags: ['CUSTOM THEME', 'ACF PRO'], grad: 'linear-gradient(135deg, #1b2822 0%, #0e1411 100%)' },
+  { title: 'Equilibria Wellness', domain: 'EQUILIBRIA.STORE', cat: 'SHOPIFY', badge: 'E-COMMERCE', headline: 'WELLNESS D2C\nFLAGSHIP', sub: 'Subscription checkout & custom bundles', desc: 'High-converting Shopify D2C storefront engineered with custom Liquid sections, upsell drawers, and rapid mobile checkout.', tags: ['SHOPIFY', 'LIQUID'], grad: 'linear-gradient(135deg, #1a2420 0%, #0f1412 100%)' },
+  { title: 'Mayberry Media', domain: 'MAYBERRYMEDIA.CO', cat: 'WIX', badge: 'WIX STUDIO', headline: 'EDITORIAL VISUAL\nSTUDIO', sub: 'Cinema-grade showcase & client booking', desc: 'Responsive Wix Studio portfolio built for a commercial production studio featuring smooth motion and live scheduling.', tags: ['WIX STUDIO', 'BOOKING'], grad: 'linear-gradient(135deg, #212523 0%, #101311 100%)' },
+  { title: 'Pedestal Design', domain: 'PEDESTAL.DESIGN', cat: 'SQUARESPACE', badge: 'SQUARESPACE', headline: 'SPATIAL DESIGN\nMONOGRAPH', sub: 'Minimalist editorial grid & inquiry flow', desc: 'Refined Squarespace architecture showcase enhanced with custom CSS styling, crisp typography, and lead capture.', tags: ['SQUARESPACE', 'CUSTOM CSS'], grad: 'linear-gradient(135deg, #1d2420 0%, #111513 100%)' },
+  { title: 'NeuralPath Search Growth', domain: 'NEURALPATH.IO', cat: 'SEO · AIO · GEO', badge: 'SEO · AIO · GEO', headline: 'AI SEARCH & SEO\nGROWTH ENGINE', sub: '+250% organic traffic & AI citation visibility', desc: 'Full-funnel Technical SEO, AIO, and GEO strategy securing top rankings in Google Search and AI Overviews.', tags: ['SEO', 'AIO · GEO'], grad: 'linear-gradient(135deg, #172b20 0%, #0c1611 100%)' },
+  { title: 'Sashco International', domain: 'SASHCO.INTL', cat: 'WORDPRESS', badge: 'INDUSTRIAL', headline: 'MANUFACTURING\nCATALOG SYSTEM', sub: 'B2B dealer locator & spec datasheets', desc: 'Enterprise WordPress catalog and distributor portal engineered for instant filtering and global B2B lead routing.', tags: ['B2B PORTAL', 'REST API'], grad: 'linear-gradient(135deg, #202522 0%, #101311 100%)' },
+  { title: 'Velora Apparel', domain: 'VELORA.SHOP', cat: 'SHOPIFY', badge: 'FASHION D2C', headline: 'MINIMALIST\nLOOKBOOK STORE', sub: 'Custom mega-menu & quick-add cart drawer', desc: 'Bespoke Shopify theme customization designed for seasonal drops, size-guide modals, and 96+ mobile speed.', tags: ['SHOPIFY', 'CRO'], grad: 'linear-gradient(135deg, #1b2220 0%, #0e1210 100%)' },
+  { title: 'Apex Dental Clinic', domain: 'APEXDENTAL.UK', cat: 'WORDPRESS', badge: 'HEALTHCARE', headline: 'PATIENT BOOKING\nPLATFORM', sub: 'HIPAA-aware appointment flow & local SEO', desc: 'Clean medical WordPress build with online appointment scheduling, doctor profiles, and top local pack rankings.', tags: ['ELEMENTOR', 'LOCAL SEO'], grad: 'linear-gradient(135deg, #192622 0%, #0d1412 100%)' },
+  { title: 'Lumen Botanicals', domain: 'LUMENBOTANICALS.CO', cat: 'SEO · AIO · GEO', badge: 'AI VISIBILITY', headline: 'GENERATIVE ENGINE\nDOMINANCE', sub: 'Entity schema & LLM recommendation lift', desc: 'Structured GEO & AIO content architecture that positioned the brand as a top cited recommendation across AI assistants.', tags: ['GEO', 'SCHEMA'], grad: 'linear-gradient(135deg, #162b1f 0%, #0b1610 100%)' },
+  { title: 'Nordic Roast Coffee', domain: 'NORDICROAST.COM', cat: 'SHOPIFY', badge: 'SUBSCRIPTION', headline: 'ARTISAN ROAST\nCLUB STORE', sub: 'Recurring roast plans & quiz recommender', desc: 'Shopify subscription storefront with flavor-matching quiz, Recharge integration, and automated retention flows.', tags: ['SHOPIFY', 'RECHARGE'], grad: 'linear-gradient(135deg, #222623 0%, #111412 100%)' },
+  { title: 'Kova Architecture', domain: 'KOVA.STUDIO', cat: 'WIX', badge: 'ARCHITECTURE', headline: 'BRUTALIST FIRM\nSHOWCASE', sub: 'Full-bleed case studies & dynamic CMS', desc: 'Wix Studio CMS-driven portfolio with fluid breakpoints, project filtering, and minimalist architectural grids.', tags: ['WIX CMS', 'UI/UX'], grad: 'linear-gradient(135deg, #1c221f 0%, #0e1210 100%)' },
+  { title: 'Harbor Legal Group', domain: 'HARBORLEGAL.COM', cat: 'WORDPRESS', badge: 'CORPORATE', headline: 'CORPORATE LAW\nAUTHORITY HUB', sub: 'Practice area directories & resource library', desc: 'High-trust WordPress corporate site built for enterprise legal services with fast search and WCAG compliance.', tags: ['WORDPRESS', 'ACCESSIBILITY'], grad: 'linear-gradient(135deg, #1b2124 0%, #0e1113 100%)' },
+  { title: 'Atelier Ceramics', domain: 'ATELIERCERAMICS.CO', cat: 'SQUARESPACE', badge: 'COMMERCE', headline: 'HANDCRAFTED\nGALLERY SHOP', sub: 'Editorial product stories & studio bookings', desc: 'Squarespace commerce and workshop booking site with tailored CSS micro-interactions and gallery layouts.', tags: ['SQUARESPACE', 'SHOP'], grad: 'linear-gradient(135deg, #212420 0%, #111310 100%)' },
+  { title: 'Veloce Mobility', domain: 'VELOCE-EV.COM', cat: 'WORDPRESS', badge: 'AUTOMOTIVE', headline: 'ELECTRIC FLEET\nSHOWROOM', sub: 'Interactive spec comparisons & test-ride CTA', desc: 'Performance-tuned WordPress showcase with interactive model spec tabs and CRM-connected lead forms.', tags: ['CUSTOM WP', 'SPEED 99'], grad: 'linear-gradient(135deg, #182620 0%, #0c1411 100%)' },
+  { title: 'Pulse Fitness Gear', domain: 'PULSEGEAR.STORE', cat: 'SHOPIFY', badge: 'FITNESS D2C', headline: 'HIGH-VELOCITY\nGEAR STORE', sub: 'Bundle builder & conversion-tested PDPs', desc: 'Shopify Plus-ready storefront with custom bundle builder, sticky ATC bar, and 42% higher checkout completion.', tags: ['SHOPIFY', 'CONVERSION'], grad: 'linear-gradient(135deg, #192920 0%, #0d1511 100%)' },
+  { title: 'Solstice Events', domain: 'SOLSTICEEVENTS.IO', cat: 'WIX', badge: 'HOSPITALITY', headline: 'LUXURY EVENT\nPRODUCTION', sub: 'Interactive venue galleries & inquiry portal', desc: 'Custom Wix website with dynamic event galleries, RSVP workflows, and mobile-first booking experience.', tags: ['WIX', 'EVENTS'], grad: 'linear-gradient(135deg, #202422 0%, #101311 100%)' },
+  { title: 'FinEdge SaaS', domain: 'FINEDGE.AI', cat: 'SEO · AIO · GEO', badge: 'ORGANIC SCALE', headline: 'TECHNICAL SEO &\nAIO PIPELINE', sub: '180+ Page-1 keywords & AI Overview wins', desc: 'End-to-end technical SEO overhaul, programmatic landing architecture, and AIO optimization for B2B fintech.', tags: ['TECHNICAL SEO', 'AIO'], grad: 'linear-gradient(135deg, #162920 0%, #0b1510 100%)' },
+  { title: 'GreenPeak Solar', domain: 'GREENPEAKSOLAR.US', cat: 'WORDPRESS', badge: 'CLEAN ENERGY', headline: 'SOLAR SAVINGS\nCALCULATOR HUB', sub: 'Custom ROI estimator & regional lead capture', desc: 'WordPress lead-generation engine featuring an interactive solar savings calculator and automated CRM webhooks.', tags: ['WORDPRESS', 'LEAD GEN'], grad: 'linear-gradient(135deg, #172b1f 0%, #0c1510 100%)' },
+];
+
+const TESTIMONIALS = [
+  { node: '01 // SECURE_FEEDBACK_NODE', quote: '“Toufik completely transformed our legacy WordPress stack into a razor-sharp, sub-second platform. His architectural discipline and SEO/GEO strategy doubled our qualified leads.”', avatar: 'M', name: 'MARCUS ELLIS', role: 'CTO // NEURALPATH INC.' },
+  { node: '02 // SECURE_FEEDBACK_NODE', quote: '“Rarely do you find a Shopify developer who understands both custom Liquid performance and conversion-focused hierarchy. Our checkout conversion jumped 38% within three weeks.”', avatar: 'P', name: 'PRIYA NAIR', role: 'FOUNDER // EQUILIBRIA LABS' },
+  { node: '03 // SECURE_FEEDBACK_NODE', quote: '“From our Wix Studio build to our AIO & GEO search optimization, milestones were delivered ahead of schedule and our brand now appears directly in AI Overview recommendations.”', avatar: 'L', name: 'LUCAS MOREAU', role: 'HEAD OF DIGITAL // PEDESTAL STUDIO' },
+  { node: '04 // SECURE_FEEDBACK_NODE', quote: '“From discovery wireframes to final production deployment, every detail felt intentional. The site loads instantaneously on mobile and outperforms every competitor in our space.”', avatar: 'D', name: 'DANIEL VANCE', role: 'DIRECTOR // SASHCO DIGITAL' },
+];
+
+const EXPERIENCE = [
+  { date: '2024 — PRESENT', current: true, badge: 'CURRENT', title: 'Lead CMS Developer & Growth Strategist', org: 'Independent Studio · Dhaka / Global Remote', desc: 'Building high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AIO, and GEO digital marketing campaigns for international brands.', tags: ['WORDPRESS', 'SHOPIFY', 'SEO · AIO · GEO'] },
+  { date: '2023 — 2024', current: false, title: 'Multi-Platform CMS Specialist', org: 'Digital Craft Collective · Remote', desc: 'Delivered custom Wix Studio, Squarespace, and Shopify storefronts with technical SEO structure and Core Web Vitals optimization across 25+ client launches.', tags: ['WIX', 'SQUARESPACE', 'TECHNICAL SEO'] },
+  { date: '2022 — 2023', current: false, title: 'WordPress Web Specialist', org: 'Creative Web Agency · Dhaka', desc: 'Delivered responsive business websites, custom ACF structures, and automated backup/security workflows for SMB clients.', tags: ['ELEMENTOR', 'WOOCOMMERCE', 'SEO'] },
+];
+
+const EDUCATION = [
+  { date: '2023 — 2026', current: true, badge: 'ACTIVE', title: 'Full-Stack CMS Engineering & AI Search (AIO/GEO)', org: 'Specialized Engineering & Growth Track · Online / Dhaka', desc: 'Intensive focus on WordPress & Shopify internals, semantic web architecture, Technical SEO, AI Optimization (AIO), and Generative Engine Optimization (GEO).', tags: ['CMS ARCHITECTURE', 'AIO · GEO'] },
+  { date: '2021 — 2023', current: false, title: 'UI/UX Design & Interactive Prototyping', org: 'Design Systems Certification · Dhaka', desc: 'Mastered typographic hierarchy, grid geometry, wireframing, and high-contrast editorial interface design.', tags: ['FIGMA', 'TYPOGRAPHY', 'UX RESEARCH'] },
+];
+
+const METHODOLOGY = [
+  { num: '01', title: 'DISCOVERY', icon: 'search', desc: 'Deep audit of business goals, audience friction points, and search opportunities before a single block is built.' },
+  { num: '02', title: 'ARCHITECTURE', icon: 'square', desc: 'Grid-first layout blueprints, CMS data structures, and conversion hierarchy engineered to scale cleanly.' },
+  { num: '03', title: 'ENGINEERING', icon: 'code', desc: 'Bespoke WordPress, Shopify, Wix, and Squarespace builds with clean custom code and fluid GSAP motion.' },
+  { num: '04', title: 'OPTIMIZATION', icon: 'zap', desc: 'Relentless Core Web Vitals tuning, Technical SEO, AIO & GEO schema, and post-launch growth telemetry.' },
+];
+
+const UPLINK_STEPS = [
+  { label: '01_IDENTIFICATION', placeholder: 'Full Name', type: 'text', key: 'name' },
+  { label: '02_FREQUENCY', placeholder: 'Email Address', type: 'email', key: 'email' },
+  { label: '03_TRANSMISSION', placeholder: 'Brief about your project...', type: 'text', key: 'message' },
+];
+
+/* ==========================================================================
+   GSAP CURSOR-TRACKING CIRCULAR CLIP-PATH BUTTON & BOX
+   ========================================================================== */
+function CircleButton({
+  as = 'button',
+  children,
+  className = '',
+  overlayClass = 'bg-volt text-charcoal-ink dark:bg-volt dark:text-charcoal-ink',
+  lift = true,
+  onClick,
+  ...props
+}) {
+  const elRef = useRef(null);
+  const overlayRef = useRef(null);
+
+  const getCoords = (e) => {
+    const rect = elRef.current.getBoundingClientRect();
+    return { x: `${e.clientX - rect.left}px`, y: `${e.clientY - rect.top}px` };
+  };
+
+  const handleEnter = (e) => {
+    if (!overlayRef.current) return;
+    const { x, y } = getCoords(e);
+    gsap.killTweensOf(overlayRef.current);
+    gsap.set(overlayRef.current, { clipPath: `circle(0% at ${x} ${y})` });
+    gsap.to(overlayRef.current, { clipPath: `circle(150% at ${x} ${y})`, duration: 0.65, ease: 'power3.out' });
+    if (lift) gsap.to(elRef.current, { y: -3, duration: 0.45, ease: 'power3.out' });
+  };
+
+  const handleMove = (e) => {
+    if (!overlayRef.current) return;
+    const { x, y } = getCoords(e);
+    gsap.to(overlayRef.current, { clipPath: `circle(150% at ${x} ${y})`, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+  };
+
+  const handleLeave = (e) => {
+    if (!overlayRef.current) return;
+    const { x, y } = getCoords(e);
+    gsap.to(overlayRef.current, { clipPath: `circle(0% at ${x} ${y})`, duration: 0.55, ease: 'power3.out', overwrite: true });
+    if (lift) gsap.to(elRef.current, { y: 0, duration: 0.45, ease: 'power3.out' });
+  };
+
+  const Tag = as;
+  return (
+    <Tag
+      ref={elRef}
+      onClick={onClick}
+      onMouseEnter={handleEnter}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      className={`relative overflow-hidden transition-colors duration-300 ${className}`}
+      {...props}
+    >
+      <span className="relative z-10 inline-flex items-center justify-center gap-2 w-full h-full">
+        {children}
+      </span>
+      <span
+        ref={overlayRef}
+        aria-hidden="true"
+        style={{ clipPath: 'circle(0% at 50% 50%)', padding: 'inherit' }}
+        className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 will-change-[clip-path] ${overlayClass}`}
+      >
+        {children}
+      </span>
+    </Tag>
+  );
+}
+
+function CircleBox({
+  as = 'div',
+  children,
+  className = '',
+  overlayClass = 'bg-volt/15 dark:bg-volt/15',
+  lift = true,
+  ...props
+}) {
+  const boxRef = useRef(null);
+  const overlayRef = useRef(null);
+
+  const getCoords = (e) => {
+    const rect = boxRef.current.getBoundingClientRect();
+    return { x: `${e.clientX - rect.left}px`, y: `${e.clientY - rect.top}px` };
+  };
+
+  const handleEnter = (e) => {
+    if (!overlayRef.current) return;
+    const { x, y } = getCoords(e);
+    gsap.killTweensOf(overlayRef.current);
+    gsap.set(overlayRef.current, { clipPath: `circle(0% at ${x} ${y})` });
+    gsap.to(overlayRef.current, { clipPath: `circle(150% at ${x} ${y})`, duration: 0.65, ease: 'power3.out' });
+    if (lift) gsap.to(boxRef.current, { y: -3, duration: 0.45, ease: 'power3.out' });
+  };
+
+  const handleMove = (e) => {
+    if (!overlayRef.current) return;
+    const { x, y } = getCoords(e);
+    gsap.to(overlayRef.current, { clipPath: `circle(150% at ${x} ${y})`, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+  };
+
+  const handleLeave = (e) => {
+    if (!overlayRef.current) return;
+    const { x, y } = getCoords(e);
+    gsap.to(overlayRef.current, { clipPath: `circle(0% at ${x} ${y})`, duration: 0.55, ease: 'power3.out', overwrite: true });
+    if (lift) gsap.to(boxRef.current, { y: 0, duration: 0.45, ease: 'power3.out' });
+  };
+
+  const Tag = as;
+  return (
+    <Tag
+      ref={boxRef}
+      onMouseEnter={handleEnter}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      className={`relative overflow-hidden transition-colors duration-300 ${className}`}
+      {...props}
+    >
+      <span
+        ref={overlayRef}
+        aria-hidden="true"
+        style={{ clipPath: 'circle(0% at 50% 50%)' }}
+        className={`pointer-events-none absolute -inset-px z-0 will-change-[clip-path] ${overlayClass}`}
+      />
+      <div className="relative z-10 h-full w-full flex flex-col">
+        {children}
+      </div>
+    </Tag>
+  );
+}
+
+/* ==========================================================================
+   GSAP 50/50 SPLIT-CURTAIN PRELOADER
+   ========================================================================== */
+function Preloader() {
+  const [count, setCount] = useState('00');
+  const [hidden, setHidden] = useState(false);
+  const leftRef = useRef(null);
+  const rightRef = useRef(null);
+  const numLeftRef = useRef(null);
+  const numRightRef = useRef(null);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    const counter = { val: 0 };
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        document.body.style.overflow = '';
+        setHidden(true);
+      },
+    });
+
+    tl.to(counter, {
+      val: 100,
+      duration: 1.55,
+      ease: 'power3.out',
+      onUpdate: () => {
+        const v = Math.round(counter.val);
+        setCount(v < 10 ? `0${v}` : String(v));
+      },
+    })
+      .to([numLeftRef.current, numRightRef.current], { opacity: 0, duration: 0.22, ease: 'power2.out' })
+      .to(leftRef.current, { xPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '-=0.05')
+      .to(rightRef.current, { xPercent: 100, duration: 0.85, ease: 'power4.inOut' }, '<');
+
+    return () => {
+      document.body.style.overflow = '';
+      tl.kill();
+    };
+  }, []);
+
+  if (hidden) return null;
+
+  return (
+    <div className="fixed inset-0 z-[9999] flex overflow-hidden" aria-label="Loading page">
+      <div ref={leftRef} className="relative w-1/2 h-full overflow-hidden bg-volt text-charcoal-ink">
+        <span className="absolute top-7 left-5 sm:left-10 text-[10px] font-bold tracking-[0.22em] uppercase opacity-75">
+          MD TOUFIK HASAN
+        </span>
+        <div aria-hidden="true" className="absolute top-1/2 left-0 -translate-y-1/2 w-screen flex justify-center items-center overflow-hidden h-[clamp(6.5rem,16vw,13.5rem)]">
+          <span ref={numLeftRef} className="text-[clamp(6rem,15vw,13rem)] font-light leading-none tracking-[0.04em] tabular-nums select-none">
+            {count}
+          </span>
+        </div>
+      </div>
+      <div ref={rightRef} className="relative w-1/2 h-full overflow-hidden bg-charcoal text-[#F3F6F4]">
+        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-screen flex justify-center items-center overflow-hidden h-[clamp(6.5rem,16vw,13.5rem)]">
+          <span ref={numRightRef} className="text-[clamp(6rem,15vw,13rem)] font-light leading-none tracking-[0.04em] tabular-nums select-none">
+            {count}
+          </span>
+        </div>
+        <span className="absolute bottom-7 right-5 sm:right-10 text-[10px] font-bold tracking-[0.22em] uppercase opacity-55">
+          LOADING
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   HEADER & SLIDE-OUT DRAWER
+   ========================================================================== */
+function Header({ page, navigate, dark, toggleTheme }) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (page === 'home') {
+        const hero = document.getElementById('home');
+        if (hero) {
+          const headerH = window.innerWidth >= 1024 ? 90 : 64;
+          setScrolled(hero.getBoundingClientRect().bottom <= headerH);
+          return;
+        }
+      }
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [page]);
+
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    const onKey = (e) => { if (e.key === 'Escape') setDrawerOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [drawerOpen]);
+
+  const handleNav = (targetPage, hash) => {
+    setDrawerOpen(false);
+    navigate(targetPage, hash);
+  };
+
+  const navItems = [
+    { num: '01', label: 'Home', page: 'home', hash: '#home' },
+    { num: '02', label: 'My Works', page: 'works', hash: '' },
+    { num: '03', label: 'About', page: 'about', hash: '' },
+    { num: '04', label: 'Skills', page: 'skills', hash: '' },
+    { num: '05', label: 'Contact', page: 'contact', hash: '' },
+  ];
+
+  const overDarkHero = !scrolled && page === 'home';
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 h-16 lg:h-[90px] z-[600] transition-all duration-300 ${
+          scrolled
+            ? 'bg-paper/85 dark:bg-charcoal/85 backdrop-blur-md border-b border-charcoal/15 dark:border-[#F3F6F4]/10'
+            : `bg-transparent border-b border-transparent ${overDarkHero ? 'text-[#F3F6F4]' : ''}`
+        }`}
+      >
+        <div className="w-full h-full px-[clamp(16px,3vw,40px)] flex items-center justify-between">
+          <button type="button" onClick={() => handleNav('home', '#home')} className="inline-flex items-center gap-3.5 text-left" aria-label="TOUFIK Home">
+            <span className="w-7 h-7 inline-flex items-center justify-center" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                <path d="M5 23L15 5H21L11 23H5Z" className={overDarkHero ? 'fill-volt' : 'fill-volt-light dark:fill-volt'} />
+                <path d="M14 23L20 12H24L18 23H14Z" className={overDarkHero ? 'fill-[#F3F6F4]' : 'fill-charcoal dark:fill-[#F3F6F4]'} opacity="0.85" />
+              </svg>
+            </span>
+            <span className={`w-px h-[22px] ${overDarkHero ? 'bg-[#F3F6F4]/30' : 'bg-charcoal/30 dark:bg-[#F3F6F4]/25'}`} />
+            <span className="text-base font-extrabold tracking-[0.14em] uppercase">TOUFIK</span>
+          </button>
+
+          <div className="flex items-center gap-4">
+            <CircleButton
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle Light/Dark Theme"
+              title="Toggle Theme"
+              className={`w-10 h-10 rounded-full border inline-flex items-center justify-center ${
+                overDarkHero ? 'border-[#F3F6F4]/35 text-[#F3F6F4]' : 'border-charcoal/30 dark:border-[#F3F6F4]/30'
+              }`}
+            >
+              {dark ? (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </CircleButton>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((v) => !v)}
+              aria-expanded={drawerOpen}
+              className="group inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] py-2 px-1"
+            >
+              <span>{drawerOpen ? 'Close' : 'Menu'}</span>
+              <span aria-hidden="true" className="grid grid-cols-2 gap-1 transition-transform duration-300 group-hover:rotate-45">
+                {[0, 1, 2, 3].map((i) => (
+                  <span
+                    key={i}
+                    className={`w-1 h-1 rounded-full transition-colors ${
+                      overDarkHero
+                        ? 'bg-[#F3F6F4] group-hover:bg-volt'
+                        : 'bg-charcoal dark:bg-[#F3F6F4] group-hover:bg-volt-light dark:group-hover:bg-volt'
+                    }`}
+                  />
+                ))}
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        onClick={() => setDrawerOpen(false)}
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[540] transition-opacity duration-300 ${
+          drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      />
+
+      <aside
+        aria-hidden={!drawerOpen}
+        className={`fixed top-0 right-0 w-[min(440px,100vw)] h-screen bg-paper dark:bg-charcoal border-l border-charcoal/15 dark:border-[#F3F6F4]/10 z-[560] pt-[calc(90px+2rem)] px-10 pb-10 flex flex-col justify-between transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          drawerOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <nav className="flex flex-col gap-3.5" aria-label="Primary Navigation">
+          {navItems.map((item) => {
+            const isActive =
+              (item.page === 'works' && page === 'works') ||
+              (item.page === 'about' && page === 'about') ||
+              (item.page === 'skills' && page === 'skills') ||
+              (item.page === 'contact' && page === 'contact') ||
+              (item.page === 'home' && page === 'home' && item.hash === '#home');
+            return (
+              <button
+                key={item.num}
+                type="button"
+                onClick={() => handleNav(item.page, item.hash)}
+                className={`flex items-baseline gap-4 text-[clamp(1.75rem,3vw,2.3rem)] font-bold uppercase tracking-[-0.02em] py-1.5 text-left transition-all duration-200 hover:translate-x-2 hover:text-volt-light dark:hover:text-volt ${
+                  isActive ? 'text-volt-light dark:text-volt' : ''
+                }`}
+              >
+                <span className="text-xs font-bold tracking-[0.16em] opacity-55">{item.num}</span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="border-t border-charcoal/15 dark:border-[#F3F6F4]/10 pt-6 flex flex-col gap-5">
+          <div>
+            <div className="text-[11px] font-bold tracking-[0.2em] opacity-50 mb-2.5">SOCIALS</div>
+            <div className="flex gap-5 text-sm font-semibold">
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">Facebook</a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">LinkedIn</a>
+              <a href="https://github.com/mdtoufikhasan" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">GitHub</a>
+            </div>
+          </div>
+
+          <CircleButton
+            type="button"
+            onClick={() => handleNav('contact', '')}
+            className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30"
+          >
+            DOWNLOAD CV
+          </CircleButton>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+/* ==========================================================================
+   ICON HELPER FOR METHODOLOGY
+   ========================================================================== */
+function MethodIcon({ type }) {
+  if (type === 'search') {
+    return (
+      <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+      </svg>
+    );
+  }
+  if (type === 'square') {
+    return (
+      <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="18" height="18" rx="1" />
+      </svg>
+    );
+  }
+  if (type === 'code') {
+    return (
+      <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    </svg>
+  );
+}
+
+/* ==========================================================================
+   PROJECT CARD (SHARED BETWEEN HOME & WORKS ARCHIVE)
+   ========================================================================== */
+function ProjectCard({ p, onClick, extraClass = '' }) {
+  return (
+    <CircleBox
+      as="article"
+      overlayClass="bg-volt/15"
+      onClick={onClick}
+      className={`group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt hover:border-volt-light dark:hover:border-volt cursor-pointer ${extraClass}`}
+    >
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-charcoal/15 dark:border-[#F3F6F4]/10 bg-[#141414]">
+        <span className="absolute top-3 right-3 z-10 bg-volt text-charcoal-ink text-[9px] font-extrabold tracking-[0.16em] uppercase px-2.5 py-1">
+          {p.badge}
+        </span>
+        <div
+          className="w-full h-full p-4 flex flex-col justify-between transition-transform duration-500 group-hover:scale-105"
+          style={{ background: p.grad }}
+        >
+          <div className="flex items-center gap-2.5 pr-28 text-[9px] tracking-[0.16em] uppercase text-white/55">
+            <span className="flex gap-1">
+              <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
+              <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
+              <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
+            </span>
+            <span>{p.domain}</span>
+          </div>
+          <div>
+            <div className="text-xl font-extrabold tracking-[-0.02em] uppercase text-[#F3F6F4] leading-[1.05] whitespace-pre-line">
+              {p.headline}
+            </div>
+            <div className="text-[11px] text-[#F3F6F4]/65 mt-1.5">{p.sub}</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-6 flex-1">
+        <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">
+          {p.cat}
+        </div>
+        <h3 className="text-[21px] font-extrabold tracking-[-0.01em] mb-2.5">{p.title}</h3>
+        <p className="text-sm opacity-75 leading-relaxed">{p.desc}</p>
+      </div>
+
+      <div className="px-6 py-3.5 border-t border-charcoal/15 dark:border-[#F3F6F4]/10 flex items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {p.tags.map((t) => (
+            <span key={t} className="text-[9px] font-bold tracking-[0.12em] uppercase px-2 py-1 border border-charcoal/15 dark:border-[#F3F6F4]/15 opacity-75">
+              {t}
+            </span>
+          ))}
+        </div>
+        <span className="text-lg font-bold text-volt-light dark:text-volt transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+          ↗
+        </span>
+      </div>
+    </CircleBox>
+  );
+}
+
+/* ==========================================================================
+   SOJOURNER-INSPIRED THREE.JS HOLOGRAPHIC RINGED PLANET (CHARCOAL + #CAFB3D)
+   ========================================================================== */
+function HeroThreeCanvas() {
+  const mountRef = useRef(null);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container || typeof THREE === 'undefined') return;
+
+    const scene = new THREE.Scene();
+    const width = container.clientWidth || 640;
+    const height = container.clientHeight || 480;
+
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 140);
+    camera.position.set(0, 0.1, 6.4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x0c0e0d, 1);
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    // Master planet system group (offset gracefully to the right on wide screens)
+    const planetSystem = new THREE.Group();
+    planetSystem.rotation.z = -0.32;
+    scene.add(planetSystem);
+
+    const updatePlanetLayout = (w) => {
+      if (w >= 1024) {
+        planetSystem.position.x = 1.65;
+        planetSystem.scale.setScalar(1.08);
+      } else {
+        planetSystem.position.x = 0.25;
+        planetSystem.scale.setScalar(0.86);
+      }
+    };
+    updatePlanetLayout(width);
+
+    const sunDir = new THREE.Vector3(0.82, 0.35, 0.48).normalize();
+
+    // 1. Soft Radial Phosphor Bloom Halo behind planet
+    const haloCanvas = document.createElement('canvas');
+    haloCanvas.width = 256;
+    haloCanvas.height = 256;
+    const hCtx = haloCanvas.getContext('2d');
+    const hGrad = hCtx.createRadialGradient(128, 128, 12, 128, 128, 128);
+    hGrad.addColorStop(0, 'rgba(202, 251, 61, 0.34)');
+    hGrad.addColorStop(0.38, 'rgba(202, 251, 61, 0.13)');
+    hGrad.addColorStop(0.72, 'rgba(130, 180, 30, 0.03)');
+    hGrad.addColorStop(1, 'rgba(12, 14, 13, 0)');
+    hCtx.fillStyle = hGrad;
+    hCtx.fillRect(0, 0, 256, 256);
+    const haloTex = new THREE.CanvasTexture(haloCanvas);
+    const haloMat = new THREE.SpriteMaterial({
+      map: haloTex,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const haloSprite = new THREE.Sprite(haloMat);
+    haloSprite.scale.set(6.0, 6.0, 1);
+    haloSprite.position.set(width >= 1024 ? 1.9 : 0.3, 0.15, -0.8);
+    scene.add(haloSprite);
+
+    // 2. Core Dark Occluder Sphere with Custom Fresnel + Terminator Shader
+    const coreGeo = new THREE.SphereGeometry(1.42, 64, 64);
+    const coreMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uSunDir: { value: sunDir },
+        uAccent: { value: new THREE.Color(0xcafb3d) },
+        uHot: { value: new THREE.Color(0xf4ffd0) },
+        uDark: { value: new THREE.Color(0x0c0e0d) },
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        void main() {
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vViewPos = -mvPos.xyz;
+          vNormal = normalize(normalMatrix * normal);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunDir;
+        uniform vec3 uAccent;
+        uniform vec3 uHot;
+        uniform vec3 uDark;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        void main() {
+          vec3 N = normalize(vNormal);
+          vec3 V = normalize(vViewPos);
+          float ndl = max(dot(N, normalize(uSunDir)), 0.0);
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+          float lit = smoothstep(0.05, 0.92, ndl);
+          vec3 col = mix(uDark, uAccent * 0.58, lit);
+          col = mix(col, uHot, pow(ndl, 3.2) * 0.72);
+          col += uAccent * fresnel * (0.28 + 0.85 * lit);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    const coreSphere = new THREE.Mesh(coreGeo, coreMat);
+    planetSystem.add(coreSphere);
+
+    // 3. Crisp Latitude / Longitude Wireframe Graticule
+    const gratRadius = 1.432;
+    const gratVerts = [];
+    const latSteps = 10;
+    const lonSteps = 16;
+    const segs = 64;
+
+    for (let i = 1; i < latSteps; i++) {
+      const phi = (i / latSteps) * Math.PI;
+      const y = Math.cos(phi) * gratRadius;
+      const r = Math.sin(phi) * gratRadius;
+      for (let j = 0; j < segs; j++) {
+        const a1 = (j / segs) * Math.PI * 2;
+        const a2 = ((j + 1) / segs) * Math.PI * 2;
+        gratVerts.push(Math.cos(a1) * r, y, Math.sin(a1) * r, Math.cos(a2) * r, y, Math.sin(a2) * r);
+      }
+    }
+    for (let i = 0; i < lonSteps; i++) {
+      const theta = (i / lonSteps) * Math.PI * 2;
+      for (let j = 0; j < segs; j++) {
+        const p1 = (j / segs) * Math.PI;
+        const p2 = ((j + 1) / segs) * Math.PI;
+        gratVerts.push(
+          Math.sin(p1) * Math.cos(theta) * gratRadius, Math.cos(p1) * gratRadius, Math.sin(p1) * Math.sin(theta) * gratRadius,
+          Math.sin(p2) * Math.cos(theta) * gratRadius, Math.cos(p2) * gratRadius, Math.sin(p2) * Math.sin(theta) * gratRadius
+        );
+      }
+    }
+    const gratGeo = new THREE.BufferGeometry();
+    gratGeo.setAttribute('position', new THREE.Float32BufferAttribute(gratVerts, 3));
+    const gratMat = new THREE.LineBasicMaterial({
+      color: 0xcafb3d,
+      transparent: true,
+      opacity: 0.24,
+    });
+    const graticule = new THREE.LineSegments(gratGeo, gratMat);
+    planetSystem.add(graticule);
+
+    // 4. Stippled Holographic Point-Cloud Surface (4,200 Fibonacci-sphere points)
+    const ptCount = 4200;
+    const ptPos = new Float32Array(ptCount * 3);
+    const ptSize = new Float32Array(ptCount);
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < ptCount; i++) {
+      const y = 1 - (i / (ptCount - 1)) * 2;
+      const radiusAtY = Math.sqrt(1 - y * y);
+      const theta = goldenAngle * i;
+      // Subtle latitude band clustering like radar scanlines
+      const jitter = 1.44 + (Math.sin(y * 28.0) * 0.006);
+      ptPos[i * 3] = Math.cos(theta) * radiusAtY * jitter;
+      ptPos[i * 3 + 1] = y * jitter;
+      ptPos[i * 3 + 2] = Math.sin(theta) * radiusAtY * jitter;
+      ptSize[i] = 1.4 + Math.random() * 2.2;
+    }
+
+    const ptGeo = new THREE.BufferGeometry();
+    ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
+    ptGeo.setAttribute('aSize', new THREE.BufferAttribute(ptSize, 1));
+
+    const ptMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uSunDir: { value: sunDir },
+        uAccent: { value: new THREE.Color(0xcafb3d) },
+        uHot: { value: new THREE.Color(0xf6ffdc) },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute float aSize;
+        uniform vec3 uSunDir;
+        uniform float uPixelRatio;
+        varying float vLit;
+        void main() {
+          vec3 worldNorm = normalize(normalMatrix * normalize(position));
+          vLit = dot(worldNorm, normalize(uSunDir));
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mvPos;
+          float sizeBoost = mix(0.65, 1.45, smoothstep(-0.2, 0.9, vLit));
+          gl_PointSize = aSize * sizeBoost * uPixelRatio * (5.2 / -mvPos.z);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uAccent;
+        uniform vec3 uHot;
+        varying float vLit;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          float soft = smoothstep(0.5, 0.08, d);
+          float lit = smoothstep(-0.25, 0.85, vLit);
+          vec3 col = mix(uAccent * 0.45, uHot, pow(lit, 2.2));
+          float alpha = soft * (0.14 + 0.86 * lit);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+    const stipplePoints = new THREE.Points(ptGeo, ptMat);
+    planetSystem.add(stipplePoints);
+
+    // 5. Tilted Concentric Planetary Ring System (Uranus ~78 deg tilt + Cassini gaps)
+    const ringGeo = new THREE.RingGeometry(1.78, 3.05, 128, 1);
+    const ringMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uAccent: { value: new THREE.Color(0xcafb3d) },
+        uHot: { value: new THREE.Color(0xf4ffd0) },
+        uTime: { value: 0 },
+      },
+      side: THREE.DoubleSide,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec3 vPos;
+        void main() {
+          vPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uAccent;
+        uniform vec3 uHot;
+        uniform float uTime;
+        varying vec3 vPos;
+        void main() {
+          float r = length(vPos.xy);
+          float t = (r - 1.78) / (3.05 - 1.78);
+          if (t < 0.0 || t > 1.0) discard;
+
+          // Multi-band concentric rings with dark Cassini-style gaps
+          float b1 = smoothstep(0.02, 0.06, t) * (1.0 - smoothstep(0.14, 0.18, t));
+          float b2 = smoothstep(0.24, 0.27, t) * (1.0 - smoothstep(0.46, 0.50, t));
+          float b3 = smoothstep(0.56, 0.58, t) * (1.0 - smoothstep(0.64, 0.67, t));
+          float outerGhost = smoothstep(0.84, 0.88, t) * (1.0 - smoothstep(0.92, 0.96, t)) * 0.42;
+
+          float fineLines = 0.62 + 0.38 * sin(r * 62.0 + uTime * 0.4);
+          float band = (b1 * 0.55 + b2 * 0.85 + b3 * 0.6 + outerGhost) * fineLines;
+
+          // Subtle directional brightness across ring arc
+          float arcLit = 0.45 + 0.55 * smoothstep(-2.4, 2.4, vPos.x + vPos.y * 0.35);
+          vec3 col = mix(uAccent, uHot, arcLit * 0.45);
+
+          gl_FragColor = vec4(col, band * arcLit * 0.62);
+        }
+      `,
+    });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = Math.PI * 0.44;
+    ringMesh.rotation.y = Math.PI * 0.32;
+    planetSystem.add(ringMesh);
+
+    // 6. Deep-Space Spectral Starfield (950 stars)
+    const starCount = 950;
+    const starPos = new Float32Array(starCount * 3);
+    const starCol = new Float32Array(starCount * 3);
+    const palette = [
+      new THREE.Color(0xabcfff),
+      new THREE.Color(0xf3f6f4),
+      new THREE.Color(0xf4cd72),
+      new THREE.Color(0xcafb3d),
+      new THREE.Color(0xe1efff),
+    ];
+    for (let i = 0; i < starCount; i++) {
+      const r = 10 + Math.random() * 26;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      starPos[i * 3 + 2] = r * Math.cos(phi);
+      const c = palette[Math.floor(Math.random() * palette.length)];
+      starCol[i * 3] = c.r;
+      starCol[i * 3 + 1] = c.g;
+      starCol[i * 3 + 2] = c.b;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: 0.085,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+    });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    // Smooth Window Mouse Parallax
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+
+    const onPointerMove = (e) => {
+      target.x = (e.clientX / window.innerWidth - 0.5) * 0.65;
+      target.y = (e.clientY / window.innerHeight - 0.5) * 0.45;
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || 640;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      updatePlanetLayout(w);
+      haloSprite.position.x = w >= 1024 ? 1.9 : 0.3;
+    });
+    resizeObserver.observe(container);
+
+    let rafId;
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      ringMat.uniforms.uTime.value = t;
+
+      current.x += (target.x - current.x) * 0.045;
+      current.y += (target.y - current.y) * 0.045;
+
+      // Slow axial spin of planet + graticule + stipple cloud
+      coreSphere.rotation.y = t * 0.14;
+      graticule.rotation.y = t * 0.14;
+      stipplePoints.rotation.y = t * 0.14;
+
+      planetSystem.rotation.y = current.x;
+      planetSystem.rotation.x = current.y;
+      planetSystem.position.y = Math.sin(t * 0.9) * 0.08 + (container.clientWidth >= 1024 ? 0.15 : -0.15);
+
+      stars.rotation.y = t * 0.015;
+      stars.rotation.x = current.y * 0.12;
+
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      haloTex.dispose();
+      haloMat.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
+      gratGeo.dispose();
+      gratMat.dispose();
+      ptGeo.dispose();
+      ptMat.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
+      starGeo.dispose();
+      starMat.dispose();
+      renderer.dispose();
+    };
+  }, []);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#0c0e0d]">
+      <div ref={mountRef} className="w-full h-full" />
+
+      {/* Subtle CRT Scanline Overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage: 'repeating-linear-gradient(0deg, rgba(202,251,61,0.35) 0px, rgba(202,251,61,0.35) 1px, transparent 1px, transparent 4px)',
+        }}
+      />
+
+      {/* Left-side readability gradient so Hero typography pops crisply */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0c0e0d]/92 via-[#0c0e0d]/55 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0c0e0d] to-transparent" />
+    </div>
+  );
+}
+
+/* ==========================================================================
+   HOME PAGE
+   ========================================================================== */
+function HomePage({ navigate }) {
+  const containerRef = useRef(null);
+  const [activeCap, setActiveCap] = useState(0);
+  const [slideIdx, setSlideIdx] = useState(2);
+  const testimonialTrackRef = useRef(null);
+  const dragStartRef = useRef(null);
+  const dragDeltaRef = useRef(0);
+  const didDragRef = useRef(false);
+  const [stepIdx, setStepIdx] = useState(0);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+  const [utcTime, setUtcTime] = useState('--:--:-- UTC+6');
+
+  useEffect(() => {
+    const updateClock = () => {
+      const fullTime = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Dhaka',
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      });
+      setUtcTime(`${fullTime} UTC+6`);
+    };
+    updateClock();
+    const id = setInterval(updateClock, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-anim', {
+        y: 36,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power3.out',
+        delay: 0.2,
+      });
+
+      gsap.utils.toArray('.gsap-reveal').forEach((el) => {
+        gsap.from(el, {
+          y: 32,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        });
+      });
+    }, containerRef);
+    return () => ctx.revert();
+  }, []);
+
+  const currentCap = CAPABILITIES[activeCap];
+  const featuredWorks = ARCHIVE_PROJECTS.slice(0, 6);
+  const currentStep = UPLINK_STEPS[stepIdx];
+
+  const handleUplinkSubmit = (e) => {
+    e.preventDefault();
+    if (!formData[currentStep.key].trim()) return;
+    if (stepIdx < UPLINK_STEPS.length - 1) setStepIdx((s) => s + 1);
+    else setSubmitted(true);
+  };
+
+  return (
+    <main ref={containerRef}>
+      {/* SECTION 0: HERO (FULL-BLEED THREE.JS 3D BACKGROUND) */}
+      <section
+        id="home"
+        className="relative min-h-screen flex flex-col justify-between pt-[calc(64px+clamp(44px,6vw,84px))] lg:pt-[calc(90px+clamp(48px,6vw,96px))] overflow-hidden bg-[#0c0e0d] text-[#F3F6F4]"
+      >
+        {/* Full-bleed Three.js Holographic Planet Background */}
+        <HeroThreeCanvas />
+
+        <div className="relative z-10 w-full px-[clamp(16px,3vw,40px)] flex-1 flex items-center pb-[clamp(48px,6vw,80px)]">
+          <div className="max-w-4xl">
+            <div className="hero-anim inline-flex items-center gap-2.5 mb-5 text-[11px] font-bold tracking-[0.2em] uppercase text-[#F3F6F4]/80">
+              <svg
+                className="w-4 h-4 text-volt animate-[spin_10s_linear_infinite]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18" />
+                <path d="M12 3a14 14 0 0 1 0 18" />
+                <path d="M12 3a14 14 0 0 0 0 18" />
+              </svg>
+              <span>AVAILABLE FOR GLOBAL MISSIONS</span>
+            </div>
+
+            <h1 className="hero-anim text-[clamp(2.6rem,5.8vw,5.75rem)] font-light leading-[0.95] tracking-[-0.04em] uppercase mb-[clamp(28px,3.8vw,44px)] text-[#F3F6F4]">
+              CMS DEVELOPER<br />
+              &amp; <span className="text-volt font-medium">DIGITAL GROWTH</span><br />
+              ARCHITECT.
+            </h1>
+
+            <div className="hero-anim flex flex-wrap gap-4 items-center">
+              <CircleButton
+                type="button"
+                onClick={() => navigate('works', '')}
+                className="rounded-full py-[clamp(0.85rem,1.8vw,1rem)] px-[clamp(1.6rem,3.2vw,2.5rem)] text-xs font-bold uppercase tracking-[0.15em] bg-[#F3F6F4] text-charcoal border border-[#F3F6F4]"
+              >
+                EXPLORE_WORKS
+              </CircleButton>
+              <CircleButton
+                type="button"
+                onClick={() => navigate('contact', '')}
+                className="rounded-full py-[clamp(0.85rem,1.8vw,1rem)] px-[clamp(1.6rem,3.2vw,2.5rem)] text-xs font-bold uppercase tracking-[0.15em] bg-transparent text-[#F3F6F4] border border-[#F3F6F4]/35"
+              >
+                START_MISSION
+              </CircleButton>
+            </div>
+          </div>
+        </div>
+
+        {/* Giant Marquee */}
+        <div aria-hidden="true" className="relative z-10 border-t border-[#F3F6F4]/12 py-[clamp(18px,2.5vw,32px)] overflow-hidden whitespace-nowrap flex">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="inline-flex items-center gap-[clamp(32px,5vw,68px)] pr-[clamp(32px,5vw,68px)] animate-marquee">
+              <span className="text-[clamp(4.2rem,11vw,11rem)] font-light leading-[0.9] tracking-[-0.04em] uppercase text-[#F3F6F4]">BUILD SMARTER</span>
+              <span className="text-[clamp(2rem,5vw,4.5rem)] text-volt font-bold">/</span>
+              <span className="text-[clamp(4.2rem,11vw,11rem)] font-light leading-[0.9] tracking-[-0.04em] uppercase text-[#F3F6F4]">GROW FASTER</span>
+              <span className="text-[clamp(2rem,5vw,4.5rem)] text-volt font-bold">/</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 1: 01 / THE ARCHITECT */}
+      <section id="about" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(36px,5vw,72px)] items-start mb-[clamp(48px,6vw,80px)]">
+            <div className="gsap-reveal lg:sticky lg:top-[122px]">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+                <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+                01 / THE ARCHITECT
+              </div>
+              <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+                BUILDING<br />
+                <span className="text-volt-light dark:text-volt">POWERFUL WEBSITES</span><br />
+                THAT <span className="text-volt-light dark:text-volt">DRIVE GROWTH.</span>
+              </h2>
+            </div>
+
+            <div className="gsap-reveal">
+              <div className="relative border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-black overflow-hidden aspect-[4/3.8] w-full mb-8">
+                <img src="public/assets/toufik-portrait.jpg" alt="Md Toufik Hasan Portrait" className="w-full h-full object-cover object-top" />
+              </div>
+
+              <div className="space-y-4 text-base leading-[1.65] opacity-75 mb-8">
+                <p>
+                  I build <span className="text-volt-light dark:text-volt font-semibold">high-converting CMS websites</span> across{' '}
+                  <strong className="opacity-100 font-semibold">WordPress, Shopify, Wix, and Squarespace</strong> — engineered for speed, clean UX, and real business results.
+                </p>
+                <p>
+                  Beyond development, I drive measurable visibility through next-generation{' '}
+                  <strong className="opacity-100 font-semibold">Digital Marketing</strong>: combining{' '}
+                  <span className="text-volt-light dark:text-volt font-semibold">SEO, AIO (AI Optimization), and GEO (Generative Engine Optimization)</span>{' '}
+                  so your brand dominates both traditional search engines and AI answers.
+                </p>
+                <p>
+                  Based in <strong className="opacity-100 font-semibold">Dhaka, Bangladesh</strong> and partnering with ambitious founders and global brands to launch powerful stores, service websites, and search-dominant digital ecosystems.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 pt-6 border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+                <div>
+                  <div className="text-[11px] font-bold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-3">CMS PLATFORMS</div>
+                  <ul className="space-y-2 text-[13px] font-semibold tracking-[0.08em] uppercase">
+                    <li>WordPress</li><li>Shopify</li><li>Wix &amp; Wix Studio</li><li>Squarespace</li>
+                  </ul>
+                </div>
+                <div>
+                  <div className="text-[11px] font-bold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-3">DIGITAL MARKETING</div>
+                  <ul className="space-y-2 text-[13px] font-semibold tracking-[0.08em] uppercase">
+                    <li>SEO (Search Engine)</li><li>AIO (AI Optimization)</li><li>GEO (Generative Engine)</li><li>Conversion Growth</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Column Metrics */}
+          <div className="gsap-reveal grid grid-cols-2 md:grid-cols-4 gap-6 py-[clamp(28px,4vw,44px)] border-y border-charcoal/15 dark:border-[#F3F6F4]/10 mb-[clamp(48px,6vw,72px)]">
+            {[
+              { val: '03+', label: 'YEARS EXPERIENCE' },
+              { val: '45%', label: 'EFFICIENCY GAIN' },
+              { val: '1.2M', label: 'CODEBASE LINES' },
+              { val: '250%', label: 'GROWTH SURGE' },
+            ].map((m) => (
+              <div key={m.label} className="flex flex-col gap-1.5">
+                <span className="text-[clamp(2.4rem,4.5vw,4rem)] font-extrabold leading-none tracking-[-0.03em] text-volt-light dark:text-volt">{m.val}</span>
+                <span className="text-[11px] font-bold tracking-[0.18em] uppercase opacity-55">{m.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Working Methodology (Clean seamless grid) */}
+          <div className="gsap-reveal">
+            <div className="text-center text-[11px] font-bold tracking-[0.24em] uppercase opacity-55 mb-6">WORKING METHODOLOGY</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal/15 dark:border-[#F3F6F4]/10">
+              {METHODOLOGY.map((item) => (
+                <CircleBox
+                  key={item.num}
+                  as="article"
+                  lift={false}
+                  overlayClass="bg-volt dark:bg-volt"
+                  className="group border-r border-b border-charcoal/15 dark:border-[#F3F6F4]/10 p-[clamp(26px,3vw,38px)] hover:text-charcoal-ink"
+                >
+                  <div className="flex items-center justify-between mb-7">
+                    <span className="text-xs font-bold tracking-[0.18em] text-volt-light dark:text-volt group-hover:text-charcoal-ink transition-colors">{item.num}</span>
+                    <MethodIcon type={item.icon} />
+                  </div>
+                  <h3 className="text-lg font-extrabold tracking-[0.05em] uppercase mb-3 group-hover:text-charcoal-ink transition-colors">{item.title}</h3>
+                  <p className="text-sm opacity-75 leading-relaxed group-hover:text-charcoal-ink group-hover:opacity-90 transition-colors">{item.desc}</p>
+                </CircleBox>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: 02 / CAPABILITIES */}
+      <section id="capabilities" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="gsap-reveal">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+              <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+              02 / CAPABILITIES
+            </div>
+            <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+              PRECISION<br />
+              <span className="text-volt-light dark:text-volt">DYNAMICS.</span>
+            </h2>
+          </div>
+
+          <div className="gsap-reveal mt-[clamp(28px,4vw,48px)] border border-charcoal/15 dark:border-[#F3F6F4]/10">
+            <CircleBox lift={false} overlayClass="bg-volt/10 dark:bg-volt/10" className="bg-white dark:bg-charcoal-card p-[clamp(28px,5vw,60px)] min-h-[300px] justify-center">
+              <div className="text-[11px] font-bold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-3.5">{currentCap.code}</div>
+              <h3 className="text-[clamp(2rem,4.2vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.025em] uppercase mb-4">{currentCap.title}</h3>
+              <p className="max-w-[660px] opacity-75 text-base leading-relaxed mb-7">{currentCap.desc}</p>
+              <div className="flex flex-wrap gap-2">
+                {currentCap.tags.map((tag) => (
+                  <span key={tag} className="text-[10px] font-bold tracking-[0.14em] uppercase px-3 py-1.5 border border-charcoal/30 dark:border-[#F3F6F4]/25">{tag}</span>
+                ))}
+              </div>
+              <div aria-hidden="true" className="pointer-events-none select-none absolute right-[clamp(16px,3vw,44px)] -bottom-4 text-[clamp(7rem,16vw,14rem)] font-black leading-[0.85] text-charcoal/[0.05] dark:text-[#F3F6F4]/[0.045]">
+                {currentCap.num}
+              </div>
+            </CircleBox>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 border-t border-charcoal/15 dark:border-[#F3F6F4]/10" role="tablist">
+              {CAPABILITIES.map((cap, idx) => {
+                const isActive = idx === activeCap;
+                return (
+                  <CircleButton
+                    key={cap.num}
+                    type="button"
+                    role="tab"
+                    lift={false}
+                    aria-selected={isActive}
+                    onClick={() => setActiveCap(idx)}
+                    overlayClass="bg-volt text-charcoal-ink"
+                    className="p-5 md:p-6 text-left border-b md:border-b-0 md:border-r last:border-r-0 border-charcoal/15 dark:border-[#F3F6F4]/10 bg-paper dark:bg-charcoal"
+                  >
+                    <div className="flex flex-col items-start gap-1.5 w-full">
+                      <span className={`text-[11px] font-bold tracking-[0.16em] ${isActive ? 'text-volt-light dark:text-volt opacity-100' : 'opacity-50'}`}>{cap.num}</span>
+                      <span className="text-[13px] font-extrabold tracking-[0.08em] uppercase">{cap.tabName}</span>
+                    </div>
+                  </CircleButton>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: 03 / ARCHITECTURE (TECH STACK) */}
+      <section id="skills" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="gsap-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-[clamp(32px,4vw,52px)]">
+            <div>
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+                <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+                03 / ARCHITECTURE
+              </div>
+              <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+                TECH<br /><span className="text-volt-light dark:text-volt">STACK.</span>
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-7">
+              {[{ val: '50+', label: 'TOOLS' }, { val: '100%', label: 'PERFORMANCE' }, { val: '0.8s', label: 'LOAD AVG' }].map((m) => (
+                <div key={m.label} className="flex flex-col gap-0.5">
+                  <span className="text-[clamp(1.35rem,2.2vw,1.85rem)] font-extrabold text-volt-light dark:text-volt leading-tight">{m.val}</span>
+                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase opacity-55">{m.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="gsap-reveal border-y border-charcoal/15 dark:border-[#F3F6F4]/10">
+            {STACK_ROWS.map((row, rowIdx) => (
+              <div key={row.category} className="grid grid-cols-1 md:grid-cols-[230px_1fr] items-center border-b last:border-b-0 border-charcoal/15 dark:border-[#F3F6F4]/10">
+                <div className="pt-5 pb-3 md:py-6 md:pr-6 md:border-r border-charcoal/15 dark:border-[#F3F6F4]/10 text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt">
+                  {row.category}
+                </div>
+                <div className="marquee-group overflow-hidden flex py-4 [mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)]">
+                  {[0, 1].map((dup) => (
+                    <div key={dup} aria-hidden={dup === 1} className={`inline-flex gap-3 pr-3 ${rowIdx % 2 === 1 ? 'animate-marquee-reverse' : 'animate-marquee'}`}>
+                      {row.items.map((tool) => (
+                        <CircleBox
+                          key={`${dup}-${tool}`}
+                          as="span"
+                          overlayClass="bg-volt"
+                          className="group inline-flex items-center px-4 py-2.5 bg-paper-alt dark:bg-charcoal-alt border border-charcoal/15 dark:border-[#F3F6F4]/12 text-[13px] font-bold tracking-[0.04em] whitespace-nowrap hover:text-charcoal-ink hover:border-volt"
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <span className="w-2.5 h-2.5 border border-current inline-flex items-center justify-center">
+                              <span className="w-1 h-1 bg-volt-light dark:bg-volt group-hover:bg-charcoal-ink" />
+                            </span>
+                            <span>{tool}</span>
+                          </span>
+                        </CircleBox>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: 04 / SELECTED WORKS */}
+      <section id="works" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="gsap-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-[clamp(32px,4vw,52px)]">
+            <div>
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+                <span className="w-[7px] h-[7px] rounded-full bg-volt-light dark:bg-volt inline-block" />
+                04 / SELECTED WORKS
+              </div>
+              <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+                SELECTED<br /><span className="text-volt-light dark:text-volt">WORKS.</span>
+              </h2>
+            </div>
+            <div>
+              <p className="text-[13px] opacity-55 mb-3.5">Hover a card to inspect visual details and explore architecture.</p>
+              <div className="flex flex-wrap gap-7">
+                {[{ val: '47', label: 'PROJECTS' }, { val: '03+', label: 'YEARS' }, { val: '12+', label: 'CLIENTS' }].map((m) => (
+                  <div key={m.label} className="flex flex-col gap-0.5">
+                    <span className="text-[clamp(1.35rem,2.2vw,1.85rem)] font-extrabold text-volt-light dark:text-volt leading-tight">{m.val}</span>
+                    <span className="text-[10px] font-bold tracking-[0.16em] uppercase opacity-55">{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="gsap-reveal grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {featuredWorks.map((p) => (
+              <ProjectCard key={p.title} p={p} onClick={() => navigate('works', '')} />
+            ))}
+          </div>
+
+          <div className="gsap-reveal mt-8 pt-5 border-t border-charcoal/15 dark:border-[#F3F6F4]/10 flex flex-wrap items-center justify-between gap-4 text-[11px] font-bold tracking-[0.18em] uppercase">
+            <span className="opacity-55">ARCHIVE V3.2 · 18 PROJECTS · 2023–2026</span>
+            <button type="button" onClick={() => navigate('works', '')} className="hover:text-volt-light dark:hover:text-volt transition-colors">
+              VIEW FULL PROJECT ARCHIVE ↗
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: 05 / TESTIMONIALS */}
+      <section id="testimonials" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="gsap-reveal">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+              <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+              05 / TESTIMONIALS
+            </div>
+            <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+              INDUSTRIAL<br /><span className="text-volt-light dark:text-volt">TRUST.</span>
+            </h2>
+          </div>
+
+          <div
+            className="gsap-reveal mt-[clamp(36px,4.5vw,56px)] overflow-hidden py-6 cursor-grab active:cursor-grabbing select-none touch-pan-y"
+            style={{ '--card-w': 'min(86vw, 520px)', '--gap': '48px' }}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              dragStartRef.current = e.clientX;
+              dragDeltaRef.current = 0;
+              didDragRef.current = false;
+              if (testimonialTrackRef.current) {
+                gsap.killTweensOf(testimonialTrackRef.current);
+              }
+            }}
+            onPointerMove={(e) => {
+              if (dragStartRef.current === null || !testimonialTrackRef.current) return;
+              const dx = e.clientX - dragStartRef.current;
+              if (Math.abs(dx) > 6) didDragRef.current = true;
+              dragDeltaRef.current = dx;
+              gsap.to(testimonialTrackRef.current, {
+                x: dx * 0.85,
+                duration: 0.25,
+                ease: 'power2.out',
+                overwrite: 'auto',
+              });
+            }}
+            onPointerUp={(e) => {
+              if (dragStartRef.current === null) return;
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+              const dx = dragDeltaRef.current;
+              if (dx < -45) {
+                setSlideIdx((i) => (i + 1) % TESTIMONIALS.length);
+              } else if (dx > 45) {
+                setSlideIdx((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+              }
+              dragStartRef.current = null;
+              dragDeltaRef.current = 0;
+              if (testimonialTrackRef.current) {
+                gsap.to(testimonialTrackRef.current, {
+                  x: 0,
+                  duration: 0.75,
+                  ease: 'power4.out',
+                  overwrite: true,
+                });
+              }
+            }}
+          >
+            <div ref={testimonialTrackRef} className="will-change-transform">
+              <div
+                className="flex items-stretch transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  gap: 'var(--gap)',
+                  transform: `translateX(calc(50% - var(--card-w) / 2 - ${slideIdx} * (var(--card-w) + var(--gap))))`,
+                }}
+              >
+                {TESTIMONIALS.map((t, idx) => {
+                  const isActive = idx === slideIdx;
+                  return (
+                    <div
+                      key={t.name}
+                      onClick={() => {
+                        if (!didDragRef.current) setSlideIdx(idx);
+                      }}
+                      style={{ width: 'var(--card-w)' }}
+                      className={`shrink-0 transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive ? 'opacity-100 scale-100' : 'opacity-20 scale-[0.94] hover:opacity-45'
+                      }`}
+                    >
+                      <CircleBox
+                        overlayClass="bg-volt/12"
+                        lift={isActive}
+                        className={`h-full min-h-[380px] sm:min-h-[420px] bg-white dark:bg-charcoal-card border border-charcoal/15 dark:border-[#F3F6F4]/12 p-[clamp(28px,4vw,46px)] justify-between ${
+                          isActive ? 'border-t-2 border-t-volt-light dark:border-t-volt' : ''
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-8">
+                          <span className="text-[10px] font-bold tracking-[0.2em] text-volt-light dark:text-volt uppercase">{t.node}</span>
+                          <div className="flex gap-1.5" aria-label="5 out of 5">
+                            {[0, 1, 2, 3, 4].map((dot) => (<span key={dot} className="w-[5px] h-[5px] rounded-full bg-volt-light dark:bg-volt block" />))}
+                          </div>
+                        </div>
+                        <p className="text-[clamp(1.05rem,1.6vw,1.35rem)] italic font-light leading-[1.65] mb-10 flex-1">
+                          {t.quote}
+                        </p>
+                        <div className="flex items-center gap-4">
+                          <div className="w-11 h-11 rounded-full border border-charcoal/30 dark:border-[#F3F6F4]/25 bg-paper dark:bg-charcoal flex items-center justify-center text-sm font-extrabold text-volt-light dark:text-volt">
+                            {t.avatar}
+                          </div>
+                          <div>
+                            <div className="text-sm font-extrabold tracking-[0.1em] uppercase">{t.name}</div>
+                            <div className="text-[10px] font-semibold tracking-[0.16em] opacity-55 uppercase">{t.role}</div>
+                          </div>
+                        </div>
+                      </CircleBox>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: EXPERIENCE & EDUCATION */}
+      <section id="experience" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="gsap-reveal">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+              <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+              06 / TRAJECTORY
+            </div>
+            <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+              EXPERIENCE &amp; <span className="text-volt-light dark:text-volt">EDUCATION.</span>
+            </h2>
+            <p className="opacity-70 text-[15px] mt-3 mb-[clamp(32px,4vw,52px)]">
+              A structured timeline of CMS engineering, digital marketing growth, and continuous specialization.
+            </p>
+          </div>
+
+          <div className="gsap-reveal grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,5vw,72px)]">
+            {[{ heading: 'WORK EXPERIENCE', count: '3 ROLES', items: EXPERIENCE }, { heading: 'EDUCATION & CERTS', count: '2 ENTRIES', items: EDUCATION }].map((col) => (
+              <div key={col.heading}>
+                <div className="flex items-center justify-between pb-4 border-b border-charcoal/15 dark:border-[#F3F6F4]/10 mb-7">
+                  <h3 className="text-[13px] font-extrabold tracking-[0.2em] uppercase">{col.heading}</h3>
+                  <span className="text-[11px] font-semibold tracking-[0.12em] uppercase opacity-55">{col.count}</span>
+                </div>
+                <div className="relative pl-7 border-l border-charcoal/15 dark:border-[#F3F6F4]/12 space-y-9">
+                  {col.items.map((item) => (
+                    <div key={item.title} className="relative">
+                      <span className={`absolute -left-[34px] top-1.5 w-[11px] h-[11px] rounded-full border-2 border-paper dark:border-charcoal ${item.current ? 'bg-volt-light dark:bg-volt shadow-[0_0_0_4px_rgba(202,251,61,0.22)]' : 'bg-charcoal/35 dark:bg-[#F3F6F4]/30'}`} />
+                      <div className="flex items-center gap-2.5 mb-2">
+                        <span className={`text-[11px] font-bold tracking-[0.16em] uppercase ${item.current ? 'text-volt-light dark:text-volt' : 'opacity-55'}`}>{item.date}</span>
+                        {item.badge && <span className="bg-volt text-charcoal-ink text-[9px] font-extrabold tracking-[0.15em] px-2 py-0.5 uppercase">{item.badge}</span>}
+                      </div>
+                      <h4 className="text-xl font-extrabold mb-1">{item.title}</h4>
+                      <div className="text-[13px] font-semibold opacity-55 mb-2.5">{item.org}</div>
+                      <p className="text-sm opacity-75 leading-relaxed mb-3.5">{item.desc}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {item.tags.map((tag) => (
+                          <span key={tag} className="text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 border border-charcoal/25 dark:border-[#F3F6F4]/25">{tag}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: 07 / THE UPLINK */}
+      <section id="contact" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-[clamp(36px,5vw,72px)] items-start">
+            <div className="gsap-reveal">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+                <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+                07 / THE UPLINK
+              </div>
+              <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+                INITIATE THE<br /><span className="text-volt-light dark:text-volt">COMMUNICATION LINK.</span>
+              </h2>
+              <p className="mt-6 max-w-[480px] opacity-75 text-base leading-[1.65]">
+                Need a high-converting <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">WordPress, Shopify, Wix, or Squarespace</span> site — or ready to scale traffic with{' '}
+                <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">SEO, AIO &amp; GEO</span>? Transmit your mission brief and I will respond within 24 hours.
+              </p>
+            </div>
+
+            <div className="gsap-reveal">
+              <div className="drop-shadow-[0_0_1px_rgba(243,246,244,0.3)]">
+                <form onSubmit={handleUplinkSubmit} className="chamfer-card bg-white dark:bg-charcoal-card p-[clamp(28px,4vw,48px)]" noValidate>
+                  <div className="grid grid-cols-3 gap-2 mb-8">
+                    {[0, 1, 2].map((i) => (
+                      <span key={i} className={`h-[3px] transition-colors duration-300 ${i <= stepIdx ? 'bg-volt-light dark:bg-volt' : 'bg-charcoal/15 dark:bg-[#F3F6F4]/12'}`} />
+                    ))}
+                  </div>
+
+                  {!submitted ? (
+                    <div>
+                      <div className="text-[11px] font-extrabold tracking-[0.22em] text-volt-light dark:text-volt uppercase mb-4">{currentStep.label}</div>
+                      <input
+                        type={currentStep.type}
+                        value={formData[currentStep.key]}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, [currentStep.key]: e.target.value }))}
+                        placeholder={currentStep.placeholder}
+                        className="w-full bg-transparent border-0 border-b-2 border-volt-light dark:border-volt text-[clamp(1.3rem,2.4vw,1.9rem)] font-medium py-3 outline-none mb-4 placeholder:opacity-45"
+                        required
+                      />
+                      <div className="text-[11px] font-bold tracking-[0.2em] opacity-55 mb-9">STEP_0{stepIdx + 1} / 03</div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          {stepIdx > 0 && (
+                            <CircleButton type="button" onClick={() => setStepIdx((s) => s - 1)} className="rounded-full py-3.5 px-7 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">
+                              BACK
+                            </CircleButton>
+                          )}
+                          <CircleButton type="submit" className="rounded-full py-3.5 px-9 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]">
+                            {stepIdx === UPLINK_STEPS.length - 1 ? 'TRANSMIT' : 'CONTINUE'}
+                          </CircleButton>
+                        </div>
+                        <div className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-60">
+                          <strong className="block text-[10px] text-volt-light dark:text-volt mb-0.5">BUFFER_SYNC</strong>
+                          <span>{utcTime}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="py-4">
+                      <h3 className="text-2xl font-extrabold uppercase text-volt-light dark:text-volt mb-2.5">TRANSMISSION RECEIVED ✓</h3>
+                      <p className="opacity-75 mb-5">Thank you, <strong className="opacity-100">{formData.name}</strong>. Your mission brief has been logged on the uplink.</p>
+                      <CircleButton
+                        type="button"
+                        onClick={() => { setFormData({ name: '', email: '', message: '' }); setStepIdx(0); setSubmitted(false); }}
+                        className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30"
+                      >
+                        NEW_TRANSMISSION
+                      </CircleButton>
+                    </div>
+                  )}
+                </form>
+              </div>
+
+              <div className="mt-7 grid grid-cols-2 gap-5 pt-5 border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+                <div>
+                  <div className="text-[10px] font-bold tracking-[0.2em] opacity-55 uppercase mb-1.5">PRIMARY_UPLINK</div>
+                  <a href="mailto:mdtoufikhasan35@gmail.com" className="text-[13px] font-extrabold tracking-[0.08em] uppercase text-volt-light dark:text-volt break-all">
+                    MDTOUFIKHASAN35@GMAIL.COM
+                  </a>
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold tracking-[0.2em] opacity-55 uppercase mb-1.5">LOCATION</div>
+                  <div className="text-[13px] font-extrabold tracking-[0.08em] uppercase">DHAKA, BANGLADESH</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ==========================================================================
+   ABOUT PAGE (IDENTITY PROTOCOL & MANIFESTO — #/about)
+   ========================================================================== */
+const ABOUT_PILLARS = [
+  {
+    code: '01_CMS_ARCHITECTURE',
+    title: 'WordPress Mastery',
+    desc: 'Custom WordPress architectures, WooCommerce engines, Elementor & ACF Pro systems built with clean code, zero bloat, and Core Web Vitals speed.',
+    tags: ['WordPress', 'WooCommerce', 'Elementor', 'ACF Pro'],
+  },
+  {
+    code: '02_COMMERCE_&_BRAND',
+    title: 'Shopify, Wix & Squarespace',
+    desc: 'Conversion-focused Shopify Liquid stores alongside editorial Wix Studio and Squarespace brand sites tailored for effortless scaling and client control.',
+    tags: ['Shopify', 'Liquid', 'Wix Studio', 'Squarespace'],
+  },
+  {
+    code: '03_SEARCH_DOMINANCE',
+    title: 'SEO, AIO & GEO Growth',
+    desc: 'Next-generation Digital Marketing combining Technical SEO, AI Optimization (AIO), and Generative Engine Optimization (GEO) for Google & AI search dominance.',
+    tags: ['Technical SEO', 'AIO', 'GEO', 'Schema Markup'],
+  },
+];
+
+const PROTOCOL_MODULES = [
+  { num: '01', code: 'CMS_101', title: 'WORDPRESS & SHOPIFY' },
+  { num: '02', code: 'WEB_202', title: 'WIX & SQUARESPACE' },
+  { num: '03', code: 'SEO_301', title: 'TECHNICAL SEO' },
+  { num: '04', code: 'AI_402', title: 'AIO & GEO SEARCH' },
+];
+
+function AboutPage({ navigate }) {
+  const aboutRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.about-hero-anim', {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.15,
+      });
+
+      gsap.utils.toArray('.about-reveal').forEach((el) => {
+        gsap.from(el, {
+          y: 30,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        });
+      });
+    }, aboutRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <main ref={aboutRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))]">
+      {/* SECTION 1: IDENTITY PROTOCOL HERO */}
+      <section className="pb-[clamp(56px,7vw,96px)]">
+        <div className="w-full px-[clamp(16px,3vw,40px)] grid grid-cols-1 lg:grid-cols-[1.45fr_0.95fr] gap-[clamp(36px,5vw,76px)] items-start">
+          <div>
+            <div className="about-hero-anim inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] opacity-70 mb-5">
+              <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+              IDENTITY PROTOCOL V4.0
+            </div>
+
+            <h1 className="about-hero-anim text-[clamp(2.8rem,7.2vw,6.2rem)] font-black leading-[0.9] tracking-[-0.04em] uppercase mb-10">
+              THE SYSTEMS<br />
+              <span className="text-volt-light dark:text-volt">MANIFESTO.</span>
+            </h1>
+
+            <div className="about-hero-anim grid grid-cols-1 md:grid-cols-2 gap-8 text-[15px] sm:text-base leading-[1.7] opacity-75 mb-10">
+              <p>
+                I am <strong className="opacity-100 font-semibold">Md Toufik Hasan</strong> — a multidisciplinary CMS Developer who treats every website as a high-performance growth asset. Across{' '}
+                <strong className="opacity-100 font-semibold">WordPress, Shopify, Wix, and Squarespace</strong>, I engineer clean, fast, conversion-ready platforms built to outlast trends.
+              </p>
+              <p>
+                Great design means nothing without visibility. That is why my engineering is fused with modern{' '}
+                <strong className="opacity-100 font-semibold">Digital Marketing — SEO, AIO, and GEO</strong> — positioning brands to rank at the top of both Google Search and next-gen AI answer engines.
+              </p>
+            </div>
+
+            <div className="about-hero-anim">
+              <CircleButton
+                type="button"
+                onClick={() => navigate('home', '#contact')}
+                className="rounded-full py-4 px-9 text-xs font-bold uppercase tracking-[0.16em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
+              >
+                <span>ACCESS_CV_PROTOCOL</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </CircleButton>
+            </div>
+          </div>
+
+          {/* Right Column: Chamfered Portrait + Overlapping Identity Badge */}
+          <div className="about-hero-anim relative pb-7 pr-3">
+            <div
+              className="relative overflow-hidden aspect-[4/4.6] w-full bg-charcoal-card border border-charcoal/15 dark:border-[#F3F6F4]/12"
+              style={{ clipPath: 'polygon(40px 0, 100% 0, 100% 100%, 0 100%, 0 40px)' }}
+            >
+              <img
+                src="public/assets/toufik-portrait.jpg"
+                alt="Md Toufik Hasan Portrait"
+                className="w-full h-full object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-volt/15 pointer-events-none"
+              />
+            </div>
+
+            {/* Overlapping Bottom-Right Chamfered Identity Badge */}
+            <div
+              className="absolute bottom-0 right-0 bg-[#111312] text-[#F3F6F4] border border-[#F3F6F4]/15 px-6 py-4 shadow-2xl"
+              style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%)' }}
+            >
+              <div className="text-[9px] font-extrabold tracking-[0.22em] text-volt uppercase mb-1">
+                CORE_IDENTITY
+              </div>
+              <div className="text-sm sm:text-base font-extrabold tracking-[0.06em] uppercase">
+                MD TOUFIK HASAN
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: 3-COLUMN CORE PILLARS */}
+      <section className="py-[clamp(52px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)] grid grid-cols-1 md:grid-cols-3 gap-12">
+          {ABOUT_PILLARS.map((pillar) => (
+            <div key={pillar.code} className="about-reveal flex flex-col justify-between">
+              <div>
+                <div className="text-[11px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-3">
+                  {pillar.code}
+                </div>
+                <h2 className="text-[clamp(1.75rem,2.6vw,2.1rem)] font-extrabold tracking-[-0.02em] mb-4">
+                  {pillar.title}
+                </h2>
+                <p className="text-[15px] opacity-75 leading-[1.7] mb-7">
+                  {pillar.desc}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {pillar.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[10px] font-bold tracking-[0.12em] uppercase px-3 py-1.5 bg-paper-alt dark:bg-charcoal-card border border-charcoal/15 dark:border-[#F3F6F4]/12"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 3: SPECIALIZATION & CREDENTIAL PROTOCOL BENTO */}
+      <section className="py-[clamp(52px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="about-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-volt-light dark:text-volt mb-4">
+                <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+                INTERNAL_SPECIALIZATION_AUDIT_V4.2
+              </div>
+              <h2 className="text-[clamp(2.4rem,6vw,5rem)] font-black leading-[0.95] tracking-[-0.035em] uppercase">
+                THE<br />
+                <span className="text-volt-light dark:text-volt">GROWTH</span><br />
+                PROTOCOL.
+              </h2>
+            </div>
+            <div className="text-left lg:text-right text-[10px] font-bold tracking-[0.2em] uppercase opacity-55 leading-relaxed">
+              <div>CMS_&_SEARCH_DATA</div>
+              <div>DHAKA-BD / SYSTEMS_&_GROWTH</div>
+            </div>
+          </div>
+
+          <div className="about-reveal grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Left Side (7 cols): Narrative Card + 4-Col Module Strip */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <CircleBox
+                overlayClass="bg-volt/12"
+                lift={false}
+                className="bg-white dark:bg-charcoal-alt border border-charcoal/15 dark:border-[#F3F6F4]/12 p-8 md:p-10"
+              >
+                <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-[1.65] opacity-80 font-light">
+                  My craft bridges <strong className="opacity-100 font-bold">multi-platform CMS engineering</strong> with modern search intelligence. Every{' '}
+                  <strong className="opacity-100 font-bold">WordPress, Shopify, Wix, and Squarespace</strong> launch is structured from day one with semantic markup, lightning load times, and{' '}
+                  <strong className="opacity-100 font-bold">SEO · AIO · GEO</strong> signals that turn organic search into a compounding revenue channel.
+                </p>
+              </CircleBox>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-charcoal/15 dark:border-[#F3F6F4]/12">
+                {PROTOCOL_MODULES.map((mod) => (
+                  <CircleBox
+                    key={mod.num}
+                    lift={false}
+                    overlayClass="bg-volt"
+                    className="group min-h-[180px] p-5 border-r border-b border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt hover:text-charcoal-ink"
+                  >
+                    <div className="text-[10px] font-extrabold tracking-[0.18em] text-volt-light dark:text-volt group-hover:text-charcoal-ink mb-2">
+                      {mod.num}
+                    </div>
+                    <div className="text-[10px] font-bold tracking-[0.16em] opacity-50 group-hover:opacity-80 mb-3">
+                      {mod.code}
+                    </div>
+                    <div className="text-xs font-extrabold tracking-[0.08em] uppercase leading-snug">
+                      {mod.title}
+                    </div>
+                  </CircleBox>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Side (5 cols): High-Contrast Inverted Credential Card */}
+            <div className="lg:col-span-5 bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal p-8 md:p-10 flex flex-col justify-between min-h-[380px]">
+              <div>
+                <div className="flex items-center justify-between text-[10px] font-bold tracking-[0.2em] uppercase mb-10">
+                  <span className="opacity-65">CREDENTIAL_VERIFICATION</span>
+                  <span className="inline-flex items-center gap-2 font-extrabold">
+                    <span className="relative w-2 h-2 rounded-full bg-emerald-500">
+                      <span className="absolute -inset-1 rounded-full bg-emerald-500 animate-ping opacity-75" />
+                    </span>
+                    LIVE_NODE
+                  </span>
+                </div>
+
+                <div className="text-[clamp(2.6rem,4.5vw,3.8rem)] font-black leading-[0.95] tracking-[-0.03em] uppercase mb-4">
+                  CMS &amp;<br />
+                  <span className="text-volt dark:text-volt-light">GROWTH</span>
+                </div>
+                <div className="text-xs font-extrabold tracking-[0.16em] uppercase opacity-70 mb-8">
+                  WORDPRESS · SHOPIFY · WIX · SQUARESPACE · SEO/AIO/GEO
+                </div>
+              </div>
+
+              <div>
+                <div className="grid grid-cols-2 gap-6 py-6 border-y border-current/15 mb-5">
+                  <div>
+                    <div className="text-[10px] font-bold tracking-[0.18em] uppercase opacity-55 mb-1">
+                      ACTIVE_TRACK
+                    </div>
+                    <div className="text-sm font-extrabold tracking-[0.06em] uppercase">
+                      2022 – PRESENT
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-bold tracking-[0.18em] uppercase opacity-55 mb-1">
+                      STATUS
+                    </div>
+                    <div className="text-sm font-extrabold tracking-[0.06em] uppercase text-volt dark:text-volt-light">
+                      AVAILABLE / GLOBAL
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[9px] font-bold tracking-[0.18em] uppercase opacity-55">
+                  <span>TIMESTAMP_ID: 2026_SESSION</span>
+                  <span>ARCH_MODE: PRODUCTION</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: BOTTOM CENTERED CTA BANNER */}
+      <section className="py-[clamp(72px,9vw,128px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10 text-center">
+        <div className="w-full px-[clamp(16px,3vw,40px)] about-reveal">
+          <h2 className="text-[clamp(2.5rem,6.5vw,5rem)] font-black leading-[0.95] tracking-[-0.035em] uppercase mb-9">
+            READY TO BUILD<br />
+            <span className="text-volt-light dark:text-volt">THE FUTURE?</span>
+          </h2>
+          <CircleButton
+            type="button"
+            onClick={() => navigate('home', '#contact')}
+            className="rounded-full py-4 px-11 text-xs font-bold uppercase tracking-[0.16em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
+          >
+            LET_S_START
+          </CircleButton>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ==========================================================================
+   SKILLS PAGE (MASTERY & SKILLS — #/skills)
+   ========================================================================== */
+const SKILL_GROUPS = [
+  {
+    group: 'CMS PLATFORMS & ARCHITECTURE',
+    items: [
+      {
+        title: 'WordPress & WooCommerce',
+        pct: 98,
+        desc: 'Custom WordPress architectures, Elementor & ACF Pro builds, WooCommerce storefronts, and sub-second Core Web Vitals optimization.',
+        tags: ['WordPress', 'WooCommerce', 'Elementor', 'ACF Pro'],
+      },
+      {
+        title: 'Shopify & Liquid Stores',
+        pct: 95,
+        desc: 'Conversion-engineered Shopify D2C stores with bespoke Liquid sections, high-AOV cart drawers, and seamless payment/app integrations.',
+        tags: ['Shopify', 'Liquid', 'Theme Dev', 'CRO'],
+      },
+      {
+        title: 'Wix & Squarespace',
+        pct: 94,
+        desc: 'Editorial Wix Studio and Squarespace brand websites elevated with custom CSS/JS styling, fluid responsiveness, and effortless client handoff.',
+        tags: ['Wix Studio', 'Squarespace', 'Custom CSS', 'Brand UI'],
+      },
+    ],
+  },
+  {
+    group: 'DIGITAL MARKETING — SEO · AIO · GEO',
+    items: [
+      {
+        title: 'Technical & On-Page SEO',
+        pct: 96,
+        desc: 'Full-funnel technical audits, crawl architecture, keyword clustering, Core Web Vitals, and authority-driven organic ranking systems.',
+        tags: ['Technical SEO', 'On-Page SEO', 'Local SEO', 'Ahrefs'],
+      },
+      {
+        title: 'AIO (AI Optimization)',
+        pct: 94,
+        desc: 'Structuring semantic entities, authoritative answers, and topical depth to capture top visibility across Google AI Overviews and AI search.',
+        tags: ['AIO', 'AI Overviews', 'Entity SEO', 'Structured Data'],
+      },
+      {
+        title: 'GEO (Generative Engine Opt.)',
+        pct: 92,
+        desc: 'Engineering brand citations, rich JSON-LD schema, and high-trust content signals so ChatGPT, Gemini, and Perplexity recommend your brand first.',
+        tags: ['GEO', 'Schema Markup', 'LLM Citations', 'Content Ops'],
+      },
+    ],
+  },
+  {
+    group: 'PERFORMANCE, UI & GROWTH STACK',
+    items: [
+      {
+        title: 'UI/UX & Conversion Design',
+        pct: 93,
+        desc: 'High-contrast editorial typography, brutalist grid geometry, Figma systems, and frictionless checkout & lead-capture user journeys.',
+        tags: ['Figma', 'UI/UX', 'Design Systems', 'Wireframing'],
+      },
+      {
+        title: 'Raw Code & Motion (GSAP)',
+        pct: 92,
+        desc: 'Semantic HTML5, Tailwind CSS, JavaScript, React, and GSAP choreography for bespoke interactive animations and zero-bloat frontends.',
+        tags: ['React', 'Tailwind CSS', 'GSAP', 'JavaScript'],
+      },
+      {
+        title: 'Analytics & Growth Tracking',
+        pct: 95,
+        desc: 'End-to-end measurement with GA4, Search Console, Tag Manager, conversion attribution, and continuous data-backed growth iteration.',
+        tags: ['GA4', 'Search Console', 'GTM', 'CRO Audits'],
+      },
+    ],
+  },
+];
+
+function SkillsPage() {
+  const skillsRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.skills-hero-anim', {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.15,
+      });
+
+      gsap.utils.toArray('.skill-group').forEach((groupEl) => {
+        const cards = groupEl.querySelectorAll('.skill-item');
+        const bars = groupEl.querySelectorAll('.skill-bar-fill');
+
+        gsap.from(cards, {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: groupEl, start: 'top 85%', once: true },
+        });
+
+        gsap.from(bars, {
+          scaleX: 0,
+          transformOrigin: 'left center',
+          duration: 1.05,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: groupEl, start: 'top 85%', once: true },
+        });
+      });
+    }, skillsRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <main ref={skillsRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
+      <div className="w-full px-[clamp(16px,3vw,40px)]">
+        {/* Editorial Page Header */}
+        <header className="mb-[clamp(56px,7vw,96px)]">
+          <div className="skills-hero-anim inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] opacity-70 mb-5">
+            <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+            PROFESSIONAL CAPABILITIES
+          </div>
+
+          <h1 className="skills-hero-anim text-[clamp(2.4rem,8vw,5.5rem)] font-black leading-[0.9] tracking-[-0.04em] uppercase mb-6">
+            MASTERY &amp;<br />
+            <span className="text-volt-light dark:text-volt">SKILLS.</span>
+          </h1>
+
+          <p className="skills-hero-anim max-w-2xl text-[16px] sm:text-[18px] leading-[1.6] opacity-80">
+            A comprehensive breakdown of my CMS engineering stack, SEO · AIO · GEO search methodologies, and conversion-focused implementation workflow.
+          </p>
+        </header>
+
+        {/* 3 Stacked Skill Category Groups (3x3 Editorial Grid) */}
+        <div className="space-y-20 lg:space-y-24">
+          {SKILL_GROUPS.map((grp) => (
+            <section key={grp.group} className="skill-group">
+              <h2 className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase opacity-45 mb-7">
+                {grp.group}
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+                {grp.items.map((skill) => (
+                  <article key={skill.title} className="skill-item flex flex-col">
+                    <div className="flex items-baseline justify-between gap-4 mb-3">
+                      <h3 className="text-[clamp(1.25rem,1.8vw,1.55rem)] font-extrabold tracking-[-0.02em]">
+                        {skill.title}
+                      </h3>
+                      <span className="shrink-0 text-[10px] font-extrabold tracking-[0.14em] uppercase text-volt-light dark:text-volt">
+                        {skill.pct}% MASTERY
+                      </span>
+                    </div>
+
+                    {/* Thin 2px GSAP-animated Mastery Bar */}
+                    <div className="h-[2px] w-full bg-charcoal/15 dark:bg-[#F3F6F4]/12 mb-5 overflow-hidden">
+                      <div
+                        className="skill-bar-fill h-full bg-volt-light dark:bg-volt"
+                        style={{ width: `${skill.pct}%` }}
+                      />
+                    </div>
+
+                    <p className="text-[14px] sm:text-[15px] leading-[1.65] opacity-65 mb-5 flex-1">
+                      {skill.desc}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {skill.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 text-[10px] font-semibold tracking-[0.06em] bg-paper-alt dark:bg-charcoal-card border border-charcoal/15 dark:border-[#F3F6F4]/12 opacity-90"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/* ==========================================================================
+   CONTACT PAGE (THE UPLINK — #/contact)
+   ========================================================================== */
+function ContactPage() {
+  const contactRef = useRef(null);
+  const [form, setForm] = useState({ name: '', email: '', mission: '' });
+  const [sent, setSent] = useState(false);
+  const [utcTime, setUtcTime] = useState('--:--:-- UTC+6');
+
+  useEffect(() => {
+    const updateClock = () => {
+      const t = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Dhaka',
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      });
+      setUtcTime(`${t} UTC+6`);
+    };
+    updateClock();
+    const id = setInterval(updateClock, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.contact-anim', {
+        y: 32,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.15,
+      });
+    }, contactRef);
+    return () => ctx.revert();
+  }, []);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.mission.trim()) return;
+    setSent(true);
+  };
+
+  return (
+    <main ref={contactRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
+      <div className="w-full px-[clamp(16px,3vw,40px)] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Column (5 cols) */}
+        <div className="lg:col-span-5">
+          <div className="contact-anim inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-75 mb-5">
+            <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+            07 / THE UPLINK
+          </div>
+
+          <h1 className="contact-anim text-[clamp(2.4rem,5.5vw,4.6rem)] font-extrabold leading-[0.95] tracking-[-0.03em] uppercase mb-7">
+            INITIATE THE<br />
+            <span className="text-volt-light dark:text-volt">COMMUNICATION</span><br />
+            <span className="text-volt-light dark:text-volt">LINK.</span>
+          </h1>
+
+          <p className="contact-anim text-[15px] sm:text-base leading-[1.7] opacity-75 max-w-md">
+            Whether it&apos;s a custom{' '}
+            <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">WordPress &amp; Shopify</span>{' '}
+            build, a sleek{' '}
+            <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">Wix or Squarespace</span>{' '}
+            launch, or an{' '}
+            <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">SEO · AIO · GEO</span>{' '}
+            growth campaign — I&apos;m ready to collaborate. Let&apos;s build something that{' '}
+            <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">scales</span>.
+          </p>
+
+          {/* 2-Card Direct Utility Row */}
+          <div className="contact-anim grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+            <CircleBox
+              overlayClass="bg-volt/15"
+              className="h-[164px] p-5 bg-white dark:bg-charcoal-card border border-charcoal/15 dark:border-[#F3F6F4]/12 justify-between"
+            >
+              <div className="text-[10px] font-bold tracking-[0.16em] uppercase opacity-55">
+                VOICE_CHANNEL
+              </div>
+              <div>
+                <a
+                  href="tel:+8801712548165"
+                  className="text-base sm:text-lg font-extrabold tracking-[-0.01em] text-volt-light dark:text-volt hover:underline block"
+                >
+                  +8801712548165
+                </a>
+                <span className="text-[10px] font-semibold tracking-[0.14em] uppercase opacity-55">
+                  DIRECT / WHATSAPP
+                </span>
+              </div>
+            </CircleBox>
+
+            <div className="relative h-[164px] border border-charcoal/15 dark:border-[#F3F6F4]/12 overflow-hidden bg-charcoal-card">
+              <iframe
+                title="Dhaka, Bangladesh Map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=90.32%2C23.72%2C90.46%2C23.84&layer=mapnik"
+                loading="lazy"
+                className="w-full h-full border-0 grayscale dark:invert-[92%] dark:contrast-[88%] opacity-85"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column (7 cols) */}
+        <div className="lg:col-span-7">
+          <div className="contact-anim drop-shadow-[0_0_1px_rgba(243,246,244,0.3)]">
+            <form
+              onSubmit={handleSubmit}
+              className="chamfer-card bg-white dark:bg-charcoal-card p-8 md:p-12"
+              noValidate
+            >
+              {!sent ? (
+                <div className="space-y-8">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-55 mb-2"
+                    >
+                      01_IDENTIFICATION
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+                      placeholder="Full Name"
+                      className="w-full bg-transparent border-0 border-b border-charcoal/20 dark:border-[#F3F6F4]/20 focus:border-volt-light dark:focus:border-volt text-lg sm:text-xl font-medium py-3 outline-none transition-colors placeholder:opacity-40"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-55 mb-2"
+                    >
+                      02_COMM_CHANNEL
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                      placeholder="Email Address"
+                      className="w-full bg-transparent border-0 border-b border-charcoal/20 dark:border-[#F3F6F4]/20 focus:border-volt-light dark:focus:border-volt text-lg sm:text-xl font-medium py-3 outline-none transition-colors placeholder:opacity-40"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-mission"
+                      className="block text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-55 mb-2"
+                    >
+                      03_MISSION_OBJECTIVES
+                    </label>
+                    <textarea
+                      id="contact-mission"
+                      name="mission"
+                      rows="4"
+                      required
+                      value={form.mission}
+                      onChange={(e) => setForm((p) => ({ ...p, mission: e.target.value }))}
+                      placeholder="Define your mission..."
+                      className="w-full bg-transparent border-0 border-b border-charcoal/20 dark:border-[#F3F6F4]/20 focus:border-volt-light dark:focus:border-volt text-lg sm:text-xl font-medium py-3 outline-none transition-colors resize-none placeholder:opacity-40"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-5 pt-4">
+                    <CircleButton
+                      type="submit"
+                      className="rounded-full py-4 px-9 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
+                    >
+                      EXECUTE_HANDSHAKE
+                    </CircleButton>
+
+                    <div className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-65 text-right">
+                      <span className="block text-[9px] text-volt-light dark:text-volt mb-0.5">
+                        BUFFER_SYNC
+                      </span>
+                      <span>{utcTime}</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="py-8">
+                  <div className="text-[10px] font-extrabold tracking-[0.22em] text-volt-light dark:text-volt uppercase mb-3">
+                    HANDSHAKE_CONFIRMED
+                  </div>
+                  <h2 className="text-3xl font-extrabold uppercase mb-3">
+                    TRANSMISSION RECEIVED ✓
+                  </h2>
+                  <p className="opacity-75 mb-7 max-w-lg leading-relaxed">
+                    Thank you, <strong className="opacity-100">{form.name}</strong>. Your mission brief has been received on the uplink. Expect a direct response at{' '}
+                    <strong className="opacity-100">{form.email}</strong> within 24 hours.
+                  </p>
+                  <CircleButton
+                    type="button"
+                    onClick={() => {
+                      setForm({ name: '', email: '', mission: '' });
+                      setSent(false);
+                    }}
+                    className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30"
+                  >
+                    NEW_TRANSMISSION
+                  </CircleButton>
+                </div>
+              )}
+            </form>
+          </div>
+
+          {/* Direct Metadata Strip Below Form */}
+          <div className="contact-anim flex flex-wrap gap-10 sm:gap-14 mt-8">
+            <div>
+              <div className="text-[10px] font-bold tracking-[0.2em] opacity-55 uppercase mb-1.5">
+                PRIMARY_UPLINK
+              </div>
+              <a
+                href="mailto:mdtoufikhasan35@gmail.com"
+                className="text-sm font-extrabold tracking-[0.08em] uppercase text-volt-light dark:text-volt hover:underline"
+              >
+                MDTOUFIKHASAN35@GMAIL.COM
+              </a>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold tracking-[0.2em] opacity-55 uppercase mb-1.5">
+                LOCATION
+              </div>
+              <div className="text-sm font-extrabold tracking-[0.08em] uppercase">
+                DHAKA, BANGLADESH
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/* ==========================================================================
+   WORKS PAGE (PROJECT ARCHIVE)
+   ========================================================================== */
+const ARCHIVE_CATEGORIES = ['ALL', 'WORDPRESS', 'SHOPIFY', 'WIX', 'SQUARESPACE', 'SEO · AIO · GEO'];
+const PER_PAGE = 9;
+
+function WorksPage() {
+  const [activeCat, setActiveCat] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+  const gridRef = useRef(null);
+
+  const filtered = activeCat === 'ALL' ? ARCHIVE_PROJECTS : ARCHIVE_PROJECTS.filter((p) => p.cat === activeCat);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const safePage = currentPage > totalPages ? 1 : currentPage;
+  const pageItems = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  useEffect(() => {
+    if (!gridRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.archive-card', { y: 26, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' });
+    }, gridRef);
+    return () => ctx.revert();
+  }, [activeCat, safePage]);
+
+  return (
+    <main className="pt-[calc(64px+clamp(42px,6vw,84px))] lg:pt-[calc(90px+clamp(42px,6vw,84px))] pb-[clamp(56px,7vw,96px)]">
+      <div className="w-full px-[clamp(16px,3vw,40px)]">
+        <div className="mb-[clamp(24px,3vw,36px)]">
+          <h1 className="text-[clamp(2.2rem,8vw,5rem)] font-black leading-[0.85] tracking-[-0.05em] uppercase mb-[clamp(24px,3vw,38px)]">
+            PROJECT<br /><span className="text-volt-light dark:text-volt">ARCHIVE</span>
+          </h1>
+
+          <div className="flex flex-wrap gap-2.5 items-center" role="tablist" aria-label="Filter projects by category">
+            {ARCHIVE_CATEGORIES.map((cat) => {
+              const count = cat === 'ALL' ? ARCHIVE_PROJECTS.length : ARCHIVE_PROJECTS.filter((p) => p.cat === cat).length;
+              const isActive = cat === activeCat;
+              return (
+                <CircleButton
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => { setActiveCat(cat); setCurrentPage(1); }}
+                  overlayClass={isActive ? 'bg-volt-deep text-charcoal-ink' : 'bg-volt text-charcoal-ink'}
+                  className={`rounded-full py-[clamp(6px,1vw,8px)] px-[clamp(16px,2vw,24px)] text-[clamp(9px,1.5vw,10px)] font-bold uppercase tracking-[0.1em] border ${
+                    isActive ? 'bg-volt border-volt text-charcoal-ink' : 'bg-transparent border-charcoal/20 dark:border-[#F3F6F4]/15'
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span className={isActive ? 'opacity-80 font-semibold' : 'opacity-60 font-semibold'}>{count}</span>
+                </CircleButton>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="w-full h-px bg-charcoal/15 dark:bg-[#F3F6F4]/10 my-[clamp(28px,3.5vw,44px)]" />
+
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[clamp(24px,2.5vw,32px)]">
+          {pageItems.map((p) => (
+            <ProjectCard key={p.title} p={p} extraClass="archive-card" />
+          ))}
+        </div>
+
+        <div className="w-full h-px bg-charcoal/15 dark:bg-[#F3F6F4]/10 my-[clamp(28px,3.5vw,44px)]" />
+
+        <nav className="flex flex-wrap justify-center items-center gap-2.5" aria-label="Project archive pages">
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => {
+            const isActive = num === safePage;
+            return (
+              <CircleButton
+                key={num}
+                type="button"
+                aria-label={`Page ${num}`}
+                aria-current={isActive ? 'page' : 'false'}
+                onClick={() => { setCurrentPage(num); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                overlayClass={isActive ? 'bg-volt-deep text-charcoal-ink' : 'bg-volt text-charcoal-ink'}
+                className={`w-[clamp(35px,5vw,45px)] h-[clamp(35px,5vw,45px)] rounded-none border text-[11px] font-black tracking-[0.08em] ${
+                  isActive ? 'bg-volt border-volt text-charcoal-ink' : 'bg-transparent border-charcoal/20 dark:border-[#F3F6F4]/15'
+                }`}
+              >
+                {String(num).padStart(2, '0')}
+              </CircleButton>
+            );
+          })}
+        </nav>
+      </div>
+    </main>
+  );
+}
+
+/* ==========================================================================
+   FOOTER & BACK-TO-TOP
+   ========================================================================== */
+function Footer({ navigate }) {
+  const [dhakaTime, setDhakaTime] = useState('--:--');
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const updateClock = () => {
+      setDhakaTime(new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hour12: false }));
+    };
+    updateClock();
+    const id = setInterval(updateClock, 1000);
+    const onScroll = () => setShowTop(window.scrollY > 420);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { clearInterval(id); window.removeEventListener('scroll', onScroll); };
+  }, []);
+
+  return (
+    <>
+      <footer className="border-t border-charcoal/15 dark:border-[#F3F6F4]/10 pt-[clamp(56px,7vw,96px)] relative overflow-hidden">
+        <div className="w-full px-[clamp(16px,3vw,40px)]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 pb-[clamp(44px,5vw,68px)] border-b border-charcoal/15 dark:border-[#F3F6F4]/10">
+            <div>
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-70 mb-4">
+                <span className="w-[7px] h-[7px] rounded-full bg-volt-light dark:bg-volt inline-block" />
+                AVAILABLE FOR NEW OPPORTUNITIES
+              </div>
+              <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
+                LET&apos;S BUILD<br />SOMETHING <span className="text-volt-light dark:text-volt">GREAT.</span>
+              </h2>
+              <a href="mailto:mdtoufikhasan35@gmail.com" className="inline-block mt-5 text-[clamp(1.15rem,2.2vw,1.75rem)] font-semibold border-b-2 border-volt-light dark:border-volt pb-1 hover:text-volt-light dark:hover:text-volt transition-colors">
+                mdtoufikhasan35@gmail.com
+              </a>
+            </div>
+            <button type="button" onClick={() => navigate('home', '#home')} className="inline-flex items-center gap-3.5 self-start lg:self-end">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                <path d="M5 23L15 5H21L11 23H5Z" className="fill-volt-light dark:fill-volt" />
+                <path d="M14 23L20 12H24L18 23H14Z" className="fill-charcoal dark:fill-[#F3F6F4]" opacity="0.85" />
+              </svg>
+              <span className="w-px h-[22px] bg-charcoal/30 dark:bg-[#F3F6F4]/25" />
+              <span className="text-base font-extrabold tracking-[0.14em] uppercase">TOUFIK</span>
+            </button>
+          </div>
+
+          <div className="relative py-[clamp(44px,5vw,72px)]">
+            <div aria-hidden="true" className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[clamp(6rem,21vw,20rem)] font-black tracking-[-0.04em] uppercase text-charcoal/[0.05] dark:text-[#F3F6F4]/[0.045] whitespace-nowrap">
+              TOUFIK
+            </div>
+            <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div>
+                <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">SERVICES</h4>
+                <ul className="space-y-2.5 text-sm opacity-75">
+                  <li>WordPress &amp; Shopify</li><li>Wix &amp; Squarespace</li><li>Digital Marketing &amp; SEO</li><li>AIO &amp; GEO Optimization</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">NAVIGATION</h4>
+                <ul className="space-y-2.5 text-sm opacity-75">
+                  <li><button onClick={() => navigate('home', '#home')} className="hover:text-volt-light dark:hover:text-volt">001 Home</button></li>
+                  <li><button onClick={() => navigate('works', '')} className="hover:text-volt-light dark:hover:text-volt">002 My Works</button></li>
+                  <li><button onClick={() => navigate('about', '')} className="hover:text-volt-light dark:hover:text-volt">003 About</button></li>
+                  <li><button onClick={() => navigate('skills', '')} className="hover:text-volt-light dark:hover:text-volt">004 Skills</button></li>
+                  <li><button onClick={() => navigate('contact', '')} className="hover:text-volt-light dark:hover:text-volt">005 Contact</button></li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">CONNECT</h4>
+                <ul className="space-y-2.5 text-sm opacity-75">
+                  <li><a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">Facebook ↗</a></li>
+                  <li><a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">LinkedIn ↗</a></li>
+                  <li><a href="https://github.com/mdtoufikhasan" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">GitHub ↗</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">OFFICE</h4>
+                <ul className="space-y-2.5 text-sm opacity-75">
+                  <li>Dhaka, Bangladesh</li><li>Remote Globally</li><li>GMT+6 (BST)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-charcoal/15 dark:border-[#F3F6F4]/10 py-5 flex flex-wrap items-center justify-between gap-3.5 text-[11px] font-bold tracking-[0.16em] uppercase opacity-60">
+            <span>© 2026 TOUFIK. ALL RIGHTS RESERVED.</span>
+          </div>
+        </div>
+      </footer>
+
+      <CircleButton
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        className={`fixed right-6 bottom-6 w-12 h-12 z-[500] chamfer-top-right bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal font-extrabold text-lg transition-all duration-300 ${
+          showTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
+        }`}
+      >
+        ↑
+      </CircleButton>
+    </>
+  );
+}
+
+/* ==========================================================================
+   ROOT APP
+   ========================================================================== */
+function App() {
+  const getInitialPage = () => {
+    if (window.location.hash === '#/works') return 'works';
+    if (window.location.hash === '#/about') return 'about';
+    if (window.location.hash === '#/skills') return 'skills';
+    if (window.location.hash === '#/contact') return 'contact';
+    return 'home';
+  };
+
+  const [page, setPage] = useState(getInitialPage);
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('portfolio_theme');
+    return saved ? saved === 'dark' : true;
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('portfolio_theme', dark ? 'dark' : 'light');
+  }, [dark]);
+
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash === '#/works') {
+        setPage('works');
+        window.scrollTo({ top: 0 });
+      } else if (window.location.hash === '#/about') {
+        setPage('about');
+        window.scrollTo({ top: 0 });
+      } else if (window.location.hash === '#/skills') {
+        setPage('skills');
+        window.scrollTo({ top: 0 });
+      } else if (window.location.hash === '#/contact') {
+        setPage('contact');
+        window.scrollTo({ top: 0 });
+      } else if (window.location.hash === '' || window.location.hash === '#home') {
+        setPage('home');
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const navigate = (targetPage, hash) => {
+    if (targetPage === 'works' || targetPage === 'about' || targetPage === 'skills' || targetPage === 'contact') {
+      setPage(targetPage);
+      window.history.pushState(null, '', `#/${targetPage}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const wasSubPage = page !== 'home';
+    setPage('home');
+    if (hash) {
+      window.history.pushState(null, '', hash);
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, wasSubPage ? 80 : 0);
+    } else {
+      window.history.pushState(null, '', '#home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-paper text-charcoal dark:bg-charcoal dark:text-[#F3F6F4] transition-colors duration-300">
+      <Preloader />
+      <Header page={page} navigate={navigate} dark={dark} toggleTheme={() => setDark((d) => !d)} />
+      {page === 'works' ? (
+        <WorksPage />
+      ) : page === 'about' ? (
+        <AboutPage navigate={navigate} />
+      ) : page === 'skills' ? (
+        <SkillsPage />
+      ) : page === 'contact' ? (
+        <ContactPage />
+      ) : (
+        <HomePage navigate={navigate} />
+      )}
+      <Footer navigate={navigate} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
