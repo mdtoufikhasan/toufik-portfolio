@@ -1,6 +1,6 @@
 # TOUFIK — Portfolio Website
 
-Personal portfolio of **Md Toufik Hasan** — CMS Developer (**WordPress, Shopify, Wix, Squarespace**) & Digital Marketing Specialist (**SEO, AIO, GEO**).
+Personal portfolio of **Md Toufik Hasan** — CMS Developer (**WordPress, Shopify, Wix, Squarespace**) & Digital Marketing Specialist (**SEO, AEO, GEO**).
 
 ## Tech Stack
 - **React 18**

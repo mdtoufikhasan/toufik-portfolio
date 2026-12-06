@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /* ==========================================================================
-   DATA — TOUFIK (CMS DEVELOPER & DIGITAL MARKETING: SEO, AIO, GEO)
+   DATA — TOUFIK (CMS DEVELOPER & DIGITAL MARKETING: SEO, AEO, GEO)
    ========================================================================== */
 const CAPABILITIES = [
   {
@@ -34,10 +34,10 @@ const CAPABILITIES = [
   },
   {
     code: 'DIGITAL MARKETING // 04',
-    title: 'SEO · AIO · GEO GROWTH',
+    title: 'SEO · AEO · GEO GROWTH',
     tabName: 'DIGITAL MARKETING',
-    desc: 'Future-proof search marketing combining traditional SEO, AI Optimization (AIO), and Generative Engine Optimization (GEO) to capture top rankings across Google, ChatGPT, Perplexity & AI Overviews.',
-    tags: ['SEO', 'AIO', 'GEO', 'SCHEMA MARKUP', 'AI SEARCH', 'ANALYTICS'],
+    desc: 'Future-proof search marketing combining traditional SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) to capture top rankings across Google, ChatGPT, Perplexity & AI Overviews.',
+    tags: ['SEO', 'AEO', 'GEO', 'SCHEMA MARKUP', 'AI SEARCH', 'ANALYTICS'],
     num: '04',
   },
 ];
@@ -48,8 +48,8 @@ const STACK_ROWS = [
     items: ['WordPress', 'Shopify', 'Wix', 'Wix Studio', 'Squarespace', 'WooCommerce', 'Elementor', 'ACF Pro'],
   },
   {
-    category: 'SEO · AIO · GEO',
-    items: ['Technical SEO', 'On-Page SEO', 'AIO Optimization', 'GEO Strategy', 'Schema Markup', 'AI Overview Rank', 'Local SEO', 'Content Architecture'],
+    category: 'SEO · AEO · GEO',
+    items: ['Technical SEO', 'On-Page SEO', 'AEO Optimization', 'GEO Strategy', 'Schema Markup', 'AI Overview Rank', 'Local SEO', 'Content Architecture'],
   },
   {
     category: 'DIGITAL MARKETING',
@@ -74,30 +74,30 @@ const ARCHIVE_PROJECTS = [
   { title: 'Pinnacle Impact', domain: 'PINNACLEIMPACT.CO', cat: 'WORDPRESS', badge: 'CONSULTING', url: 'https://pinnacleimpact.co/', image: '/assets/pinnacle-impact.jpg', headline: 'RISK TO RESILIENCE\nADVISORY', sub: 'ESG, climate finance & institutional advisory platform', desc: 'Enterprise WordPress advisory website for climate & ESG institutions featuring capability briefs, sector hubs, and discovery call funnels.', tags: ['WORDPRESS', 'ESG / B2B', 'CUSTOM UI'], grad: 'linear-gradient(135deg, #0d2b3e 0%, #071722 100%)' },
   { title: 'Mayberry Media', domain: 'MAYBERRYMEDIA.CO', cat: 'WIX', badge: 'WIX STUDIO', headline: 'EDITORIAL VISUAL\nSTUDIO', sub: 'Cinema-grade showcase & client booking', desc: 'Responsive Wix Studio portfolio built for a commercial production studio featuring smooth motion and live scheduling.', tags: ['WIX STUDIO', 'BOOKING'], grad: 'linear-gradient(135deg, #212523 0%, #101311 100%)' },
   { title: 'Pedestal Design', domain: 'PEDESTAL.DESIGN', cat: 'SQUARESPACE', badge: 'SQUARESPACE', headline: 'SPATIAL DESIGN\nMONOGRAPH', sub: 'Minimalist editorial grid & inquiry flow', desc: 'Refined Squarespace architecture showcase enhanced with custom CSS styling, crisp typography, and lead capture.', tags: ['SQUARESPACE', 'CUSTOM CSS'], grad: 'linear-gradient(135deg, #1d2420 0%, #111513 100%)' },
-  { title: 'NeuralPath Search Growth', domain: 'NEURALPATH.IO', cat: 'SEO · AIO · GEO', badge: 'SEO · AIO · GEO', headline: 'AI SEARCH & SEO\nGROWTH ENGINE', sub: '+250% organic traffic & AI citation visibility', desc: 'Full-funnel Technical SEO, AIO, and GEO strategy securing top rankings in Google Search and AI Overviews.', tags: ['SEO', 'AIO · GEO'], grad: 'linear-gradient(135deg, #172b20 0%, #0c1611 100%)' },
-  { title: 'Lumen Botanicals', domain: 'LUMENBOTANICALS.CO', cat: 'SEO · AIO · GEO', badge: 'AI VISIBILITY', headline: 'GENERATIVE ENGINE\nDOMINANCE', sub: 'Entity schema & LLM recommendation lift', desc: 'Structured GEO & AIO content architecture that positioned the brand as a top cited recommendation across AI assistants.', tags: ['GEO', 'SCHEMA'], grad: 'linear-gradient(135deg, #162b1f 0%, #0b1610 100%)' },
+  { title: 'NeuralPath Search Growth', domain: 'NEURALPATH.IO', cat: 'SEO · AEO · GEO', badge: 'SEO · AEO · GEO', headline: 'AI SEARCH & SEO\nGROWTH ENGINE', sub: '+250% organic traffic & AI citation visibility', desc: 'Full-funnel Technical SEO, AEO, and GEO strategy securing top rankings in Google Search and AI Overviews.', tags: ['SEO', 'AEO · GEO'], grad: 'linear-gradient(135deg, #172b20 0%, #0c1611 100%)' },
+  { title: 'Lumen Botanicals', domain: 'LUMENBOTANICALS.CO', cat: 'SEO · AEO · GEO', badge: 'AI VISIBILITY', headline: 'GENERATIVE ENGINE\nDOMINANCE', sub: 'Entity schema & LLM recommendation lift', desc: 'Structured GEO & AEO content architecture that positioned the brand as a top cited recommendation across AI assistants.', tags: ['GEO', 'SCHEMA'], grad: 'linear-gradient(135deg, #162b1f 0%, #0b1610 100%)' },
   { title: 'Kova Architecture', domain: 'KOVA.STUDIO', cat: 'WIX', badge: 'ARCHITECTURE', headline: 'BRUTALIST FIRM\nSHOWCASE', sub: 'Full-bleed case studies & dynamic CMS', desc: 'Wix Studio CMS-driven portfolio with fluid breakpoints, project filtering, and minimalist architectural grids.', tags: ['WIX CMS', 'UI/UX'], grad: 'linear-gradient(135deg, #1c221f 0%, #0e1210 100%)' },
   { title: 'Atelier Ceramics', domain: 'ATELIERCERAMICS.CO', cat: 'SQUARESPACE', badge: 'COMMERCE', headline: 'HANDCRAFTED\nGALLERY SHOP', sub: 'Editorial product stories & studio bookings', desc: 'Squarespace commerce and workshop booking site with tailored CSS micro-interactions and gallery layouts.', tags: ['SQUARESPACE', 'SHOP'], grad: 'linear-gradient(135deg, #212420 0%, #111310 100%)' },
   { title: 'Solstice Events', domain: 'SOLSTICEEVENTS.IO', cat: 'WIX', badge: 'HOSPITALITY', headline: 'LUXURY EVENT\nPRODUCTION', sub: 'Interactive venue galleries & inquiry portal', desc: 'Custom Wix website with dynamic event galleries, RSVP workflows, and mobile-first booking experience.', tags: ['WIX', 'EVENTS'], grad: 'linear-gradient(135deg, #202422 0%, #101311 100%)' },
-  { title: 'FinEdge SaaS', domain: 'FINEDGE.AI', cat: 'SEO · AIO · GEO', badge: 'ORGANIC SCALE', headline: 'TECHNICAL SEO &\nAIO PIPELINE', sub: '180+ Page-1 keywords & AI Overview wins', desc: 'End-to-end technical SEO overhaul, programmatic landing architecture, and AIO optimization for B2B fintech.', tags: ['TECHNICAL SEO', 'AIO'], grad: 'linear-gradient(135deg, #162920 0%, #0b1510 100%)' },
+  { title: 'FinEdge SaaS', domain: 'FINEDGE.AI', cat: 'SEO · AEO · GEO', badge: 'ORGANIC SCALE', headline: 'TECHNICAL SEO &\nAEO PIPELINE', sub: '180+ Page-1 keywords & AI Overview wins', desc: 'End-to-end technical SEO overhaul, programmatic landing architecture, and AEO optimization for B2B fintech.', tags: ['TECHNICAL SEO', 'AEO'], grad: 'linear-gradient(135deg, #162920 0%, #0b1510 100%)' },
   { title: 'GreenPeak Solar', domain: 'GREENPEAKSOLAR.US', cat: 'WORDPRESS', badge: 'CLEAN ENERGY', headline: 'SOLAR SAVINGS\nCALCULATOR HUB', sub: 'Custom ROI estimator & regional lead capture', desc: 'WordPress lead-generation engine featuring an interactive solar savings calculator and automated CRM webhooks.', tags: ['WORDPRESS', 'LEAD GEN'], grad: 'linear-gradient(135deg, #172b1f 0%, #0c1510 100%)' },
 ];
 
 const TESTIMONIALS = [
   { node: '01 // SECURE_FEEDBACK_NODE', quote: '“Toufik completely transformed our legacy WordPress stack into a razor-sharp, sub-second platform. His architectural discipline and SEO/GEO strategy doubled our qualified leads.”', avatar: 'M', name: 'MARCUS ELLIS', role: 'CTO // NEURALPATH INC.' },
   { node: '02 // SECURE_FEEDBACK_NODE', quote: '“Rarely do you find a Shopify developer who understands both custom Liquid performance and conversion-focused hierarchy. Our checkout conversion jumped 38% within three weeks.”', avatar: 'P', name: 'PRIYA NAIR', role: 'FOUNDER // EQUILIBRIA LABS' },
-  { node: '03 // SECURE_FEEDBACK_NODE', quote: '“From our Wix Studio build to our AIO & GEO search optimization, milestones were delivered ahead of schedule and our brand now appears directly in AI Overview recommendations.”', avatar: 'L', name: 'LUCAS MOREAU', role: 'HEAD OF DIGITAL // PEDESTAL STUDIO' },
+  { node: '03 // SECURE_FEEDBACK_NODE', quote: '“From our Wix Studio build to our AEO & GEO search optimization, milestones were delivered ahead of schedule and our brand now appears directly in AI Overview recommendations.”', avatar: 'L', name: 'LUCAS MOREAU', role: 'HEAD OF DIGITAL // PEDESTAL STUDIO' },
   { node: '04 // SECURE_FEEDBACK_NODE', quote: '“From discovery wireframes to final production deployment, every detail felt intentional. The site loads instantaneously on mobile and outperforms every competitor in our space.”', avatar: 'D', name: 'DANIEL VANCE', role: 'DIRECTOR // SASHCO DIGITAL' },
 ];
 
 const EXPERIENCE = [
-  { date: '2024 — PRESENT', current: true, badge: 'CURRENT', title: 'Lead CMS Developer & Growth Strategist', org: 'Independent Studio · Dhaka / Global Remote', desc: 'Building high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AIO, and GEO digital marketing campaigns for international brands.', tags: ['WORDPRESS', 'SHOPIFY', 'SEO · AIO · GEO'] },
+  { date: '2024 — PRESENT', current: true, badge: 'CURRENT', title: 'Lead CMS Developer & Growth Strategist', org: 'Independent Studio · Dhaka / Global Remote', desc: 'Building high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO digital marketing campaigns for international brands.', tags: ['WORDPRESS', 'SHOPIFY', 'SEO · AEO · GEO'] },
   { date: '2023 — 2024', current: false, title: 'Multi-Platform CMS Specialist', org: 'Digital Craft Collective · Remote', desc: 'Delivered custom Wix Studio, Squarespace, and Shopify storefronts with technical SEO structure and Core Web Vitals optimization across 25+ client launches.', tags: ['WIX', 'SQUARESPACE', 'TECHNICAL SEO'] },
   { date: '2022 — 2023', current: false, title: 'WordPress Web Specialist', org: 'Creative Web Agency · Dhaka', desc: 'Delivered responsive business websites, custom ACF structures, and automated backup/security workflows for SMB clients.', tags: ['ELEMENTOR', 'WOOCOMMERCE', 'SEO'] },
 ];
 
 const EDUCATION = [
-  { date: '2023 — 2026', current: true, badge: 'ACTIVE', title: 'Full-Stack CMS Engineering & AI Search (AIO/GEO)', org: 'Specialized Engineering & Growth Track · Online / Dhaka', desc: 'Intensive focus on WordPress & Shopify internals, semantic web architecture, Technical SEO, AI Optimization (AIO), and Generative Engine Optimization (GEO).', tags: ['CMS ARCHITECTURE', 'AIO · GEO'] },
+  { date: '2023 — 2026', current: true, badge: 'ACTIVE', title: 'Full-Stack CMS Engineering & AI Search (AEO/GEO)', org: 'Specialized Engineering & Growth Track · Online / Dhaka', desc: 'Intensive focus on WordPress & Shopify internals, semantic web architecture, Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO).', tags: ['CMS ARCHITECTURE', 'AEO · GEO'] },
   { date: '2021 — 2023', current: false, title: 'UI/UX Design & Interactive Prototyping', org: 'Design Systems Certification · Dhaka', desc: 'Mastered typographic hierarchy, grid geometry, wireframing, and high-contrast editorial interface design.', tags: ['FIGMA', 'TYPOGRAPHY', 'UX RESEARCH'] },
 ];
 
@@ -105,7 +105,7 @@ const METHODOLOGY = [
   { num: '01', title: 'DISCOVERY', icon: 'search', desc: 'Deep audit of business goals, audience friction points, and search opportunities before a single block is built.' },
   { num: '02', title: 'ARCHITECTURE', icon: 'square', desc: 'Grid-first layout blueprints, CMS data structures, and conversion hierarchy engineered to scale cleanly.' },
   { num: '03', title: 'ENGINEERING', icon: 'code', desc: 'Bespoke WordPress, Shopify, Wix, and Squarespace builds with clean custom code and fluid GSAP motion.' },
-  { num: '04', title: 'OPTIMIZATION', icon: 'zap', desc: 'Relentless Core Web Vitals tuning, Technical SEO, AIO & GEO schema, and post-launch growth telemetry.' },
+  { num: '04', title: 'OPTIMIZATION', icon: 'zap', desc: 'Relentless Core Web Vitals tuning, Technical SEO, AEO & GEO schema, and post-launch growth telemetry.' },
 ];
 
 const UPLINK_STEPS = [
@@ -1180,7 +1180,7 @@ function HomePage({ navigate }) {
                 <p>
                   Beyond development, I drive measurable visibility through next-generation{' '}
                   <strong className="opacity-100 font-semibold">Digital Marketing</strong>: combining{' '}
-                  <span className="text-volt-light dark:text-volt font-semibold">SEO, AIO (AI Optimization), and GEO (Generative Engine Optimization)</span>{' '}
+                  <span className="text-volt-light dark:text-volt font-semibold">SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization)</span>{' '}
                   so your brand dominates both traditional search engines and AI answers.
                 </p>
                 <p>
@@ -1198,7 +1198,7 @@ function HomePage({ navigate }) {
                 <div>
                   <div className="text-[11px] font-bold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-3">DIGITAL MARKETING</div>
                   <ul className="space-y-2 text-[13px] font-semibold tracking-[0.08em] uppercase">
-                    <li>SEO (Search Engine)</li><li>AIO (AI Optimization)</li><li>GEO (Generative Engine)</li><li>Conversion Growth</li>
+                    <li>SEO (Search Engine)</li><li>AEO (Answer Engine Optimization)</li><li>GEO (Generative Engine)</li><li>Conversion Growth</li>
                   </ul>
                 </div>
               </div>
@@ -1575,7 +1575,7 @@ function HomePage({ navigate }) {
               </h2>
               <p className="mt-6 max-w-[480px] opacity-75 text-base leading-[1.65]">
                 Need a high-converting <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">WordPress, Shopify, Wix, or Squarespace</span> site — or ready to scale traffic with{' '}
-                <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">SEO, AIO &amp; GEO</span>? Transmit your mission brief and I will respond within 24 hours.
+                <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">SEO, AEO &amp; GEO</span>? Transmit your mission brief and I will respond within 24 hours.
               </p>
             </div>
 
@@ -1675,9 +1675,9 @@ const ABOUT_PILLARS = [
   },
   {
     code: '03_SEARCH_DOMINANCE',
-    title: 'SEO, AIO & GEO Growth',
-    desc: 'Next-generation Digital Marketing combining Technical SEO, AI Optimization (AIO), and Generative Engine Optimization (GEO) for Google & AI search dominance.',
-    tags: ['Technical SEO', 'AIO', 'GEO', 'Schema Markup'],
+    title: 'SEO, AEO & GEO Growth',
+    desc: 'Next-generation Digital Marketing combining Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for Google & AI search dominance.',
+    tags: ['Technical SEO', 'AEO', 'GEO', 'Schema Markup'],
   },
 ];
 
@@ -1685,7 +1685,7 @@ const PROTOCOL_MODULES = [
   { num: '01', code: 'CMS_101', title: 'WORDPRESS & SHOPIFY' },
   { num: '02', code: 'WEB_202', title: 'WIX & SQUARESPACE' },
   { num: '03', code: 'SEO_301', title: 'TECHNICAL SEO' },
-  { num: '04', code: 'AI_402', title: 'AIO & GEO SEARCH' },
+  { num: '04', code: 'AI_402', title: 'AEO & GEO SEARCH' },
 ];
 
 function AboutPage({ navigate }) {
@@ -1738,7 +1738,7 @@ function AboutPage({ navigate }) {
               </p>
               <p>
                 Great design means nothing without visibility. That is why my engineering is fused with modern{' '}
-                <strong className="opacity-100 font-semibold">Digital Marketing — SEO, AIO, and GEO</strong> — positioning brands to rank at the top of both Google Search and next-gen AI answer engines.
+                <strong className="opacity-100 font-semibold">Digital Marketing — SEO, AEO, and GEO</strong> — positioning brands to rank at the top of both Google Search and next-gen AI answer engines.
               </p>
             </div>
 
@@ -1859,7 +1859,7 @@ function AboutPage({ navigate }) {
                 <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-[1.65] opacity-80 font-light">
                   My craft bridges <strong className="opacity-100 font-bold">multi-platform CMS engineering</strong> with modern search intelligence. Every{' '}
                   <strong className="opacity-100 font-bold">WordPress, Shopify, Wix, and Squarespace</strong> launch is structured from day one with semantic markup, lightning load times, and{' '}
-                  <strong className="opacity-100 font-bold">SEO · AIO · GEO</strong> signals that turn organic search into a compounding revenue channel.
+                  <strong className="opacity-100 font-bold">SEO · AEO · GEO</strong> signals that turn organic search into a compounding revenue channel.
                 </p>
               </CircleBox>
 
@@ -1903,7 +1903,7 @@ function AboutPage({ navigate }) {
                   <span className="text-volt dark:text-volt-light">GROWTH</span>
                 </div>
                 <div className="text-xs font-extrabold tracking-[0.16em] uppercase opacity-70 mb-8">
-                  WORDPRESS · SHOPIFY · WIX · SQUARESPACE · SEO/AIO/GEO
+                  WORDPRESS · SHOPIFY · WIX · SQUARESPACE · SEO/AEO/GEO
                 </div>
               </div>
 
@@ -1985,7 +1985,7 @@ const SKILL_GROUPS = [
     ],
   },
   {
-    group: 'DIGITAL MARKETING — SEO · AIO · GEO',
+    group: 'DIGITAL MARKETING — SEO · AEO · GEO',
     items: [
       {
         title: 'Technical & On-Page SEO',
@@ -1994,10 +1994,10 @@ const SKILL_GROUPS = [
         tags: ['Technical SEO', 'On-Page SEO', 'Local SEO', 'Ahrefs'],
       },
       {
-        title: 'AIO (AI Optimization)',
+        title: 'AEO (Answer Engine Optimization)',
         pct: 94,
         desc: 'Structuring semantic entities, authoritative answers, and topical depth to capture top visibility across Google AI Overviews and AI search.',
-        tags: ['AIO', 'AI Overviews', 'Entity SEO', 'Structured Data'],
+        tags: ['AEO', 'AI Overviews', 'Entity SEO', 'Structured Data'],
       },
       {
         title: 'GEO (Generative Engine Opt.)',
@@ -2089,7 +2089,7 @@ function SkillsPage() {
           </h1>
 
           <p className="skills-hero-anim max-w-2xl text-[16px] sm:text-[18px] leading-[1.6] opacity-80">
-            A comprehensive breakdown of my CMS engineering stack, SEO · AIO · GEO search methodologies, and conversion-focused implementation workflow.
+            A comprehensive breakdown of my CMS engineering stack, SEO · AEO · GEO search methodologies, and conversion-focused implementation workflow.
           </p>
         </header>
 
@@ -2213,7 +2213,7 @@ function ContactPage() {
             build, a sleek{' '}
             <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">Wix or Squarespace</span>{' '}
             launch, or an{' '}
-            <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">SEO · AIO · GEO</span>{' '}
+            <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">SEO · AEO · GEO</span>{' '}
             growth campaign — I&apos;m ready to collaborate. Let&apos;s build something that{' '}
             <span className="opacity-100 border-b-2 border-volt-light dark:border-volt pb-0.5">scales</span>.
           </p>
@@ -2394,22 +2394,22 @@ function ContactPage() {
    ========================================================================== */
 const BLOG_POSTS = [
   {
-    slug: 'seo-aio-geo-guide-2026',
-    title: 'SEO vs AIO vs GEO: How to Rank on Google & AI Search in 2026',
-    category: 'SEO · AIO · GEO',
+    slug: 'seo-aeo-geo-guide-2026',
+    title: 'SEO vs AEO vs GEO: How to Rank on Google & AI Search in 2026',
+    category: 'SEO · AEO · GEO',
     date: 'DEC 04, 2026',
     readTime: '6 MIN READ',
     featured: true,
-    excerpt: 'Traditional blue-link SEO is only half the game now. Learn how AI Optimization (AIO) and Generative Engine Optimization (GEO) get your brand cited inside Google AI Overviews, ChatGPT, Perplexity, and Claude.',
-    tags: ['SEO', 'AIO', 'GEO', 'AI SEARCH'],
+    excerpt: 'Traditional blue-link SEO is only half the game now. Learn how Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) get your brand cited inside Google AI Overviews, ChatGPT, Perplexity, and Claude.',
+    tags: ['SEO', 'AEO', 'GEO', 'AI SEARCH'],
     sections: [
       {
         heading: 'Why Traditional SEO Alone Is No Longer Enough',
         body: 'Search behavior has shifted from clicking ten blue links to reading direct synthesized answers. While Technical SEO still builds the crawlable foundation of your website, winning organic visibility in 2026 requires structuring your pages so both search engines and Large Language Models (LLMs) trust, parse, and cite your brand.',
       },
       {
-        heading: 'AIO (AI Optimization) for Google AI Overviews',
-        body: 'AIO focuses on clear entity relationships, direct answer blocks, clean HTML hierarchy, and fast Core Web Vitals. When your service pages answer specific buyer questions with concise, authoritative copy and verified schema markup, Google AI Overviews surface your brand directly above the fold.',
+        heading: 'AEO (Answer Engine Optimization) for Google AI Overviews',
+        body: 'AEO focuses on clear entity relationships, direct answer blocks, clean HTML hierarchy, and fast Core Web Vitals. When your service pages answer specific buyer questions with concise, authoritative copy and verified schema markup, Google AI Overviews surface your brand directly above the fold.',
       },
       {
         heading: 'GEO (Generative Engine Optimization) for ChatGPT & Perplexity',
@@ -2480,12 +2480,12 @@ const BLOG_POSTS = [
   {
     slug: 'schema-markup-for-ai-overviews',
     title: 'JSON-LD Schema & Entity Architecture for Google AI Overviews',
-    category: 'SEO · AIO · GEO',
+    category: 'SEO · AEO · GEO',
     date: 'OCT 29, 2026',
     readTime: '5 MIN READ',
     featured: false,
     excerpt: 'How structured Person, Organization, Service, and FAQ JSON-LD graphs turn your website into a machine-readable authority that AI search engines trust.',
-    tags: ['SCHEMA', 'AIO', 'TECHNICAL SEO'],
+    tags: ['SCHEMA', 'AEO', 'TECHNICAL SEO'],
     sections: [
       {
         heading: 'Connect Your Brand Entities',
@@ -2519,7 +2519,7 @@ const BLOG_POSTS = [
   },
 ];
 
-const BLOG_CATEGORIES = ['ALL', 'SEO · AIO · GEO', 'WORDPRESS', 'SHOPIFY', 'WIX & SQUARESPACE'];
+const BLOG_CATEGORIES = ['ALL', 'SEO · AEO · GEO', 'WORDPRESS', 'SHOPIFY', 'WIX & SQUARESPACE'];
 
 function BlogPage({ blogSlug, openPost, navigate }) {
   const [activeCat, setActiveCat] = useState('ALL');
@@ -2602,7 +2602,7 @@ function BlogPage({ blogSlug, openPost, navigate }) {
                 WRITTEN BY MD TOUFIK HASAN
               </div>
               <h3 className="text-xl font-extrabold mb-1">Need help implementing this on your website?</h3>
-              <p className="text-sm opacity-70">WordPress · Shopify · Wix · Squarespace · SEO / AIO / GEO</p>
+              <p className="text-sm opacity-70">WordPress · Shopify · Wix · Squarespace · SEO / AEO / GEO</p>
             </div>
             <CircleButton
               type="button"
@@ -2661,7 +2661,7 @@ function BlogPage({ blogSlug, openPost, navigate }) {
           </h1>
 
           <p className="blog-anim max-w-2xl text-[15px] sm:text-[17px] leading-[1.65] opacity-75 mb-8">
-            Deep dives, playbooks, and technical breakdowns on WordPress, Shopify, Wix, Squarespace, and next-gen Digital Marketing (SEO · AIO · GEO).
+            Deep dives, playbooks, and technical breakdowns on WordPress, Shopify, Wix, Squarespace, and next-gen Digital Marketing (SEO · AEO · GEO).
           </p>
 
           {/* Category Filter Pills */}
@@ -2777,7 +2777,7 @@ function BlogPage({ blogSlug, openPost, navigate }) {
 /* ==========================================================================
    WORKS PAGE (PROJECT ARCHIVE)
    ========================================================================== */
-const ARCHIVE_CATEGORIES = ['ALL', 'WORDPRESS', 'SHOPIFY', 'WIX', 'SQUARESPACE', 'SEO · AIO · GEO'];
+const ARCHIVE_CATEGORIES = ['ALL', 'WORDPRESS', 'SHOPIFY', 'WIX', 'SQUARESPACE', 'SEO · AEO · GEO'];
 const PER_PAGE = 9;
 
 function WorksPage() {
@@ -2918,7 +2918,7 @@ function Footer({ navigate }) {
               <div>
                 <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">SERVICES</h4>
                 <ul className="space-y-2.5 text-sm opacity-75">
-                  <li>WordPress &amp; Shopify</li><li>Wix &amp; Squarespace</li><li>Digital Marketing &amp; SEO</li><li>AIO &amp; GEO Optimization</li>
+                  <li>WordPress &amp; Shopify</li><li>Wix &amp; Squarespace</li><li>Digital Marketing &amp; SEO</li><li>AEO &amp; GEO Optimization</li>
                 </ul>
               </div>
               <div>
@@ -2991,15 +2991,15 @@ const ROUTE_META = {
   },
   skills: {
     path: '/skills',
-    title: 'Skills & Mastery — TOUFIK | WordPress, Shopify, SEO, AIO & GEO',
+    title: 'Skills & Mastery — TOUFIK | WordPress, Shopify, SEO, AEO & GEO',
   },
   blog: {
     path: '/blog',
-    title: 'Journal & Blog — TOUFIK | WordPress, Shopify, SEO, AIO & GEO Insights',
+    title: 'Journal & Blog — TOUFIK | WordPress, Shopify, SEO, AEO & GEO Insights',
   },
   contact: {
     path: '/contact',
-    title: 'Contact TOUFIK — Start Your Web or SEO/AIO/GEO Project',
+    title: 'Contact TOUFIK — Start Your Web or SEO/AEO/GEO Project',
   },
 };
 
