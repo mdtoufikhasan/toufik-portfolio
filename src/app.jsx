@@ -475,7 +475,7 @@ function Header({ page, navigate, dark, toggleTheme }) {
             <div className="text-[11px] font-bold tracking-[0.2em] opacity-50 mb-2.5">SOCIALS</div>
             <div className="flex gap-5 text-sm font-semibold">
               <a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">Facebook</a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/md-toufik-hasan-210903326/" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">LinkedIn</a>
               <a href="https://github.com/mdtoufikhasan" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">GitHub</a>
             </div>
           </div>
@@ -2936,7 +2936,7 @@ function Footer({ navigate }) {
                 <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">CONNECT</h4>
                 <ul className="space-y-2.5 text-sm opacity-75">
                   <li><a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">Facebook ↗</a></li>
-                  <li><a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">LinkedIn ↗</a></li>
+                  <li><a href="https://www.linkedin.com/in/md-toufik-hasan-210903326/" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">LinkedIn ↗</a></li>
                   <li><a href="https://github.com/mdtoufikhasan" target="_blank" rel="noreferrer" className="hover:text-volt-light dark:hover:text-volt">GitHub ↗</a></li>
                 </ul>
               </div>
