@@ -550,11 +550,9 @@ function ProjectCard({ p, onClick, extraClass = '' }) {
           <img
             src={p.image}
             alt={`${p.title} — ${p.cat} Website Preview`}
-            width="1280"
-            height="800"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+            className="w-full h-full object-cover object-top group-hover:object-bottom transition-[object-position] duration-[5500ms] ease-in-out"
           />
         ) : (
           <div
