@@ -93,7 +93,8 @@
   </head>
   <body class="bg-paper text-charcoal dark:bg-charcoal dark:text-[#F3F6F4] font-sans antialiased selection:bg-volt selection:text-charcoal-ink overflow-x-hidden">
     <div id="root">
-      <!-- Pre-rendered semantic HTML for AI crawlers (ChatGPT, Claude, Perplexity, Gemini) & Search Engines without JS -->
+      <!-- Pre-rendered semantic HTML for AI crawlers (ChatGPT, Claude, Perplexity, Gemini) & Search Engines without JS (sr-only prevents 0.1s flash before React mounts) -->
+      <div class="sr-only">
       <header>
         <nav aria-label="Main Navigation">
           <a href="/">TOUFIK — Home</a>
@@ -147,6 +148,7 @@
           <p>GitHub: <a href="https://github.com/mdtoufikhasan">https://github.com/mdtoufikhasan</a></p>
         </section>
       </main>
+      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
