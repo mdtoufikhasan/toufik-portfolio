@@ -63,7 +63,7 @@ const STACK_ROWS = [
 
 const ARCHIVE_PROJECTS = [
   { title: 'BuyMyLand', domain: 'BUYMYLAND.COM', cat: 'WORDPRESS', badge: 'REAL ESTATE', headline: 'LAND ACQUISITION\nPORTAL', sub: 'Interactive map listings & instant valuation', desc: 'High-converting property listing platform with custom post types, live geo-filters, and lightning-fast search.', tags: ['CUSTOM THEME', 'ACF PRO'], grad: 'linear-gradient(135deg, #1b2822 0%, #0e1411 100%)' },
-  { title: 'Equilibria Wellness', domain: 'EQUILIBRIA.STORE', cat: 'SHOPIFY', badge: 'E-COMMERCE', headline: 'WELLNESS D2C\nFLAGSHIP', sub: 'Subscription checkout & custom bundles', desc: 'High-converting Shopify D2C storefront engineered with custom Liquid sections, upsell drawers, and rapid mobile checkout.', tags: ['SHOPIFY', 'LIQUID'], grad: 'linear-gradient(135deg, #1a2420 0%, #0f1412 100%)' },
+  { title: 'Amare The Label', domain: 'AMARETHELABEL.NL', cat: 'SHOPIFY', badge: 'E-COMMERCE', url: 'https://amarethelabel.nl/', image: '/assets/amare-the-label.jpg', headline: 'THE INSTANT\nCOLLECTION', sub: 'Luxury modest fashion D2C Shopify store', desc: 'Bespoke Shopify D2C modest fashion storefront featuring editorial lookbooks, color swatch collections, and seamless EU checkout.', tags: ['SHOPIFY', 'LIQUID', 'D2C'], grad: 'linear-gradient(135deg, #1a2420 0%, #0f1412 100%)' },
   { title: 'Mayberry Media', domain: 'MAYBERRYMEDIA.CO', cat: 'WIX', badge: 'WIX STUDIO', headline: 'EDITORIAL VISUAL\nSTUDIO', sub: 'Cinema-grade showcase & client booking', desc: 'Responsive Wix Studio portfolio built for a commercial production studio featuring smooth motion and live scheduling.', tags: ['WIX STUDIO', 'BOOKING'], grad: 'linear-gradient(135deg, #212523 0%, #101311 100%)' },
   { title: 'Pedestal Design', domain: 'PEDESTAL.DESIGN', cat: 'SQUARESPACE', badge: 'SQUARESPACE', headline: 'SPATIAL DESIGN\nMONOGRAPH', sub: 'Minimalist editorial grid & inquiry flow', desc: 'Refined Squarespace architecture showcase enhanced with custom CSS styling, crisp typography, and lead capture.', tags: ['SQUARESPACE', 'CUSTOM CSS'], grad: 'linear-gradient(135deg, #1d2420 0%, #111513 100%)' },
   { title: 'NeuralPath Search Growth', domain: 'NEURALPATH.IO', cat: 'SEO · AIO · GEO', badge: 'SEO · AIO · GEO', headline: 'AI SEARCH & SEO\nGROWTH ENGINE', sub: '+250% organic traffic & AI citation visibility', desc: 'Full-funnel Technical SEO, AIO, and GEO strategy securing top rankings in Google Search and AI Overviews.', tags: ['SEO', 'AIO · GEO'], grad: 'linear-gradient(135deg, #172b20 0%, #0c1611 100%)' },
@@ -527,36 +527,54 @@ function MethodIcon({ type }) {
    PROJECT CARD (SHARED BETWEEN HOME & WORKS ARCHIVE)
    ========================================================================== */
 function ProjectCard({ p, onClick, extraClass = '' }) {
+  const handleCardClick = () => {
+    if (p.url) {
+      window.open(p.url, '_blank', 'noopener,noreferrer');
+    } else if (onClick) {
+      onClick();
+    }
+  };
+
   return (
     <CircleBox
       as="article"
       overlayClass="bg-volt/15"
-      onClick={onClick}
+      onClick={handleCardClick}
       className={`group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt hover:border-volt-light dark:hover:border-volt cursor-pointer ${extraClass}`}
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-charcoal/15 dark:border-[#F3F6F4]/10 bg-[#141414]">
         <span className="absolute top-3 right-3 z-10 bg-volt text-charcoal-ink text-[9px] font-extrabold tracking-[0.16em] uppercase px-2.5 py-1">
           {p.badge}
         </span>
-        <div
-          className="w-full h-full p-4 flex flex-col justify-between transition-transform duration-500 group-hover:scale-105"
-          style={{ background: p.grad }}
-        >
-          <div className="flex items-center gap-2.5 pr-28 text-[9px] tracking-[0.16em] uppercase text-white/55">
-            <span className="flex gap-1">
-              <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
-              <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
-              <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
-            </span>
-            <span>{p.domain}</span>
-          </div>
-          <div>
-            <div className="text-xl font-extrabold tracking-[-0.02em] uppercase text-[#F3F6F4] leading-[1.05] whitespace-pre-line">
-              {p.headline}
+        {p.image ? (
+          <img
+            src={p.image}
+            alt={`${p.title} — ${p.cat} Website Preview`}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top group-hover:object-bottom transition-[object-position] duration-[3800ms] ease-in-out"
+          />
+        ) : (
+          <div
+            className="w-full h-full p-4 flex flex-col justify-between transition-transform duration-500 group-hover:scale-105"
+            style={{ background: p.grad }}
+          >
+            <div className="flex items-center gap-2.5 pr-28 text-[9px] tracking-[0.16em] uppercase text-white/55">
+              <span className="flex gap-1">
+                <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
+                <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
+                <i className="w-1.5 h-1.5 rounded-full bg-white/25 block" />
+              </span>
+              <span>{p.domain}</span>
             </div>
-            <div className="text-[11px] text-[#F3F6F4]/65 mt-1.5">{p.sub}</div>
+            <div>
+              <div className="text-xl font-extrabold tracking-[-0.02em] uppercase text-[#F3F6F4] leading-[1.05] whitespace-pre-line">
+                {p.headline}
+              </div>
+              <div className="text-[11px] text-[#F3F6F4]/65 mt-1.5">{p.sub}</div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="p-6 flex-1">
