@@ -1031,23 +1031,6 @@ function HomePage({ navigate }) {
   const [stepIdx, setStepIdx] = useState(0);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [utcTime, setUtcTime] = useState('--:--:-- UTC+6');
-
-  useEffect(() => {
-    const updateClock = () => {
-      const fullTime = new Date().toLocaleTimeString('en-US', {
-        timeZone: 'Asia/Dhaka',
-        hour: 'numeric',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-      });
-      setUtcTime(`${fullTime} UTC+6`);
-    };
-    updateClock();
-    const id = setInterval(updateClock, 1000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -1615,10 +1598,6 @@ function HomePage({ navigate }) {
                             {stepIdx === UPLINK_STEPS.length - 1 ? 'TRANSMIT' : 'CONTINUE'}
                           </CircleButton>
                         </div>
-                        <div className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-60">
-                          <strong className="block text-[10px] text-volt-light dark:text-volt mb-0.5">BUFFER_SYNC</strong>
-                          <span>{utcTime}</span>
-                        </div>
                       </div>
                     </div>
                   ) : (
@@ -2153,23 +2132,6 @@ function ContactPage() {
   const contactRef = useRef(null);
   const [form, setForm] = useState({ name: '', email: '', mission: '' });
   const [sent, setSent] = useState(false);
-  const [utcTime, setUtcTime] = useState('--:--:-- UTC+6');
-
-  useEffect(() => {
-    const updateClock = () => {
-      const t = new Date().toLocaleTimeString('en-US', {
-        timeZone: 'Asia/Dhaka',
-        hour: 'numeric',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-      });
-      setUtcTime(`${t} UTC+6`);
-    };
-    updateClock();
-    const id = setInterval(updateClock, 1000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -2325,13 +2287,6 @@ function ContactPage() {
                     >
                       EXECUTE_HANDSHAKE
                     </CircleButton>
-
-                    <div className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-65 text-right">
-                      <span className="block text-[9px] text-volt-light dark:text-volt mb-0.5">
-                        BUFFER_SYNC
-                      </span>
-                      <span>{utcTime}</span>
-                    </div>
                   </div>
                 </div>
               ) : (
