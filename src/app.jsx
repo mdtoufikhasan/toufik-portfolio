@@ -355,11 +355,11 @@ function Header({ page, navigate, dark, toggleTheme }) {
   };
 
   const navItems = [
-    { num: '01', label: 'Home', page: 'home', hash: '#home' },
-    { num: '02', label: 'My Works', page: 'works', hash: '' },
-    { num: '03', label: 'About', page: 'about', hash: '' },
-    { num: '04', label: 'Skills', page: 'skills', hash: '' },
-    { num: '05', label: 'Contact', page: 'contact', hash: '' },
+    { num: '01', label: 'Home', page: 'home', path: '/' },
+    { num: '02', label: 'My Works', page: 'works', path: '/works' },
+    { num: '03', label: 'About', page: 'about', path: '/about' },
+    { num: '04', label: 'Skills', page: 'skills', path: '/skills' },
+    { num: '05', label: 'Contact', page: 'contact', path: '/contact' },
   ];
 
   const overDarkHero = !scrolled && page === 'home';
@@ -374,7 +374,12 @@ function Header({ page, navigate, dark, toggleTheme }) {
         }`}
       >
         <div className="w-full h-full px-[clamp(16px,3vw,40px)] flex items-center justify-between">
-          <button type="button" onClick={() => handleNav('home', '#home')} className="inline-flex items-center gap-3.5 text-left" aria-label="TOUFIK Home">
+          <a
+            href="/"
+            onClick={(e) => { e.preventDefault(); handleNav('home'); }}
+            className="inline-flex items-center gap-3.5 text-left"
+            aria-label="TOUFIK Home"
+          >
             <span className="w-7 h-7 inline-flex items-center justify-center" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
                 <path d="M5 23L15 5H21L11 23H5Z" className={overDarkHero ? 'fill-volt' : 'fill-volt-light dark:fill-volt'} />
@@ -383,7 +388,7 @@ function Header({ page, navigate, dark, toggleTheme }) {
             </span>
             <span className={`w-px h-[22px] ${overDarkHero ? 'bg-[#F3F6F4]/30' : 'bg-charcoal/30 dark:bg-[#F3F6F4]/25'}`} />
             <span className="text-base font-extrabold tracking-[0.14em] uppercase">TOUFIK</span>
-          </button>
+          </a>
 
           <div className="flex items-center gap-4">
             <CircleButton
@@ -446,24 +451,19 @@ function Header({ page, navigate, dark, toggleTheme }) {
       >
         <nav className="flex flex-col gap-3.5" aria-label="Primary Navigation">
           {navItems.map((item) => {
-            const isActive =
-              (item.page === 'works' && page === 'works') ||
-              (item.page === 'about' && page === 'about') ||
-              (item.page === 'skills' && page === 'skills') ||
-              (item.page === 'contact' && page === 'contact') ||
-              (item.page === 'home' && page === 'home' && item.hash === '#home');
+            const isActive = item.page === page;
             return (
-              <button
+              <a
                 key={item.num}
-                type="button"
-                onClick={() => handleNav(item.page, item.hash)}
+                href={item.path}
+                onClick={(e) => { e.preventDefault(); handleNav(item.page); }}
                 className={`flex items-baseline gap-4 text-[clamp(1.75rem,3vw,2.3rem)] font-bold uppercase tracking-[-0.02em] py-1.5 text-left transition-all duration-200 hover:translate-x-2 hover:text-volt-light dark:hover:text-volt ${
                   isActive ? 'text-volt-light dark:text-volt' : ''
                 }`}
               >
                 <span className="text-xs font-bold tracking-[0.16em] opacity-55">{item.num}</span>
                 <span>{item.label}</span>
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -2519,11 +2519,11 @@ function Footer({ navigate }) {
               <div>
                 <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">NAVIGATION</h4>
                 <ul className="space-y-2.5 text-sm opacity-75">
-                  <li><button onClick={() => navigate('home', '#home')} className="hover:text-volt-light dark:hover:text-volt">001 Home</button></li>
-                  <li><button onClick={() => navigate('works', '')} className="hover:text-volt-light dark:hover:text-volt">002 My Works</button></li>
-                  <li><button onClick={() => navigate('about', '')} className="hover:text-volt-light dark:hover:text-volt">003 About</button></li>
-                  <li><button onClick={() => navigate('skills', '')} className="hover:text-volt-light dark:hover:text-volt">004 Skills</button></li>
-                  <li><button onClick={() => navigate('contact', '')} className="hover:text-volt-light dark:hover:text-volt">005 Contact</button></li>
+                  <li><a href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="hover:text-volt-light dark:hover:text-volt">001 Home</a></li>
+                  <li><a href="/works" onClick={(e) => { e.preventDefault(); navigate('works'); }} className="hover:text-volt-light dark:hover:text-volt">002 My Works</a></li>
+                  <li><a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="hover:text-volt-light dark:hover:text-volt">003 About</a></li>
+                  <li><a href="/skills" onClick={(e) => { e.preventDefault(); navigate('skills'); }} className="hover:text-volt-light dark:hover:text-volt">004 Skills</a></li>
+                  <li><a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="hover:text-volt-light dark:hover:text-volt">005 Contact</a></li>
                 </ul>
               </div>
               <div>
@@ -2570,16 +2570,43 @@ function Footer({ navigate }) {
 /* ==========================================================================
    ROOT APP
    ========================================================================== */
-function App() {
-  const getInitialPage = () => {
-    if (window.location.hash === '#/works') return 'works';
-    if (window.location.hash === '#/about') return 'about';
-    if (window.location.hash === '#/skills') return 'skills';
-    if (window.location.hash === '#/contact') return 'contact';
-    return 'home';
-  };
+const ROUTE_META = {
+  home: {
+    path: '/',
+    title: 'TOUFIK — CMS Developer & Digital Marketing Specialist',
+  },
+  works: {
+    path: '/works',
+    title: 'Project Archive — TOUFIK | WordPress, Shopify, Wix, Squarespace & SEO',
+  },
+  about: {
+    path: '/about',
+    title: 'About Md Toufik Hasan — TOUFIK | CMS & Growth Architect',
+  },
+  skills: {
+    path: '/skills',
+    title: 'Skills & Mastery — TOUFIK | WordPress, Shopify, SEO, AIO & GEO',
+  },
+  contact: {
+    path: '/contact',
+    title: 'Contact TOUFIK — Start Your Web or SEO/AIO/GEO Project',
+  },
+};
 
-  const [page, setPage] = useState(getInitialPage);
+function resolvePageFromLocation() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const hash = window.location.hash;
+
+  // Backward-compatible redirect from legacy hash routes (#/works, #home, etc.)
+  if (hash === '#/works' || path === '/works') return 'works';
+  if (hash === '#/about' || path === '/about') return 'about';
+  if (hash === '#/skills' || path === '/skills') return 'skills';
+  if (hash === '#/contact' || path === '/contact') return 'contact';
+  return 'home';
+}
+
+function App() {
+  const [page, setPage] = useState(resolvePageFromLocation);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -2590,46 +2617,49 @@ function App() {
     localStorage.setItem('portfolio_theme', dark ? 'dark' : 'light');
   }, [dark]);
 
+  // Clean up any legacy hash URL on load + keep document title & canonical synced for SEO
   useEffect(() => {
-    const onHash = () => {
-      if (window.location.hash === '#/works') {
-        setPage('works');
-        window.scrollTo({ top: 0 });
-      } else if (window.location.hash === '#/about') {
-        setPage('about');
-        window.scrollTo({ top: 0 });
-      } else if (window.location.hash === '#/skills') {
-        setPage('skills');
-        window.scrollTo({ top: 0 });
-      } else if (window.location.hash === '#/contact') {
-        setPage('contact');
-        window.scrollTo({ top: 0 });
-      } else if (window.location.hash === '' || window.location.hash === '#home') {
-        setPage('home');
-      }
+    const meta = ROUTE_META[page] || ROUTE_META.home;
+    document.title = meta.title;
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', meta.path);
+    }
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', `https://www.mdtoufikhasan.com${meta.path}`);
+  }, [page]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPage(resolvePageFromLocation());
+      window.scrollTo({ top: 0 });
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = (targetPage, hash) => {
-    if (targetPage === 'works' || targetPage === 'about' || targetPage === 'skills' || targetPage === 'contact') {
-      setPage(targetPage);
-      window.history.pushState(null, '', `#/${targetPage}`);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+  const navigate = (targetPage, sectionSelector) => {
+    const meta = ROUTE_META[targetPage] || ROUTE_META.home;
+    const wasDifferentPage = page !== targetPage;
+    setPage(targetPage);
+
+    if (window.location.pathname !== meta.path || window.location.hash) {
+      window.history.pushState(null, '', meta.path);
     }
-    const wasSubPage = page !== 'home';
-    setPage('home');
-    if (hash) {
-      window.history.pushState(null, '', hash);
+
+    if (sectionSelector && sectionSelector.startsWith('#') && sectionSelector !== '#home') {
       setTimeout(() => {
-        const el = document.querySelector(hash);
+        const el = document.querySelector(sectionSelector);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
         else window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, wasSubPage ? 80 : 0);
+      }, wasDifferentPage ? 80 : 0);
     } else {
-      window.history.pushState(null, '', '#home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };

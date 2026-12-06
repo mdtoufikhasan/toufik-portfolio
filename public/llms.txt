@@ -12,11 +12,11 @@
   - **GEO (Generative Engine Optimization)**: Structured Schema markup and citation strategies for ChatGPT, Claude, Perplexity, and Gemini.
 
 ## Key Pages
-- Home: /
-- Project Archive (My Works): /#/works
-- About (Systems Manifesto): /#/about
-- Skills & Mastery: /#/skills
-- Contact (The Uplink): /#/contact
+- Home: https://www.mdtoufikhasan.com/
+- Project Archive (My Works): https://www.mdtoufikhasan.com/works
+- About (Systems Manifesto): https://www.mdtoufikhasan.com/about
+- Skills & Mastery: https://www.mdtoufikhasan.com/skills
+- Contact (The Uplink): https://www.mdtoufikhasan.com/contact
 
 ## Contact
 - Email: mdtoufikhasan35@gmail.com

@@ -73,4 +73,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://www.mdtoufikhasan.com/sitemap.xml
