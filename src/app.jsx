@@ -91,14 +91,15 @@ const TESTIMONIALS = [
 ];
 
 const EXPERIENCE = [
-  { date: '2024 — PRESENT', current: true, badge: 'CURRENT', title: 'Lead CMS Developer & Growth Strategist', org: 'Independent Studio · Dhaka / Global Remote', desc: 'Building high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO digital marketing campaigns for international brands.', tags: ['WORDPRESS', 'SHOPIFY', 'SEO · AEO · GEO'] },
-  { date: '2023 — 2024', current: false, title: 'Multi-Platform CMS Specialist', org: 'Digital Craft Collective · Remote', desc: 'Delivered custom Wix Studio, Squarespace, and Shopify storefronts with technical SEO structure and Core Web Vitals optimization across 25+ client launches.', tags: ['WIX', 'SQUARESPACE', 'TECHNICAL SEO'] },
-  { date: '2022 — 2023', current: false, title: 'WordPress Web Specialist', org: 'Creative Web Agency · Dhaka', desc: 'Delivered responsive business websites, custom ACF structures, and automated backup/security workflows for SMB clients.', tags: ['ELEMENTOR', 'WOOCOMMERCE', 'SEO'] },
+  { date: 'JAN 2026 — PRESENT', current: true, badge: 'CURRENT', title: 'WordPress Website & Plugin Developer', org: 'Kodevio Ltd. · Dhaka', desc: 'Developing and customizing WordPress websites using Elementor, ACF, CPT UI, custom themes, and plugins based on client requirements while optimizing performance.', tags: ['WORDPRESS', 'ACF / CPT UI', 'CUSTOM PLUGINS'] },
+  { date: 'NOV 2023 — DEC 2025', current: false, title: 'Website Developer', org: 'SIHA Bag Factory · Dhaka', desc: 'Developed and maintained company e-commerce websites (sihabagfactorybd.com, sihamart.com, sihabd.com), managed product catalogs, and executed on-page SEO & speed audits.', tags: ['WORDPRESS', 'WOOCOMMERCE', 'ON-PAGE SEO'] },
+  { date: 'FEB 2023 — OCT 2023', current: false, title: 'Website Developer & Digital Marketer', org: 'Oronno Mart · Dhaka', desc: 'Managed and maintained responsive e-commerce website performance alongside social media marketing, content strategy, SEO, and audience growth.', tags: ['WEB DEV', 'DIGITAL MARKETING', 'SEO'] },
 ];
 
 const EDUCATION = [
-  { date: '2023 — 2026', current: true, badge: 'ACTIVE', title: 'Full-Stack CMS Engineering & AI Search (AEO/GEO)', org: 'Specialized Engineering & Growth Track · Online / Dhaka', desc: 'Intensive focus on WordPress & Shopify internals, semantic web architecture, Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO).', tags: ['CMS ARCHITECTURE', 'AEO · GEO'] },
-  { date: '2021 — 2023', current: false, title: 'UI/UX Design & Interactive Prototyping', org: 'Design Systems Certification · Dhaka', desc: 'Mastered typographic hierarchy, grid geometry, wireframing, and high-contrast editorial interface design.', tags: ['FIGMA', 'TYPOGRAPHY', 'UX RESEARCH'] },
+  { date: '2023 — PRESENT', current: true, badge: 'ACTIVE', title: 'BBA in Management', org: 'National University · Bangladesh', desc: 'Undergraduate business management degree complementing hands-on digital commerce, client strategy, and web growth engineering.', tags: ['MANAGEMENT', 'BUSINESS'] },
+  { date: '2023', current: false, title: 'HSC (Business Studies)', org: 'New Govt. Degree College · GPA: 3.75 / 5.00', desc: 'Higher Secondary Certificate with a strong foundation in business studies, commerce, and organizational strategy.', tags: ['BUSINESS STUDIES', 'GPA 3.75'] },
+  { date: '2020', current: false, title: 'SSC (Science)', org: 'Pirijpur High School · GPA: 4.94 / 5.00', desc: 'Secondary School Certificate in Science with top academic distinction.', tags: ['SCIENCE', 'GPA 4.94'] },
 ];
 
 const METHODOLOGY = [
@@ -481,8 +482,12 @@ function Header({ page, navigate, dark, toggleTheme }) {
           </div>
 
           <CircleButton
-            type="button"
-            onClick={() => handleNav('contact', '')}
+            as="a"
+            href="/Md-Toufik-Hasan-CV.pdf"
+            download="Md-Toufik-Hasan-CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setDrawerOpen(false)}
             className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30"
           >
             DOWNLOAD CV
@@ -1513,7 +1518,7 @@ function HomePage({ navigate }) {
           </div>
 
           <div className="gsap-reveal grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,5vw,72px)]">
-            {[{ heading: 'WORK EXPERIENCE', count: '3 ROLES', items: EXPERIENCE }, { heading: 'EDUCATION & CERTS', count: '2 ENTRIES', items: EDUCATION }].map((col) => (
+            {[{ heading: 'WORK EXPERIENCE', count: '3 ROLES', items: EXPERIENCE }, { heading: 'EDUCATION', count: '3 ENTRIES', items: EDUCATION }].map((col) => (
               <div key={col.heading}>
                 <div className="flex items-center justify-between pb-4 border-b border-charcoal/15 dark:border-[#F3F6F4]/10 mb-7">
                   <h3 className="text-[13px] font-extrabold tracking-[0.2em] uppercase">{col.heading}</h3>
@@ -1723,8 +1728,11 @@ function AboutPage({ navigate }) {
 
             <div className="about-hero-anim">
               <CircleButton
-                type="button"
-                onClick={() => navigate('home', '#contact')}
+                as="a"
+                href="/Md-Toufik-Hasan-CV.pdf"
+                download="Md-Toufik-Hasan-CV.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="rounded-full py-4 px-9 text-xs font-bold uppercase tracking-[0.16em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
               >
                 <span>ACCESS_CV_PROTOCOL</span>
