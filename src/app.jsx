@@ -360,7 +360,8 @@ function Header({ page, navigate, dark, toggleTheme }) {
     { num: '02', label: 'My Works', page: 'works', path: '/works' },
     { num: '03', label: 'About', page: 'about', path: '/about' },
     { num: '04', label: 'Skills', page: 'skills', path: '/skills' },
-    { num: '05', label: 'Contact', page: 'contact', path: '/contact' },
+    { num: '05', label: 'Blog', page: 'blog', path: '/blog' },
+    { num: '06', label: 'Contact', page: 'contact', path: '/contact' },
   ];
 
   const overDarkHero = !scrolled && page === 'home';
@@ -2389,6 +2390,391 @@ function ContactPage() {
 }
 
 /* ==========================================================================
+   BLOG DATA & PAGE (EDITORIAL JOURNAL — /blog & /blog/:slug)
+   ========================================================================== */
+const BLOG_POSTS = [
+  {
+    slug: 'seo-aio-geo-guide-2026',
+    title: 'SEO vs AIO vs GEO: How to Rank on Google & AI Search in 2026',
+    category: 'SEO · AIO · GEO',
+    date: 'DEC 04, 2026',
+    readTime: '6 MIN READ',
+    featured: true,
+    excerpt: 'Traditional blue-link SEO is only half the game now. Learn how AI Optimization (AIO) and Generative Engine Optimization (GEO) get your brand cited inside Google AI Overviews, ChatGPT, Perplexity, and Claude.',
+    tags: ['SEO', 'AIO', 'GEO', 'AI SEARCH'],
+    sections: [
+      {
+        heading: 'Why Traditional SEO Alone Is No Longer Enough',
+        body: 'Search behavior has shifted from clicking ten blue links to reading direct synthesized answers. While Technical SEO still builds the crawlable foundation of your website, winning organic visibility in 2026 requires structuring your pages so both search engines and Large Language Models (LLMs) trust, parse, and cite your brand.',
+      },
+      {
+        heading: 'AIO (AI Optimization) for Google AI Overviews',
+        body: 'AIO focuses on clear entity relationships, direct answer blocks, clean HTML hierarchy, and fast Core Web Vitals. When your service pages answer specific buyer questions with concise, authoritative copy and verified schema markup, Google AI Overviews surface your brand directly above the fold.',
+      },
+      {
+        heading: 'GEO (Generative Engine Optimization) for ChatGPT & Perplexity',
+        body: 'GEO goes a step further: making sure AI crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot) can access your site via robots.txt, read pre-rendered HTML without heavy JS blockers, and discover structured brand facts through llms.txt and JSON-LD schema.',
+      },
+    ],
+  },
+  {
+    slug: 'shopify-cro-speed-blueprint',
+    title: 'Shopify Conversion & Liquid Speed Blueprint for D2C Brands',
+    category: 'SHOPIFY',
+    date: 'NOV 28, 2026',
+    readTime: '5 MIN READ',
+    featured: false,
+    excerpt: 'How trimming bloated third-party apps, writing lean Liquid sections, and refining mobile cart drawers consistently lifts D2C Shopify conversion rates by 25–40%.',
+    tags: ['SHOPIFY', 'LIQUID', 'CRO'],
+    sections: [
+      {
+        heading: 'Audit App Script Bloat First',
+        body: 'Most slow Shopify stores suffer from stacked marketing and review apps injecting render-blocking JavaScript on every product page. Replacing 4–5 heavy apps with native Liquid sections immediately cuts mobile load times in half.',
+      },
+      {
+        heading: 'Frictionless Mobile Product Pages',
+        body: 'Over 75% of D2C fashion and lifestyle traffic shops on mobile. Clear color swatches, sticky Add-to-Cart bars, instant slide-out cart drawers with free-shipping progress, and Shop Pay express checkout remove the exact friction points that kill conversions.',
+      },
+    ],
+  },
+  {
+    slug: 'wordpress-core-web-vitals',
+    title: 'Engineering 95+ Core Web Vitals on WordPress Without Breaking Design',
+    category: 'WORDPRESS',
+    date: 'NOV 19, 2026',
+    readTime: '5 MIN READ',
+    featured: false,
+    excerpt: 'A practical checklist for hitting sub-second LCP and near-zero CLS on custom WordPress and Elementor builds without stripping away visual craft.',
+    tags: ['WORDPRESS', 'CORE WEB VITALS', 'SPEED'],
+    sections: [
+      {
+        heading: 'Fix LCP at the Hero Level',
+        body: 'Preload your hero image in modern WebP/AVIF format, avoid lazy-loading above-the-fold media, and self-host or swap Google Fonts cleanly so the headline paints immediately without layout shift.',
+      },
+      {
+        heading: 'Clean DOM & Smart Caching',
+        body: 'Deeply nested page-builder containers inflate DOM size and hurt Interaction to Next Paint (INP). Keep section layouts lean, combine edge caching (Cloudflare / LiteSpeed), and defer non-critical scripts.',
+      },
+    ],
+  },
+  {
+    slug: 'wix-studio-vs-squarespace',
+    title: 'Wix Studio vs Squarespace in 2026: Choosing the Right Brand CMS',
+    category: 'WIX & SQUARESPACE',
+    date: 'NOV 10, 2026',
+    readTime: '4 MIN READ',
+    featured: false,
+    excerpt: 'Comparing responsive breakpoints, custom CSS/JS flexibility, built-in SEO controls, and client handoff ease between Wix Studio and Squarespace.',
+    tags: ['WIX STUDIO', 'SQUARESPACE', 'CMS'],
+    sections: [
+      {
+        heading: 'When Wix Studio Wins',
+        body: 'Wix Studio shines for design-forward agencies, dynamic CMS collections, custom animations, and multi-breakpoint responsive control — giving founders visual freedom without maintaining plugins.',
+      },
+      {
+        heading: 'When Squarespace Wins',
+        body: 'Squarespace excels for minimalist editorial portfolios, service studios, and boutique shops that want refined typography out of the box, fast setup, and dead-simple day-to-day editing.',
+      },
+    ],
+  },
+  {
+    slug: 'schema-markup-for-ai-overviews',
+    title: 'JSON-LD Schema & Entity Architecture for Google AI Overviews',
+    category: 'SEO · AIO · GEO',
+    date: 'OCT 29, 2026',
+    readTime: '5 MIN READ',
+    featured: false,
+    excerpt: 'How structured Person, Organization, Service, and FAQ JSON-LD graphs turn your website into a machine-readable authority that AI search engines trust.',
+    tags: ['SCHEMA', 'AIO', 'TECHNICAL SEO'],
+    sections: [
+      {
+        heading: 'Connect Your Brand Entities',
+        body: 'Use consistent sameAs links, explicit knowsAbout topics, and clean Service/Product schema so search engines unambiguously connect your domain, portfolio work, and social profiles.',
+      },
+      {
+        heading: 'Pair Schema with Clean Semantic HTML',
+        body: 'Schema works best when it mirrors visible, well-structured HTML headings (H1–H3) and concise factual summaries rather than stuffed keywords.',
+      },
+    ],
+  },
+  {
+    slug: 'woocommerce-checkout-optimization',
+    title: 'Cutting WooCommerce Cart Abandonment with Frictionless UX',
+    category: 'WORDPRESS',
+    date: 'OCT 15, 2026',
+    readTime: '4 MIN READ',
+    featured: false,
+    excerpt: 'Simple checkout architecture improvements — fewer fields, express wallets, trust cues, and instant AJAX cart updates — that recover lost WooCommerce revenue.',
+    tags: ['WOOCOMMERCE', 'WORDPRESS', 'UX'],
+    sections: [
+      {
+        heading: 'Strip Away Unnecessary Checkout Fields',
+        body: 'Every extra form field drops mobile completion rate. Hide optional company/address-2 fields behind clean toggles, enable address autocomplete, and keep order summaries scannable.',
+      },
+      {
+        heading: 'Speed Up Cart & Checkout Scripts',
+        body: 'Disable heavy WooCommerce cart-fragment scripts on non-shop pages and optimize database transients so clicking Place Order feels instantaneous.',
+      },
+    ],
+  },
+];
+
+const BLOG_CATEGORIES = ['ALL', 'SEO · AIO · GEO', 'WORDPRESS', 'SHOPIFY', 'WIX & SQUARESPACE'];
+
+function BlogPage({ blogSlug, openPost, navigate }) {
+  const [activeCat, setActiveCat] = useState('ALL');
+  const blogRef = useRef(null);
+
+  const selectedPost = blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : null;
+  const filtered =
+    activeCat === 'ALL'
+      ? BLOG_POSTS
+      : BLOG_POSTS.filter((p) => p.category === activeCat);
+  const featuredPost = activeCat === 'ALL' ? BLOG_POSTS.find((p) => p.featured) : null;
+  const gridPosts = featuredPost
+    ? filtered.filter((p) => p.slug !== featuredPost.slug)
+    : filtered;
+
+  useEffect(() => {
+    if (!blogRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.blog-anim', {
+        y: 26,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.06,
+        ease: 'power3.out',
+      });
+    }, blogRef);
+    return () => ctx.revert();
+  }, [activeCat, blogSlug]);
+
+  // Single Article Reader View (/blog/:slug)
+  if (selectedPost) {
+    const related = BLOG_POSTS.filter((p) => p.slug !== selectedPost.slug).slice(0, 3);
+    return (
+      <main ref={blogRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
+        <article className="w-full px-[clamp(16px,3vw,40px)] max-w-5xl mx-auto">
+          <div className="blog-anim mb-8">
+            <CircleButton
+              type="button"
+              onClick={() => openPost(null)}
+              className="rounded-full py-2.5 px-6 text-[11px] font-bold uppercase tracking-[0.16em] border border-charcoal/25 dark:border-[#F3F6F4]/20"
+            >
+              ← BACK TO JOURNAL
+            </CircleButton>
+          </div>
+
+          <div className="blog-anim flex flex-wrap items-center gap-4 text-[11px] font-bold tracking-[0.18em] uppercase mb-5">
+            <span className="bg-volt text-charcoal-ink px-2.5 py-1">{selectedPost.category}</span>
+            <span className="opacity-60">{selectedPost.date}</span>
+            <span className="opacity-60">· {selectedPost.readTime}</span>
+          </div>
+
+          <h1 className="blog-anim text-[clamp(2rem,5vw,4rem)] font-black leading-[1.02] tracking-[-0.035em] mb-6">
+            {selectedPost.title}
+          </h1>
+
+          <p className="blog-anim text-lg sm:text-xl leading-relaxed opacity-80 pb-8 border-b border-charcoal/15 dark:border-[#F3F6F4]/12 mb-10">
+            {selectedPost.excerpt}
+          </p>
+
+          <div className="blog-anim space-y-10 mb-14">
+            {selectedPost.sections.map((sec, idx) => (
+              <section key={sec.heading}>
+                <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">
+                  0{idx + 1} // KEY INSIGHT
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] mb-3.5">
+                  {sec.heading}
+                </h2>
+                <p className="text-base sm:text-[17px] leading-[1.8] opacity-80">
+                  {sec.body}
+                </p>
+              </section>
+            ))}
+          </div>
+
+          {/* Author & CTA Box */}
+          <div className="blog-anim border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-16">
+            <div>
+              <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-1.5">
+                WRITTEN BY MD TOUFIK HASAN
+              </div>
+              <h3 className="text-xl font-extrabold mb-1">Need help implementing this on your website?</h3>
+              <p className="text-sm opacity-70">WordPress · Shopify · Wix · Squarespace · SEO / AIO / GEO</p>
+            </div>
+            <CircleButton
+              type="button"
+              onClick={() => navigate('contact')}
+              className="shrink-0 rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
+            >
+              START_MISSION ↗
+            </CircleButton>
+          </div>
+
+          {/* Related Articles */}
+          <div className="blog-anim pt-10 border-t border-charcoal/15 dark:border-[#F3F6F4]/12">
+            <div className="text-[11px] font-extrabold tracking-[0.2em] uppercase opacity-55 mb-6">
+              MORE FROM THE JOURNAL
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {related.map((post) => (
+                <CircleBox
+                  key={post.slug}
+                  as="article"
+                  overlayClass="bg-volt/15"
+                  onClick={() => openPost(post.slug)}
+                  className="group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-6 cursor-pointer hover:border-volt-light dark:hover:border-volt"
+                >
+                  <div className="text-[10px] font-extrabold tracking-[0.18em] text-volt-light dark:text-volt uppercase mb-2.5">
+                    {post.category}
+                  </div>
+                  <h4 className="text-lg font-extrabold leading-snug mb-3 flex-1">{post.title}</h4>
+                  <div className="flex items-center justify-between text-[10px] font-bold tracking-[0.14em] uppercase opacity-60 pt-3 border-t border-charcoal/10 dark:border-[#F3F6F4]/10">
+                    <span>{post.readTime}</span>
+                    <span className="text-volt-light dark:text-volt text-sm">↗</span>
+                  </div>
+                </CircleBox>
+              ))}
+            </div>
+          </div>
+        </article>
+      </main>
+    );
+  }
+
+  // Blog Listing View (/blog)
+  return (
+    <main ref={blogRef} className="pt-[calc(64px+clamp(42px,6vw,84px))] lg:pt-[calc(90px+clamp(42px,6vw,84px))] pb-[clamp(64px,8vw,112px)]">
+      <div className="w-full px-[clamp(16px,3vw,40px)]">
+        {/* Editorial Header */}
+        <header className="mb-[clamp(28px,3.5vw,40px)]">
+          <div className="blog-anim inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] opacity-70 mb-4">
+            <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+            INSIGHTS &amp; PLAYBOOKS
+          </div>
+
+          <h1 className="blog-anim text-[clamp(2.4rem,8vw,5.4rem)] font-black leading-[0.88] tracking-[-0.045em] uppercase mb-6">
+            EDITORIAL<br />
+            <span className="text-volt-light dark:text-volt">JOURNAL.</span>
+          </h1>
+
+          <p className="blog-anim max-w-2xl text-[15px] sm:text-[17px] leading-[1.65] opacity-75 mb-8">
+            Deep dives, playbooks, and technical breakdowns on WordPress, Shopify, Wix, Squarespace, and next-gen Digital Marketing (SEO · AIO · GEO).
+          </p>
+
+          {/* Category Filter Pills */}
+          <div className="blog-anim flex flex-wrap gap-2.5 items-center" role="tablist" aria-label="Filter articles by category">
+            {BLOG_CATEGORIES.map((cat) => {
+              const count = cat === 'ALL' ? BLOG_POSTS.length : BLOG_POSTS.filter((p) => p.category === cat).length;
+              const isActive = cat === activeCat;
+              return (
+                <CircleButton
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCat(cat)}
+                  overlayClass={isActive ? 'bg-volt-deep text-charcoal-ink' : 'bg-volt text-charcoal-ink'}
+                  className={`rounded-full py-[clamp(6px,1vw,8px)] px-[clamp(16px,2vw,24px)] text-[clamp(9px,1.5vw,10px)] font-bold uppercase tracking-[0.1em] border ${
+                    isActive ? 'bg-volt border-volt text-charcoal-ink' : 'bg-transparent border-charcoal/20 dark:border-[#F3F6F4]/15'
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span className={isActive ? 'opacity-80 font-semibold' : 'opacity-60 font-semibold'}>{count}</span>
+                </CircleButton>
+              );
+            })}
+          </div>
+        </header>
+
+        <div className="w-full h-px bg-charcoal/15 dark:bg-[#F3F6F4]/10 my-[clamp(28px,3.5vw,44px)]" />
+
+        {/* Featured Lead Article */}
+        {featuredPost && (
+          <CircleBox
+            as="article"
+            overlayClass="bg-volt/12"
+            onClick={() => openPost(featuredPost.slug)}
+            className="blog-anim group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-8 md:p-12 mb-8 cursor-pointer hover:border-volt-light dark:hover:border-volt"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-8">
+                <div className="flex flex-wrap items-center gap-3 text-[10px] font-extrabold tracking-[0.18em] uppercase mb-5">
+                  <span className="bg-volt text-charcoal-ink px-2.5 py-1">FEATURED</span>
+                  <span className="text-volt-light dark:text-volt">{featuredPost.category}</span>
+                  <span className="opacity-55">{featuredPost.date} · {featuredPost.readTime}</span>
+                </div>
+                <h2 className="text-[clamp(1.75rem,3.4vw,3rem)] font-black leading-[1.06] tracking-[-0.03em] mb-4">
+                  {featuredPost.title}
+                </h2>
+                <p className="text-[15px] sm:text-base leading-[1.7] opacity-75 max-w-3xl">
+                  {featuredPost.excerpt}
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-5">
+                <div className="flex flex-wrap gap-2 lg:justify-end">
+                  {featuredPost.tags.map((t) => (
+                    <span key={t} className="text-[9px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 border border-charcoal/20 dark:border-[#F3F6F4]/18 opacity-80">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] uppercase text-volt-light dark:text-volt">
+                  <span>READ_ARTICLE</span>
+                  <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                </span>
+              </div>
+            </div>
+          </CircleBox>
+        )}
+
+        {/* 3-Column Editorial Article Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[clamp(24px,2.5vw,32px)]">
+          {gridPosts.map((post, idx) => (
+            <CircleBox
+              key={post.slug}
+              as="article"
+              overlayClass="bg-volt/15"
+              onClick={() => openPost(post.slug)}
+              className="blog-anim group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-7 flex flex-col justify-between cursor-pointer hover:border-volt-light dark:hover:border-volt"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold tracking-[0.18em] uppercase mb-5">
+                  <span className="text-volt-light dark:text-volt">{post.category}</span>
+                  <span className="opacity-50">0{idx + 1}</span>
+                </div>
+                <h3 className="text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] mb-3.5">
+                  {post.title}
+                </h3>
+                <p className="text-sm leading-[1.65] opacity-75 mb-6">
+                  {post.excerpt}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {post.tags.map((t) => (
+                    <span key={t} className="text-[9px] font-bold tracking-[0.12em] uppercase px-2 py-1 border border-charcoal/15 dark:border-[#F3F6F4]/15 opacity-75">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-4 border-t border-charcoal/15 dark:border-[#F3F6F4]/10 flex items-center justify-between text-[10px] font-bold tracking-[0.16em] uppercase">
+                  <span className="opacity-55">{post.date} · {post.readTime}</span>
+                  <span className="text-lg font-bold text-volt-light dark:text-volt transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                </div>
+              </div>
+            </CircleBox>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/* ==========================================================================
    WORKS PAGE (PROJECT ARCHIVE)
    ========================================================================== */
 const ARCHIVE_CATEGORIES = ['ALL', 'WORDPRESS', 'SHOPIFY', 'WIX', 'SQUARESPACE', 'SEO · AIO · GEO'];
@@ -2542,7 +2928,8 @@ function Footer({ navigate }) {
                   <li><a href="/works" onClick={(e) => { e.preventDefault(); navigate('works'); }} className="hover:text-volt-light dark:hover:text-volt">002 My Works</a></li>
                   <li><a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="hover:text-volt-light dark:hover:text-volt">003 About</a></li>
                   <li><a href="/skills" onClick={(e) => { e.preventDefault(); navigate('skills'); }} className="hover:text-volt-light dark:hover:text-volt">004 Skills</a></li>
-                  <li><a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="hover:text-volt-light dark:hover:text-volt">005 Contact</a></li>
+                  <li><a href="/blog" onClick={(e) => { e.preventDefault(); navigate('blog'); }} className="hover:text-volt-light dark:hover:text-volt">005 Blog</a></li>
+                  <li><a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="hover:text-volt-light dark:hover:text-volt">006 Contact</a></li>
                 </ul>
               </div>
               <div>
@@ -2606,26 +2993,35 @@ const ROUTE_META = {
     path: '/skills',
     title: 'Skills & Mastery — TOUFIK | WordPress, Shopify, SEO, AIO & GEO',
   },
+  blog: {
+    path: '/blog',
+    title: 'Journal & Blog — TOUFIK | WordPress, Shopify, SEO, AIO & GEO Insights',
+  },
   contact: {
     path: '/contact',
     title: 'Contact TOUFIK — Start Your Web or SEO/AIO/GEO Project',
   },
 };
 
-function resolvePageFromLocation() {
+function resolveRouteFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash;
 
-  // Backward-compatible redirect from legacy hash routes (#/works, #home, etc.)
-  if (hash === '#/works' || path === '/works') return 'works';
-  if (hash === '#/about' || path === '/about') return 'about';
-  if (hash === '#/skills' || path === '/skills') return 'skills';
-  if (hash === '#/contact' || path === '/contact') return 'contact';
-  return 'home';
+  if (path.startsWith('/blog/')) {
+    return { page: 'blog', blogSlug: path.slice('/blog/'.length) };
+  }
+  if (hash === '#/blog' || path === '/blog') return { page: 'blog', blogSlug: null };
+  if (hash === '#/works' || path === '/works') return { page: 'works', blogSlug: null };
+  if (hash === '#/about' || path === '/about') return { page: 'about', blogSlug: null };
+  if (hash === '#/skills' || path === '/skills') return { page: 'skills', blogSlug: null };
+  if (hash === '#/contact' || path === '/contact') return { page: 'contact', blogSlug: null };
+  return { page: 'home', blogSlug: null };
 }
 
 function App() {
-  const [page, setPage] = useState(resolvePageFromLocation);
+  const initialRoute = resolveRouteFromLocation();
+  const [page, setPage] = useState(initialRoute.page);
+  const [blogSlug, setBlogSlug] = useState(initialRoute.blogSlug);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -2638,11 +3034,13 @@ function App() {
 
   // Clean up any legacy hash URL on load + keep document title & canonical synced for SEO
   useEffect(() => {
+    const post = page === 'blog' && blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : null;
     const meta = ROUTE_META[page] || ROUTE_META.home;
-    document.title = meta.title;
+    const targetPath = post ? `/blog/${post.slug}` : meta.path;
+    document.title = post ? `${post.title} — TOUFIK Journal` : meta.title;
 
     if (window.location.hash) {
-      window.history.replaceState(null, '', meta.path);
+      window.history.replaceState(null, '', targetPath);
     }
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -2651,12 +3049,14 @@ function App() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', `https://www.mdtoufikhasan.com${meta.path}`);
-  }, [page]);
+    canonical.setAttribute('href', `https://www.mdtoufikhasan.com${targetPath}`);
+  }, [page, blogSlug]);
 
   useEffect(() => {
     const onPopState = () => {
-      setPage(resolvePageFromLocation());
+      const next = resolveRouteFromLocation();
+      setPage(next.page);
+      setBlogSlug(next.blogSlug);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -2667,6 +3067,7 @@ function App() {
     const meta = ROUTE_META[targetPage] || ROUTE_META.home;
     const wasDifferentPage = page !== targetPage;
     setPage(targetPage);
+    setBlogSlug(null);
 
     if (window.location.pathname !== meta.path || window.location.hash) {
       window.history.pushState(null, '', meta.path);
@@ -2683,6 +3084,14 @@ function App() {
     }
   };
 
+  const openPost = (slug) => {
+    setPage('blog');
+    setBlogSlug(slug);
+    const nextPath = slug ? `/blog/${slug}` : '/blog';
+    window.history.pushState(null, '', nextPath);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-paper text-charcoal dark:bg-charcoal dark:text-[#F3F6F4] transition-colors duration-300">
       <Preloader />
@@ -2693,6 +3102,8 @@ function App() {
         <AboutPage navigate={navigate} />
       ) : page === 'skills' ? (
         <SkillsPage />
+      ) : page === 'blog' ? (
+        <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
       ) : page === 'contact' ? (
         <ContactPage />
       ) : (
