@@ -2807,8 +2807,48 @@ const DIVISION_PAGES = {
   },
 };
 
-function DivisionSeoPage({ divisionKey, navigate }) {
+const SERVICE_ROLES = {
+  cms: {
+    prefix: 'best-cms-developer-in',
+    title: 'Best CMS Developer',
+    short: 'CMS Development',
+    desc: 'WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO growth.',
+  },
+  wordpress: {
+    prefix: 'best-wordpress-developer-in',
+    title: 'Best WordPress Developer',
+    short: 'WordPress & WooCommerce',
+    desc: 'Custom WordPress themes, Elementor, ACF Pro, WooCommerce stores, and 95+ Core Web Vitals speed.',
+  },
+  shopify: {
+    prefix: 'best-shopify-developer-in',
+    title: 'Best Shopify Developer',
+    short: 'Shopify & Liquid',
+    desc: 'Conversion-engineered Shopify D2C storefronts, custom Liquid sections, and Shop Pay checkout.',
+  },
+  wix: {
+    prefix: 'best-wix-developer-in',
+    title: 'Best Wix Developer',
+    short: 'Wix & Wix Studio',
+    desc: 'Pixel-precise Wix and Wix Studio websites with dynamic CMS collections and custom animations.',
+  },
+  squarespace: {
+    prefix: 'best-squarespace-developer-in',
+    title: 'Best Squarespace Developer',
+    short: 'Squarespace Design',
+    desc: 'Editorial Squarespace brand websites, custom CSS/JS enhancements, and boutique e-commerce.',
+  },
+  seo: {
+    prefix: 'best-digital-marketer-and-seo-specialist-in',
+    title: 'Best Digital Marketer and SEO Specialist',
+    short: 'Digital Marketing, SEO, AEO & GEO',
+    desc: 'Technical SEO, On-Page SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for Google & AI Search.',
+  },
+};
+
+function DivisionSeoPage({ divisionKey, roleKey = 'cms', navigate }) {
   const div = DIVISION_PAGES[divisionKey] || DIVISION_PAGES.dhaka;
+  const role = SERVICE_ROLES[roleKey] || SERVICE_ROLES.cms;
   const pageRef = useRef(null);
 
   useEffect(() => {
@@ -2823,20 +2863,20 @@ function DivisionSeoPage({ divisionKey, navigate }) {
       });
     }, pageRef);
     return () => ctx.revert();
-  }, [divisionKey]);
+  }, [divisionKey, roleKey]);
 
   const faqs = [
     {
-      q: `Who is the Best CMS Developer in ${div.name}?`,
-      a: `Md Toufik Hasan (TOUFIK) is a specialized CMS Developer & Digital Growth Strategist serving ${div.name} and clients globally — delivering custom WordPress, Shopify, Wix, and Squarespace websites with 95+ Core Web Vitals and SEO/AEO/GEO optimization.`,
+      q: `Who is the ${role.title} in ${div.name}?`,
+      a: `Md Toufik Hasan (TOUFIK) is a leading ${role.title.replace('Best ', '')} serving ${div.name} and clients globally — delivering ${role.desc}`,
     },
     {
-      q: `Which CMS platforms do you build for ${div.name} businesses?`,
-      a: `I build custom WordPress & WooCommerce sites, high-converting Shopify D2C stores, Wix Studio websites, and Squarespace brand sites tailored for ${div.industries} across ${div.hubs}.`,
+      q: `What ${role.short} services do you offer for ${div.name} businesses?`,
+      a: `For ${div.industries} across ${div.hubs}, I provide end-to-end ${role.short}, mobile speed optimization, and built-in SEO/AEO/GEO.`,
     },
     {
       q: `Do you provide SEO, AEO & GEO for businesses in ${div.name}?`,
-      a: `Yes. Every website includes Technical SEO, Answer Engine Optimization (AEO) for Google AI Overviews, and Generative Engine Optimization (GEO) so your ${div.name} business is cited by Google, ChatGPT, Perplexity, and Claude.`,
+      a: `Yes. Every project includes Technical SEO, Answer Engine Optimization (AEO) for Google AI Overviews, and Generative Engine Optimization (GEO) so your ${div.name} business is cited by Google, ChatGPT, Perplexity, and Claude.`,
     },
   ];
 
@@ -2850,13 +2890,13 @@ function DivisionSeoPage({ divisionKey, navigate }) {
             LOCAL SEO // {div.region.toUpperCase()}, BANGLADESH
           </div>
 
-          <h1 className="div-anim text-[clamp(2.2rem,6.5vw,5rem)] font-black leading-[0.94] tracking-[-0.04em] uppercase mb-6">
-            BEST CMS DEVELOPER<br />
+          <h1 className="div-anim text-[clamp(2rem,5.8vw,4.75rem)] font-black leading-[0.94] tracking-[-0.04em] uppercase mb-6">
+            {role.title.toUpperCase()}<br />
             IN <span className="text-volt-light dark:text-volt">{div.name.toUpperCase()}.</span>
           </h1>
 
           <p className="div-anim max-w-3xl text-[16px] sm:text-[18px] leading-[1.7] opacity-80 mb-8">
-            {div.intro}
+            Looking for the <strong>{role.title} in {div.name}</strong>? Md Toufik Hasan (TOUFIK) specializes in {role.desc} Serving {div.industries} across {div.hubs}.
           </p>
 
           <div className="div-anim flex flex-wrap gap-4">
@@ -3177,20 +3217,22 @@ function resolveRouteFromLocation() {
   const hash = window.location.hash;
 
   if (path.startsWith('/blog/')) {
-    return { page: 'blog', blogSlug: path.slice('/blog/'.length), divisionKey: null };
+    return { page: 'blog', blogSlug: path.slice('/blog/'.length), divisionKey: null, roleKey: 'cms' };
   }
-  const divMatch = Object.keys(DIVISION_PAGES).find(
-    (k) => path === `/${DIVISION_PAGES[k].slug}` || (k === 'mymensingh' && path === '/best-cms-developer-in-mymensing')
-  );
-  if (divMatch) {
-    return { page: 'division', blogSlug: null, divisionKey: divMatch };
+  for (const rKey of Object.keys(SERVICE_ROLES)) {
+    const prefix = SERVICE_ROLES[rKey].prefix;
+    for (const dKey of Object.keys(DIVISION_PAGES)) {
+      if (path === `/${prefix}-${dKey}` || (dKey === 'mymensingh' && path === `/${prefix}-mymensing`)) {
+        return { page: 'division', blogSlug: null, divisionKey: dKey, roleKey: rKey };
+      }
+    }
   }
-  if (hash === '#/blog' || path === '/blog') return { page: 'blog', blogSlug: null, divisionKey: null };
-  if (hash === '#/works' || path === '/works') return { page: 'works', blogSlug: null, divisionKey: null };
-  if (hash === '#/about' || path === '/about') return { page: 'about', blogSlug: null, divisionKey: null };
-  if (hash === '#/skills' || path === '/skills') return { page: 'skills', blogSlug: null, divisionKey: null };
-  if (hash === '#/contact' || path === '/contact') return { page: 'contact', blogSlug: null, divisionKey: null };
-  return { page: 'home', blogSlug: null, divisionKey: null };
+  if (hash === '#/blog' || path === '/blog') return { page: 'blog', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  if (hash === '#/works' || path === '/works') return { page: 'works', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  if (hash === '#/about' || path === '/about') return { page: 'about', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  if (hash === '#/skills' || path === '/skills') return { page: 'skills', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  if (hash === '#/contact' || path === '/contact') return { page: 'contact', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  return { page: 'home', blogSlug: null, divisionKey: null, roleKey: 'cms' };
 }
 
 function App() {
@@ -3198,6 +3240,7 @@ function App() {
   const [page, setPage] = useState(initialRoute.page);
   const [blogSlug, setBlogSlug] = useState(initialRoute.blogSlug);
   const [divisionKey, setDivisionKey] = useState(initialRoute.divisionKey);
+  const [roleKey, setRoleKey] = useState(initialRoute.roleKey || 'cms');
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -3212,17 +3255,23 @@ function App() {
   useEffect(() => {
     const post = page === 'blog' && blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : null;
     const div = page === 'division' && divisionKey ? DIVISION_PAGES[divisionKey] : null;
+    const role = SERVICE_ROLES[roleKey] || SERVICE_ROLES.cms;
     const meta = ROUTE_META[page] || ROUTE_META.home;
-    const targetPath = post ? `/blog/${post.slug}` : div ? `/${div.slug}` : meta.path;
+    const targetPath = post ? `/blog/${post.slug}` : div ? `/${role.prefix}-${divisionKey}` : meta.path;
     document.title = post
       ? `${post.title} — TOUFIK Journal`
       : div
-      ? `Best CMS Developer in ${div.name} — Md Toufik Hasan (TOUFIK)`
+      ? `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`
       : meta.title;
 
     if (div) {
       let descMeta = document.querySelector('meta[name="description"]');
-      if (descMeta) descMeta.setAttribute('content', div.intro);
+      if (descMeta) {
+        descMeta.setAttribute(
+          'content',
+          `Looking for the ${role.title} in ${div.name}? Md Toufik Hasan (TOUFIK) specializes in ${role.desc}`
+        );
+      }
     }
 
     if (window.location.hash) {
@@ -3236,7 +3285,7 @@ function App() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', `https://www.mdtoufikhasan.com${targetPath}`);
-  }, [page, blogSlug, divisionKey]);
+  }, [page, blogSlug, divisionKey, roleKey]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -3244,6 +3293,7 @@ function App() {
       setPage(next.page);
       setBlogSlug(next.blogSlug);
       setDivisionKey(next.divisionKey);
+      setRoleKey(next.roleKey || 'cms');
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -3256,6 +3306,7 @@ function App() {
     setPage(targetPage);
     setBlogSlug(null);
     setDivisionKey(null);
+    setRoleKey('cms');
 
     if (window.location.pathname !== meta.path || window.location.hash) {
       window.history.pushState(null, '', meta.path);
@@ -3293,7 +3344,7 @@ function App() {
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
       ) : page === 'division' ? (
-        <DivisionSeoPage divisionKey={divisionKey} navigate={navigate} />
+        <DivisionSeoPage divisionKey={divisionKey} roleKey={roleKey} navigate={navigate} />
       ) : page === 'contact' ? (
         <ContactPage />
       ) : (
