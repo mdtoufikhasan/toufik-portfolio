@@ -1309,13 +1309,14 @@ function HomePage({ navigate }) {
     }
     setSending(true);
     try {
-      await fetch('https://formsubmit.co/ajax/mdtoufikhasan165@gmail.com', {
+      await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New Portfolio Inquiry from ${formData.name}`,
-          _template: 'table',
-          _replyto: formData.email,
+          access_key: '3ad3a682-8630-44ef-ad1b-a30defa74ed8',
+          subject: `New Portfolio Inquiry from ${formData.name}`,
+          from_name: 'TOUFIK Portfolio',
+          replyto: formData.email,
           name: formData.name,
           email: formData.email,
           message: formData.message,
@@ -2511,13 +2512,14 @@ function ContactPage() {
     if (!form.name.trim() || !form.email.trim() || !form.mission.trim()) return;
     setSending(true);
     try {
-      await fetch('https://formsubmit.co/ajax/mdtoufikhasan165@gmail.com', {
+      await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New Contact Inquiry from ${form.name}`,
-          _template: 'table',
-          _replyto: form.email,
+          access_key: '3ad3a682-8630-44ef-ad1b-a30defa74ed8',
+          subject: `New Contact Inquiry from ${form.name}`,
+          from_name: 'TOUFIK Portfolio',
+          replyto: form.email,
           name: form.name,
           email: form.email,
           message: form.mission,

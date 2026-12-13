@@ -159,13 +159,14 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
     if (!form.name.trim() || !form.email.trim() || !form.details.trim()) return;
     setSending(true);
     try {
-      await fetch('https://formsubmit.co/ajax/mdtoufikhasan165@gmail.com', {
+      await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New ${stateName} Quote Request from ${form.name}`,
-          _template: 'table',
-          _replyto: form.email,
+          access_key: '3ad3a682-8630-44ef-ad1b-a30defa74ed8',
+          subject: `New ${stateName} Quote Request from ${form.name}`,
+          from_name: 'TOUFIK Portfolio',
+          replyto: form.email,
           state: stateName,
           name: form.name,
           email: form.email,
