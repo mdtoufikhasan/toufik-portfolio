@@ -1400,8 +1400,9 @@ export function UsaDirectoryPage({ platform = 'wordpress', navigateState, naviga
   const isShopify = platform === 'shopify';
   const isWix = platform === 'wix';
   const isSquarespace = platform === 'squarespace';
-  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : 'WordPress';
-  const basePath = isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : '/wordpress-developer';
+  const isSeo = platform === 'seo';
+  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : isSeo ? 'SEO' : 'WordPress';
+  const basePath = isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : isSeo ? '/seo-specialist' : '/wordpress-developer';
   return (
     <main className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
       <div className="w-full px-[clamp(16px,3vw,40px)]">
@@ -1413,7 +1414,7 @@ export function UsaDirectoryPage({ platform = 'wordpress', navigateState, naviga
           FOR <span className="text-volt-light dark:text-volt">US BUSINESSES.</span>
         </h1>
         <p className="max-w-3xl text-base sm:text-lg leading-[1.7] opacity-80 mb-10">
-          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : isWix ? 'Wix & Wix Studio' : isSquarespace ? 'Squarespace Fluid Engine' : 'website'} developer based in Bangladesh serving businesses across the United States. Explore state-specific {platLabel} service pages below or reach out directly.
+          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : isWix ? 'Wix & Wix Studio' : isSquarespace ? 'Squarespace Fluid Engine' : isSeo ? 'Technical SEO, AEO & GEO' : 'website'} {isSeo ? 'specialist' : 'developer'} based in Bangladesh serving businesses across the United States. Explore state-specific {platLabel} service pages below or reach out directly.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-14">
@@ -1472,7 +1473,8 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
   const isShopify = platform === 'shopify';
   const isWix = platform === 'wix';
   const isSquarespace = platform === 'squarespace';
-  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : 'WordPress';
+  const isSeo = platform === 'seo';
+  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : isSeo ? 'SEO' : 'WordPress';
   const data = isShopify
     ? {
         ...raw,
@@ -1497,6 +1499,14 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
         heroSub: `Editorial Squarespace Fluid Engine websites with custom CSS, scheduling, and clean brand storytelling built remotely for ${raw.name} businesses.`,
         introTitle: `Refined Squarespace Design for ${raw.name}`,
       }
+    : isSeo
+    ? {
+        ...raw,
+        eyebrow: `REMOTE_US_SEO // ${raw.name.toUpperCase()}`,
+        h1: `Technical SEO, AEO & Organic Growth Services for ${raw.name}`,
+        heroSub: `Data-driven technical SEO, Core Web Vitals optimization, schema architecture, and AI search (AEO/GEO) built remotely for ${raw.name} businesses.`,
+        introTitle: `Sustainable Search Growth for ${raw.name}`,
+      }
     : raw;
   const showcaseProjects = projects.slice(0, 3);
   const isRounded = data.layout === 'rounded-modern';
@@ -1512,11 +1522,11 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
           <a href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="hover:underline">Home</a>
           <span>/</span>
           <a
-            href={isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : '/wordpress-developer'}
-            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : isWix ? 'wix-dir' : isSquarespace ? 'squarespace-dir' : 'usa-dir'); }}
+            href={isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : isSeo ? '/seo-specialist' : '/wordpress-developer'}
+            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : isWix ? 'wix-dir' : isSquarespace ? 'squarespace-dir' : isSeo ? 'seo-dir' : 'usa-dir'); }}
             className="hover:underline"
           >
-            USA {platLabel} Developer
+            USA {platLabel} {isSeo ? 'Specialist' : 'Developer'}
           </a>
           <span>/</span>
           <span className="text-volt-light dark:text-volt">{data.name}</span>
