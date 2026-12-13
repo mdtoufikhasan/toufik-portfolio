@@ -3284,7 +3284,164 @@ function App() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', `https://www.mdtoufikhasan.com${targetPath}`);
+    const fullUrl = `https://www.mdtoufikhasan.com${targetPath}`;
+    canonical.setAttribute('href', fullUrl);
+
+    // Dynamic per-page JSON-LD Structured Data (SEO, AEO & GEO)
+    const basePerson = {
+      '@type': 'Person',
+      name: 'Md Toufik Hasan',
+      alternateName: 'TOUFIK',
+      url: 'https://www.mdtoufikhasan.com/',
+      email: 'mailto:mdtoufikhasan35@gmail.com',
+      telephone: '+8801712548165',
+      jobTitle: 'CMS Developer & Digital Marketing Specialist',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Dhaka',
+        addressCountry: 'BD',
+      },
+      sameAs: [
+        'https://github.com/mdtoufikhasan',
+        'https://www.linkedin.com/in/md-toufik-hasan-210903326/',
+        'https://www.facebook.com/people/Grow-With-SEO-by-Toufik/61575416415131/',
+      ],
+    };
+
+    let jsonLd = null;
+
+    if (post) {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.excerpt,
+            url: fullUrl,
+            author: basePerson,
+            publisher: basePerson,
+            articleSection: post.category,
+            keywords: post.tags.join(', '),
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.mdtoufikhasan.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.mdtoufikhasan.com/blog' },
+              { '@type': 'ListItem', position: 3, name: post.title, item: fullUrl },
+            ],
+          },
+        ],
+      };
+    } else if (div) {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'ProfessionalService',
+            name: `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`,
+            description: `Looking for the ${role.title} in ${div.name}? Md Toufik Hasan (TOUFIK) specializes in ${role.desc}`,
+            url: fullUrl,
+            telephone: '+8801712548165',
+            email: 'mdtoufikhasan35@gmail.com',
+            areaServed: {
+              '@type': 'AdministrativeArea',
+              name: div.region,
+            },
+            serviceType: role.short,
+            provider: basePerson,
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: `Who is the ${role.title} in ${div.name}?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `Md Toufik Hasan (TOUFIK) is a leading ${role.title.replace('Best ', '')} serving ${div.name} and clients globally — delivering ${role.desc}`,
+                },
+              },
+              {
+                '@type': 'Question',
+                name: `What ${role.short} services do you offer for ${div.name} businesses?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `For ${div.industries} across ${div.hubs}, I provide end-to-end ${role.short}, mobile speed optimization, and built-in SEO/AEO/GEO.`,
+                },
+              },
+            ],
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.mdtoufikhasan.com/' },
+              { '@type': 'ListItem', position: 2, name: `${role.title} in ${div.name}`, item: fullUrl },
+            ],
+          },
+        ],
+      };
+    } else if (page === 'works') {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Project Archive — TOUFIK',
+        url: fullUrl,
+        description: 'Selected WordPress, Shopify, Wix, Squarespace, and SEO/AEO/GEO projects by Md Toufik Hasan.',
+        author: basePerson,
+      };
+    } else if (page === 'about') {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: 'About Md Toufik Hasan — TOUFIK',
+        url: fullUrl,
+        mainEntity: basePerson,
+      };
+    } else if (page === 'skills') {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        name: 'Skills & Mastery — TOUFIK',
+        url: fullUrl,
+        mainEntity: basePerson,
+      };
+    } else if (page === 'blog') {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        name: 'TOUFIK Editorial Journal',
+        url: fullUrl,
+        description: 'Insights and playbooks on WordPress, Shopify, Wix, Squarespace, SEO, AEO, and GEO.',
+        author: basePerson,
+      };
+    } else if (page === 'contact') {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: 'Contact TOUFIK — Md Toufik Hasan',
+        url: fullUrl,
+        mainEntity: basePerson,
+      };
+    } else {
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'TOUFIK — Md Toufik Hasan',
+        url: 'https://www.mdtoufikhasan.com/',
+        author: basePerson,
+      };
+    }
+
+    let ldScript = document.getElementById('dynamic-json-ld');
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = 'dynamic-json-ld';
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
+    }
+    ldScript.textContent = JSON.stringify(jsonLd);
   }, [page, blogSlug, divisionKey, roleKey]);
 
   useEffect(() => {
