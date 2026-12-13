@@ -347,13 +347,13 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
                 <CircleButton type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</CircleButton>
               </div>
             </div>
-            <div className="lg:col-span-5 bg-charcoal text-[#F3F6F4] p-8 border border-charcoal/20 dark:border-[#F3F6F4]/15">
+            <CircleBox overlayClass="bg-volt/12" className="lg:col-span-5 bg-charcoal text-[#F3F6F4] p-8 border border-charcoal/20 dark:border-[#F3F6F4]/15">
               <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt uppercase mb-3">REMOTE COLLABORATION</div>
               <p className="text-sm opacity-80 leading-relaxed mb-4">
                 International remote website development from Bangladesh for {data.name} businesses — direct communication, clean code, and transparent milestones.
               </p>
               <div className="text-xs font-bold tracking-[0.12em] uppercase opacity-65">WordPress · Elementor Pro · WooCommerce · Shopify</div>
-            </div>
+            </CircleBox>
           </header>
         ) : isEditorial ? (
           <header className="pb-14 border-b border-charcoal/15 dark:border-[#F3F6F4]/10 grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -396,14 +396,15 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
           <h2 className="text-2xl sm:text-3xl font-extrabold uppercase mb-8">Website Development Services for {data.name}</h2>
           <div className={`grid grid-cols-1 ${isUrban ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-4'} gap-6`}>
             {data.services.map((s, idx) => (
-              <div
+              <CircleBox
                 key={s.title}
-                className={`p-6 border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card ${isRounded ? 'rounded-2xl' : ''}`}
+                overlayClass="bg-volt/15"
+                className={`p-6 border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card hover:border-volt-light dark:hover:border-volt ${isRounded ? 'rounded-2xl' : ''}`}
               >
                 <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt mb-2">0{idx + 1}</div>
                 <h3 className="text-lg font-extrabold mb-2">{s.title}</h3>
                 <p className="text-sm opacity-75 leading-relaxed">{s.desc}</p>
-              </div>
+              </CircleBox>
             ))}
           </div>
         </section>
@@ -415,9 +416,9 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
             <p className="text-sm opacity-75 mb-5">Tailored remote website development for {data.name} organizations:</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {data.solutions.map((sol) => (
-                <div key={sol} className={`p-4 border border-charcoal/15 dark:border-[#F3F6F4]/12 text-sm font-bold ${isRounded ? 'rounded-xl' : ''}`}>
+                <CircleBox key={sol} overlayClass="bg-volt/15" className={`p-4 border border-charcoal/15 dark:border-[#F3F6F4]/12 text-sm font-bold hover:border-volt-light dark:hover:border-volt ${isRounded ? 'rounded-xl' : ''}`}>
                   • {sol}
-                </div>
+                </CircleBox>
               ))}
             </div>
           </div>
@@ -425,9 +426,9 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
             <h2 className="text-2xl font-extrabold uppercase mb-4">My Development Process</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {PROCESS_STEPS.map((step) => (
-                <div key={step} className={`p-4 border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-paper-alt dark:bg-charcoal-alt text-sm font-semibold ${isRounded ? 'rounded-xl' : ''}`}>
+                <CircleBox key={step} overlayClass="bg-volt/15" className={`p-4 border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-paper-alt dark:bg-charcoal-alt text-sm font-semibold hover:border-volt-light dark:hover:border-volt ${isRounded ? 'rounded-xl' : ''}`}>
                   {step}
-                </div>
+                </CircleBox>
               ))}
             </div>
           </div>
@@ -444,12 +445,14 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {showcaseProjects.map((p) => (
-                <a
+                <CircleBox
                   key={p.title}
+                  as="a"
                   href={p.url || '/works'}
                   target={p.url ? '_blank' : undefined}
                   rel={p.url ? 'noreferrer' : undefined}
-                  className={`group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt overflow-hidden ${isRounded ? 'rounded-2xl' : ''}`}
+                  overlayClass="bg-volt/15"
+                  className={`group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt hover:border-volt-light dark:hover:border-volt overflow-hidden ${isRounded ? 'rounded-2xl' : ''}`}
                 >
                   {p.image && (
                     <div className="aspect-[16/10] overflow-hidden border-b border-charcoal/10 dark:border-[#F3F6F4]/10">
@@ -461,7 +464,7 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
                     <h3 className="text-lg font-extrabold mb-1">{p.title}</h3>
                     <p className="text-xs opacity-70">{p.sub}</p>
                   </div>
-                </a>
+                </CircleBox>
               ))}
             </div>
           </section>
@@ -472,10 +475,10 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
           <h2 className="text-2xl sm:text-3xl font-extrabold uppercase mb-6">Frequently Asked Questions — {data.name}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data.faqs.map((f) => (
-              <div key={f.q} className={`p-6 border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card ${isRounded ? 'rounded-xl' : ''}`}>
+              <CircleBox key={f.q} overlayClass="bg-volt/12" className={`p-6 border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card hover:border-volt-light dark:hover:border-volt ${isRounded ? 'rounded-xl' : ''}`}>
                 <h3 className="text-base font-extrabold mb-2">{f.q}</h3>
                 <p className="text-sm opacity-75 leading-relaxed">{f.a}</p>
-              </div>
+              </CircleBox>
             ))}
           </div>
         </section>
