@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CircleButton, CircleBox } from './app.jsx';
 
 export const ALL_US_STATES = [
   'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut',
@@ -234,12 +235,12 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
         className="w-full bg-transparent border border-charcoal/20 dark:border-[#F3F6F4]/20 px-4 py-3 text-sm outline-none focus:border-volt-light dark:focus:border-volt resize-none"
       />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <button
+        <CircleButton
           type="submit"
-          className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal hover:bg-volt hover:text-charcoal-ink transition-colors"
+          className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
         >
           Get a Free Quote ↗
-        </button>
+        </CircleButton>
         <a href="mailto:mdtoufikhasan35@gmail.com" className="text-xs font-bold tracking-[0.1em] text-volt-light dark:text-volt hover:underline">
           mdtoufikhasan35@gmail.com
         </a>
@@ -268,15 +269,19 @@ export function UsaDirectoryPage({ navigateState, navigate }) {
             const slug = st.toLowerCase().replace(/\s+/g, '-');
             const isLive = Boolean(STATE_PAGES_DATA[slug]);
             return isLive ? (
-              <a
+              <CircleBox
                 key={slug}
+                as="a"
                 href={`/wordpress-developer/${slug}`}
                 onClick={(e) => { e.preventDefault(); navigateState(slug); }}
-                className="p-4 border border-volt-light/50 dark:border-volt/50 bg-white dark:bg-charcoal-card hover:bg-volt hover:text-charcoal-ink transition-colors flex items-center justify-between"
+                overlayClass="bg-volt dark:bg-volt"
+                className="group p-4 border border-volt-light/50 dark:border-volt/50 bg-white dark:bg-charcoal-card hover:border-volt"
               >
-                <span className="text-sm font-extrabold">{st}</span>
-                <span className="text-xs font-bold">↗</span>
-              </a>
+                <div className="flex items-center justify-between w-full group-hover:text-charcoal-ink transition-colors">
+                  <span className="text-sm font-extrabold">{st}</span>
+                  <span className="text-xs font-bold">↗</span>
+                </div>
+              </CircleBox>
             ) : (
               <div
                 key={slug}
@@ -290,20 +295,20 @@ export function UsaDirectoryPage({ navigateState, navigate }) {
         </div>
 
         <div className="border-t border-charcoal/15 dark:border-[#F3F6F4]/10 pt-10 flex flex-wrap gap-4">
-          <button
+          <CircleButton
             type="button"
             onClick={() => navigate('works')}
-            className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal"
+            className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
           >
             View My Portfolio
-          </button>
-          <button
+          </CircleButton>
+          <CircleButton
             type="button"
             onClick={() => navigate('contact')}
             className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30"
           >
             Contact Me
-          </button>
+          </CircleButton>
         </div>
       </div>
     </main>
@@ -338,8 +343,8 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
               <h1 className="text-[clamp(2.2rem,5.5vw,4.5rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-5">{data.h1}</h1>
               <p className="text-base sm:text-lg opacity-80 leading-relaxed mb-7 max-w-2xl">{data.heroSub}</p>
               <div className="flex flex-wrap gap-4">
-                <a href="#state-quote" className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-volt text-charcoal-ink">Get a Free Quote</a>
-                <button type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</button>
+                <CircleButton as="a" href="#state-quote" className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-volt text-charcoal-ink border border-volt">Get a Free Quote</CircleButton>
+                <CircleButton type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</CircleButton>
               </div>
             </div>
             <div className="lg:col-span-5 bg-charcoal text-[#F3F6F4] p-8 border border-charcoal/20 dark:border-[#F3F6F4]/15">
@@ -359,8 +364,8 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
             <div className="lg:col-span-8">
               <h1 className="text-[clamp(2.2rem,5.5vw,4.6rem)] font-light leading-[0.98] tracking-[-0.035em] uppercase mb-7">{data.h1}</h1>
               <div className="flex flex-wrap gap-4">
-                <a href="#state-quote" className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal">Get a Free Quote</a>
-                <button type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</button>
+                <CircleButton as="a" href="#state-quote" className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]">Get a Free Quote</CircleButton>
+                <CircleButton type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</CircleButton>
               </div>
             </div>
           </header>
@@ -370,8 +375,8 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
             <h1 className="text-[clamp(2.2rem,5.8vw,4.75rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-6">{data.h1}</h1>
             <p className={`text-base sm:text-lg opacity-80 leading-relaxed mb-8 ${data.layout === 'saas' ? 'mx-auto max-w-2xl' : 'max-w-3xl'}`}>{data.heroSub}</p>
             <div className={`flex flex-wrap gap-4 ${data.layout === 'saas' ? 'justify-center' : ''}`}>
-              <a href="#state-quote" className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal">Get a Free Quote</a>
-              <button type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</button>
+              <CircleButton as="a" href="#state-quote" className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]">Get a Free Quote</CircleButton>
+              <CircleButton type="button" onClick={() => navigate('works')} className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30">View My Portfolio</CircleButton>
             </div>
           </header>
         )}
@@ -485,12 +490,12 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
               Work directly with an experienced remote website developer based in Bangladesh. Clear communication, clean code, and conversion-focused results.
             </p>
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={() => navigate('contact')} className="rounded-full py-3 px-7 text-xs font-bold uppercase tracking-[0.14em] border border-charcoal/30 dark:border-[#F3F6F4]/30">
+              <CircleButton type="button" onClick={() => navigate('contact')} className="rounded-full py-3 px-7 text-xs font-bold uppercase tracking-[0.14em] border border-charcoal/30 dark:border-[#F3F6F4]/30">
                 Contact Me
-              </button>
-              <button type="button" onClick={() => navigateState && navigate('usa-dir')} className="rounded-full py-3 px-7 text-xs font-bold uppercase tracking-[0.14em] border border-charcoal/30 dark:border-[#F3F6F4]/30">
+              </CircleButton>
+              <CircleButton type="button" onClick={() => navigateState && navigate('usa-dir')} className="rounded-full py-3 px-7 text-xs font-bold uppercase tracking-[0.14em] border border-charcoal/30 dark:border-[#F3F6F4]/30">
                 All US States
-              </button>
+              </CircleButton>
             </div>
           </div>
           <div className="lg:col-span-7">

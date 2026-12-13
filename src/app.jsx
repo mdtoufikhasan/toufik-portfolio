@@ -194,7 +194,7 @@ const UPLINK_STEPS = [
 /* ==========================================================================
    GSAP CURSOR-TRACKING CIRCULAR CLIP-PATH BUTTON & BOX
    ========================================================================== */
-function CircleButton({
+export function CircleButton({
   as = 'button',
   children,
   className = '',
@@ -269,7 +269,7 @@ function CircleButton({
   );
 }
 
-function CircleBox({
+export function CircleBox({
   as = 'div',
   children,
   className = '',
