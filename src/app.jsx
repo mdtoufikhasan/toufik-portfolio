@@ -1314,6 +1314,8 @@ function HomePage({ navigate }) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `New Portfolio Inquiry from ${formData.name}`,
+          _template: 'table',
+          _replyto: formData.email,
           name: formData.name,
           email: formData.email,
           message: formData.message,
@@ -2514,6 +2516,8 @@ function ContactPage() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `New Contact Inquiry from ${form.name}`,
+          _template: 'table',
+          _replyto: form.email,
           name: form.name,
           email: form.email,
           message: form.mission,

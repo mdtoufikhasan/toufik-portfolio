@@ -164,6 +164,8 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `New ${stateName} Quote Request from ${form.name}`,
+          _template: 'table',
+          _replyto: form.email,
           state: stateName,
           name: form.name,
           email: form.email,
