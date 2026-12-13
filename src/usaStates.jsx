@@ -1410,7 +1410,7 @@ export function UsaDirectoryPage({ platform = 'wordpress', navigateState, naviga
           USA REMOTE {platLabel.toUpperCase()} SERVICES // 50 STATES DIRECTORY
         </div>
         <h1 className="text-[clamp(2.2rem,6vw,4.75rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-6">
-          REMOTE {platLabel.toUpperCase()} DEVELOPER<br />
+          REMOTE {platLabel.toUpperCase()} {isSeo ? 'SPECIALIST' : 'DEVELOPER'}<br />
           FOR <span className="text-volt-light dark:text-volt">US BUSINESSES.</span>
         </h1>
         <p className="max-w-3xl text-base sm:text-lg leading-[1.7] opacity-80 mb-10">
