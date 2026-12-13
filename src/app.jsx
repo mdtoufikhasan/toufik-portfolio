@@ -3897,6 +3897,15 @@ function resolveRouteFromLocation() {
       return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'seo' };
     }
   }
+  if (path === '/aeo-specialist') {
+    return { page: 'aeo-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'aeo' };
+  }
+  if (path.startsWith('/aeo-specialist/')) {
+    const st = path.slice('/aeo-specialist/'.length);
+    if (STATE_PAGES_DATA[st]) {
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'aeo' };
+    }
+  }
   if (path === '/services/wix') {
     const sSlug = path.slice('/services/'.length);
     if (DEDICATED_SERVICES[sSlug]) {
@@ -3953,12 +3962,13 @@ function App() {
     const isWixUs = usPlatform === 'wix';
     const isSquarespaceUs = usPlatform === 'squarespace';
     const isSeoUs = usPlatform === 'seo';
+    const isAeoUs = usPlatform === 'aeo';
     const targetPath = post
       ? `/blog/${post.slug}`
       : srv
       ? `/services/${srv.slug}`
       : stData
-      ? `/${isShopifyUs ? 'shopify-developer' : isWixUs ? 'wix-developer' : isSquarespaceUs ? 'squarespace-developer' : isSeoUs ? 'seo-specialist' : 'wordpress-developer'}/${stData.slug}`
+      ? `/${isShopifyUs ? 'shopify-developer' : isWixUs ? 'wix-developer' : isSquarespaceUs ? 'squarespace-developer' : isSeoUs ? 'seo-specialist' : isAeoUs ? 'aeo-specialist' : 'wordpress-developer'}/${stData.slug}`
       : page === 'shopify-dir'
       ? '/shopify-developer'
       : page === 'wix-dir'
@@ -3967,6 +3977,8 @@ function App() {
       ? '/squarespace-developer'
       : page === 'seo-dir'
       ? '/seo-specialist'
+      : page === 'aeo-dir'
+      ? '/aeo-specialist'
       : page === 'usa-dir'
       ? '/wordpress-developer'
       : div
@@ -3985,6 +3997,8 @@ function App() {
         ? `Squarespace Developer Serving ${stData.name} | Md Toufik Hasan`
         : isSeoUs
         ? `SEO Specialist Serving ${stData.name} | Md Toufik Hasan`
+        : isAeoUs
+        ? `AEO Specialist Serving ${stData.name} | Md Toufik Hasan`
         : stData.metaTitle
       : page === 'shopify-dir'
       ? 'Remote Shopify Developer for US Businesses (50 States) | Md Toufik Hasan'
@@ -3994,6 +4008,8 @@ function App() {
       ? 'Remote Squarespace Developer for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'seo-dir'
       ? 'Remote SEO & AEO Specialist for US Businesses (50 States) | Md Toufik Hasan'
+      : page === 'aeo-dir'
+      ? 'Remote AEO & AI Search Specialist for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'usa-dir'
       ? 'Remote WordPress Developer for US Businesses (50 States) | Md Toufik Hasan'
       : div
@@ -4013,6 +4029,8 @@ function App() {
             ? `Looking for a remote Squarespace developer serving ${stData.name} businesses? Custom Squarespace Fluid Engine design, CSS, and SEO by Md Toufik Hasan.`
             : isSeoUs
             ? `Looking for a remote SEO & AEO specialist serving ${stData.name} businesses? Technical SEO, Core Web Vitals, schema, and organic growth by Md Toufik Hasan.`
+            : isAeoUs
+            ? `Looking for a remote AEO & AI search specialist serving ${stData.name} businesses? Entity schema, ChatGPT/Perplexity visibility, and AI Overviews optimization by Md Toufik Hasan.`
             : stData.metaDesc
         );
       }
@@ -4221,15 +4239,15 @@ function App() {
   }, []);
 
   const navigate = (targetPage, sectionSelector) => {
-    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir' || targetPage === 'wix-dir' || targetPage === 'squarespace-dir' || targetPage === 'seo-dir') {
-      const plat = targetPage === 'shopify-dir' ? 'shopify' : targetPage === 'wix-dir' ? 'wix' : targetPage === 'squarespace-dir' ? 'squarespace' : targetPage === 'seo-dir' ? 'seo' : 'wordpress';
+    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir' || targetPage === 'wix-dir' || targetPage === 'squarespace-dir' || targetPage === 'seo-dir' || targetPage === 'aeo-dir') {
+      const plat = targetPage === 'shopify-dir' ? 'shopify' : targetPage === 'wix-dir' ? 'wix' : targetPage === 'squarespace-dir' ? 'squarespace' : targetPage === 'seo-dir' ? 'seo' : targetPage === 'aeo-dir' ? 'aeo' : 'wordpress';
       setPage(targetPage);
       setUsPlatform(plat);
       setUsState(null);
       setBlogSlug(null);
       setDivisionKey(null);
       setServiceSlug(null);
-      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : plat === 'seo' ? '/seo-specialist' : '/wordpress-developer');
+      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : plat === 'seo' ? '/seo-specialist' : plat === 'aeo' ? '/aeo-specialist' : '/wordpress-developer');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -4296,8 +4314,8 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
-      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' ? (
-        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
+      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' || page === 'aeo-dir' ? (
+        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : page === 'aeo-dir' ? 'aeo' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
       ) : page === 'us-state' ? (
         <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
       ) : page === 'service' ? (
