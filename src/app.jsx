@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { UsaDirectoryPage, UsStateLandingPage, STATE_PAGES_DATA } from './usaStates.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -233,6 +234,16 @@ function CircleButton({
   };
 
   const Tag = as;
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <Tag
       ref={elRef}
@@ -297,6 +308,16 @@ function CircleBox({
   };
 
   const Tag = as;
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <Tag
       ref={boxRef}
@@ -354,13 +375,33 @@ function Preloader() {
       .to(leftRef.current, { xPercent: -100, duration: 0.38, ease: 'power4.inOut' }, '-=0.02')
       .to(rightRef.current, { xPercent: 100, duration: 0.38, ease: 'power4.inOut' }, '<');
 
-    return () => {
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => {
       document.body.style.overflow = '';
       tl.kill();
     };
   }, []);
 
   if (hidden) return null;
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="fixed inset-0 z-[9999] flex overflow-hidden" aria-label="Loading page">
@@ -410,7 +451,17 @@ function Header({ page, navigate, dark, toggleTheme }) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
@@ -420,7 +471,17 @@ function Header({ page, navigate, dark, toggleTheme }) {
     document.body.style.overflow = drawerOpen ? 'hidden' : '';
     const onKey = (e) => { if (e.key === 'Escape') setDrawerOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => {
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
@@ -441,6 +502,16 @@ function Header({ page, navigate, dark, toggleTheme }) {
   ];
 
   const overDarkHero = !scrolled && page === 'home';
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <>
@@ -530,7 +601,17 @@ function Header({ page, navigate, dark, toggleTheme }) {
         <nav className="flex flex-col gap-3.5" aria-label="Primary Navigation">
           {navItems.map((item) => {
             const isActive = item.page === page;
-            return (
+            const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
               <a
                 key={item.num}
                 href={item.path}
@@ -578,26 +659,66 @@ function Header({ page, navigate, dark, toggleTheme }) {
    ========================================================================== */
 function MethodIcon({ type }) {
   if (type === 'search') {
-    return (
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
       <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
       </svg>
     );
   }
   if (type === 'square') {
-    return (
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
       <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3" y="3" width="18" height="18" rx="1" />
       </svg>
     );
   }
   if (type === 'code') {
-    return (
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
       <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
       </svg>
     );
   }
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <svg className="w-5 h-5 opacity-55 group-hover:opacity-100 group-hover:text-charcoal-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
@@ -615,6 +736,16 @@ function ProjectCard({ p, onClick, extraClass = '' }) {
     } else if (onClick) {
       onClick();
     }
+  };
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -1071,12 +1202,32 @@ function HeroThreeCanvas() {
 
     const timerId = setTimeout(bootThree, 180);
 
-    return () => {
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => {
       cancelled = true;
       clearTimeout(timerId);
       if (cleanupFn) cleanupFn();
     };
   }, []);
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#0c0e0d]">
@@ -1131,7 +1282,17 @@ function HomePage({ navigate }) {
         });
       });
     }, containerRef);
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, []);
 
   const currentCap = CAPABILITIES[activeCap];
@@ -1143,6 +1304,16 @@ function HomePage({ navigate }) {
     if (!formData[currentStep.key].trim()) return;
     if (stepIdx < UPLINK_STEPS.length - 1) setStepIdx((s) => s + 1);
     else setSubmitted(true);
+  };
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -1353,7 +1524,17 @@ function HomePage({ navigate }) {
             <div className="grid grid-cols-1 md:grid-cols-4 border-t border-charcoal/15 dark:border-[#F3F6F4]/10" role="tablist">
               {CAPABILITIES.map((cap, idx) => {
                 const isActive = idx === activeCap;
-                return (
+                const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
                   <CircleButton
                     key={cap.num}
                     type="button"
@@ -1543,7 +1724,17 @@ function HomePage({ navigate }) {
               >
                 {TESTIMONIALS.map((t, idx) => {
                   const isActive = idx === slideIdx;
-                  return (
+                  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
                     <div
                       key={t.name}
                       onClick={() => {
@@ -1784,8 +1975,28 @@ function AboutPage({ navigate }) {
         });
       });
     }, aboutRef);
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, []);
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <main ref={aboutRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))]">
@@ -2145,8 +2356,28 @@ function SkillsPage() {
       });
     }, skillsRef);
 
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, []);
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <main ref={skillsRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
@@ -2240,13 +2471,33 @@ function ContactPage() {
         delay: 0.15,
       });
     }, contactRef);
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.mission.trim()) return;
     setSent(true);
+  };
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -2612,13 +2863,33 @@ function BlogPage({ blogSlug, openPost, navigate }) {
         ease: 'power3.out',
       });
     }, blogRef);
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, [activeCat, blogSlug]);
 
   // Single Article Reader View (/blog/:slug)
   if (selectedPost) {
     const related = BLOG_POSTS.filter((p) => p.slug !== selectedPost.slug).slice(0, 3);
-    return (
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
       <main ref={blogRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
         <article className="w-full px-[clamp(16px,3vw,40px)] max-w-5xl mx-auto">
           <div className="blog-anim mb-8">
@@ -2712,6 +2983,16 @@ function BlogPage({ blogSlug, openPost, navigate }) {
   }
 
   // Blog Listing View (/blog)
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <main ref={blogRef} className="pt-[calc(64px+clamp(42px,6vw,84px))] lg:pt-[calc(90px+clamp(42px,6vw,84px))] pb-[clamp(64px,8vw,112px)]">
       <div className="w-full px-[clamp(16px,3vw,40px)]">
@@ -2736,7 +3017,17 @@ function BlogPage({ blogSlug, openPost, navigate }) {
             {BLOG_CATEGORIES.map((cat) => {
               const count = cat === 'ALL' ? BLOG_POSTS.length : BLOG_POSTS.filter((p) => p.category === cat).length;
               const isActive = cat === activeCat;
-              return (
+              const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
                 <CircleButton
                   key={cat}
                   type="button"
@@ -2843,6 +3134,16 @@ function BlogPage({ blogSlug, openPost, navigate }) {
 
 function ServiceDetailPage({ serviceSlug, navigate }) {
   const srv = DEDICATED_SERVICES[serviceSlug] || DEDICATED_SERVICES.wordpress;
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <main className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
       <div className="w-full px-[clamp(16px,3vw,40px)]">
@@ -3037,7 +3338,17 @@ function DivisionSeoPage({ divisionKey, roleKey = 'cms', navigate }) {
         ease: 'power3.out',
       });
     }, pageRef);
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, [divisionKey, roleKey]);
 
   const faqs = [
@@ -3054,6 +3365,16 @@ function DivisionSeoPage({ divisionKey, roleKey = 'cms', navigate }) {
       a: `Yes. Every project includes Technical SEO, Answer Engine Optimization (AEO) for Google AI Overviews, and Generative Engine Optimization (GEO) so your ${div.name} business is cited by Google, ChatGPT, Perplexity, and Claude.`,
     },
   ];
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <main ref={pageRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
@@ -3179,8 +3500,28 @@ function WorksPage() {
     const ctx = gsap.context(() => {
       gsap.from('.archive-card', { y: 26, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' });
     }, gridRef);
-    return () => ctx.revert();
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => ctx.revert();
   }, [activeCat, safePage]);
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <main className="pt-[calc(64px+clamp(42px,6vw,84px))] lg:pt-[calc(90px+clamp(42px,6vw,84px))] pb-[clamp(56px,7vw,96px)]">
@@ -3194,7 +3535,17 @@ function WorksPage() {
             {ARCHIVE_CATEGORIES.map((cat) => {
               const count = cat === 'ALL' ? ARCHIVE_PROJECTS.length : ARCHIVE_PROJECTS.filter((p) => p.cat === cat).length;
               const isActive = cat === activeCat;
-              return (
+              const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
                 <CircleButton
                   key={cat}
                   type="button"
@@ -3227,7 +3578,17 @@ function WorksPage() {
         <nav className="flex flex-wrap justify-center items-center gap-2.5" aria-label="Project archive pages">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => {
             const isActive = num === safePage;
-            return (
+            const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
               <CircleButton
                 key={num}
                 type="button"
@@ -3264,8 +3625,28 @@ function Footer({ navigate }) {
     const id = setInterval(updateClock, 1000);
     const onScroll = () => setShowTop(window.scrollY > 420);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { clearInterval(id); window.removeEventListener('scroll', onScroll); };
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => { clearInterval(id); window.removeEventListener('scroll', onScroll); };
   }, []);
+
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <>
@@ -3391,6 +3772,15 @@ function resolveRouteFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash;
 
+  if (path === '/wordpress-developer') {
+    return { page: 'usa-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null };
+  }
+  if (path.startsWith('/wordpress-developer/')) {
+    const st = path.slice('/wordpress-developer/'.length);
+    if (STATE_PAGES_DATA[st]) {
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st };
+    }
+  }
   if (path.startsWith('/services/')) {
     const sSlug = path.slice('/services/'.length);
     if (DEDICATED_SERVICES[sSlug]) {
@@ -3423,6 +3813,7 @@ function App() {
   const [divisionKey, setDivisionKey] = useState(initialRoute.divisionKey);
   const [roleKey, setRoleKey] = useState(initialRoute.roleKey || 'cms');
   const [serviceSlug, setServiceSlug] = useState(initialRoute.serviceSlug || null);
+  const [usState, setUsState] = useState(initialRoute.usState || null);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -3438,19 +3829,37 @@ function App() {
     const post = page === 'blog' && blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : null;
     const div = page === 'division' && divisionKey ? DIVISION_PAGES[divisionKey] : null;
     const srv = page === 'service' && serviceSlug ? DEDICATED_SERVICES[serviceSlug] : null;
+    const stData = page === 'us-state' && usState ? STATE_PAGES_DATA[usState] : null;
     const role = SERVICE_ROLES[roleKey] || SERVICE_ROLES.cms;
     const meta = ROUTE_META[page] || ROUTE_META.home;
-    const targetPath = post ? `/blog/${post.slug}` : srv ? `/services/${srv.slug}` : div ? `/${role.prefix}-${divisionKey}` : meta.path;
+    const targetPath = post
+      ? `/blog/${post.slug}`
+      : srv
+      ? `/services/${srv.slug}`
+      : stData
+      ? `/wordpress-developer/${stData.slug}`
+      : page === 'usa-dir'
+      ? '/wordpress-developer'
+      : div
+      ? `/${role.prefix}-${divisionKey}`
+      : meta.path;
     document.title = post
       ? `${post.title} — TOUFIK Journal`
       : srv
       ? `${srv.title} — Md Toufik Hasan (TOUFIK)`
+      : stData
+      ? stData.metaTitle
+      : page === 'usa-dir'
+      ? 'Remote WordPress Developer for US Businesses (50 States) | Md Toufik Hasan'
       : div
       ? `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`
       : meta.title;
 
-    if (div) {
-      let descMeta = document.querySelector('meta[name="description"]');
+    if (stData) {
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute('content', stData.metaDesc);
+    } else if (div) {
+      const descMeta = document.querySelector('meta[name="description"]');
       if (descMeta) {
         descMeta.setAttribute(
           'content',
@@ -3639,10 +4048,30 @@ function App() {
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = (targetPage, sectionSelector) => {
+    if (targetPage === 'usa-dir') {
+      setPage('usa-dir');
+      setUsState(null);
+      setBlogSlug(null);
+      setDivisionKey(null);
+      setServiceSlug(null);
+      window.history.pushState(null, '', '/wordpress-developer');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (targetPage === 'service' && sectionSelector) {
       setPage('service');
       setServiceSlug(sectionSelector);
@@ -3683,6 +4112,16 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateState = (stSlug) => {
+    setPage('us-state');
+    setUsState(stSlug);
+    setBlogSlug(null);
+    setDivisionKey(null);
+    setServiceSlug(null);
+    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-paper text-charcoal dark:bg-charcoal dark:text-[#F3F6F4] transition-colors duration-300">
       <Preloader />
@@ -3695,6 +4134,10 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
+      ) : page === 'usa-dir' ? (
+        <UsaDirectoryPage navigateState={navigateState} navigate={navigate} />
+      ) : page === 'us-state' ? (
+        <UsStateLandingPage stateSlug={usState} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
       ) : page === 'service' ? (
         <ServiceDetailPage serviceSlug={serviceSlug} navigate={navigate} />
       ) : page === 'division' ? (
