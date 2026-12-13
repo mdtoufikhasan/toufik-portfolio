@@ -3879,6 +3879,15 @@ function resolveRouteFromLocation() {
       return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'wix' };
     }
   }
+  if (path === '/squarespace-developer') {
+    return { page: 'squarespace-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'squarespace' };
+  }
+  if (path.startsWith('/squarespace-developer/')) {
+    const st = path.slice('/squarespace-developer/'.length);
+    if (STATE_PAGES_DATA[st]) {
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'squarespace' };
+    }
+  }
   if (path === '/services/wix') {
     const sSlug = path.slice('/services/'.length);
     if (DEDICATED_SERVICES[sSlug]) {
@@ -3933,16 +3942,19 @@ function App() {
     const meta = ROUTE_META[page] || ROUTE_META.home;
     const isShopifyUs = usPlatform === 'shopify';
     const isWixUs = usPlatform === 'wix';
+    const isSquarespaceUs = usPlatform === 'squarespace';
     const targetPath = post
       ? `/blog/${post.slug}`
       : srv
       ? `/services/${srv.slug}`
       : stData
-      ? `/${isShopifyUs ? 'shopify-developer' : isWixUs ? 'wix-developer' : 'wordpress-developer'}/${stData.slug}`
+      ? `/${isShopifyUs ? 'shopify-developer' : isWixUs ? 'wix-developer' : isSquarespaceUs ? 'squarespace-developer' : 'wordpress-developer'}/${stData.slug}`
       : page === 'shopify-dir'
       ? '/shopify-developer'
       : page === 'wix-dir'
       ? '/wix-developer'
+      : page === 'squarespace-dir'
+      ? '/squarespace-developer'
       : page === 'usa-dir'
       ? '/wordpress-developer'
       : div
@@ -3957,11 +3969,15 @@ function App() {
         ? `Shopify Developer Serving ${stData.name} | Md Toufik Hasan`
         : isWixUs
         ? `Wix Developer Serving ${stData.name} | Md Toufik Hasan`
+        : isSquarespaceUs
+        ? `Squarespace Developer Serving ${stData.name} | Md Toufik Hasan`
         : stData.metaTitle
       : page === 'shopify-dir'
       ? 'Remote Shopify Developer for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'wix-dir'
       ? 'Remote Wix Developer for US Businesses (50 States) | Md Toufik Hasan'
+      : page === 'squarespace-dir'
+      ? 'Remote Squarespace Developer for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'usa-dir'
       ? 'Remote WordPress Developer for US Businesses (50 States) | Md Toufik Hasan'
       : div
@@ -3977,6 +3993,8 @@ function App() {
             ? `Looking for a remote Shopify developer serving ${stData.name} businesses? Custom Shopify D2C storefronts, Liquid sections, and CRO by Md Toufik Hasan.`
             : isWixUs
             ? `Looking for a remote Wix & Wix Studio developer serving ${stData.name} businesses? Custom Wix design, CMS, and mobile optimization by Md Toufik Hasan.`
+            : isSquarespaceUs
+            ? `Looking for a remote Squarespace developer serving ${stData.name} businesses? Custom Squarespace Fluid Engine design, CSS, and SEO by Md Toufik Hasan.`
             : stData.metaDesc
         );
       }
@@ -4185,15 +4203,15 @@ function App() {
   }, []);
 
   const navigate = (targetPage, sectionSelector) => {
-    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir' || targetPage === 'wix-dir') {
-      const plat = targetPage === 'shopify-dir' ? 'shopify' : targetPage === 'wix-dir' ? 'wix' : 'wordpress';
+    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir' || targetPage === 'wix-dir' || targetPage === 'squarespace-dir') {
+      const plat = targetPage === 'shopify-dir' ? 'shopify' : targetPage === 'wix-dir' ? 'wix' : targetPage === 'squarespace-dir' ? 'squarespace' : 'wordpress';
       setPage(targetPage);
       setUsPlatform(plat);
       setUsState(null);
       setBlogSlug(null);
       setDivisionKey(null);
       setServiceSlug(null);
-      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : '/wordpress-developer');
+      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : '/wordpress-developer');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -4260,8 +4278,8 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
-      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' ? (
-        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
+      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' ? (
+        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
       ) : page === 'us-state' ? (
         <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
       ) : page === 'service' ? (
