@@ -3906,6 +3906,24 @@ function resolveRouteFromLocation() {
       return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'aeo' };
     }
   }
+  if (path === '/geo-specialist') {
+    return { page: 'geo-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'geo' };
+  }
+  if (path.startsWith('/geo-specialist/')) {
+    const st = path.slice('/geo-specialist/'.length);
+    if (STATE_PAGES_DATA[st]) {
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'geo' };
+    }
+  }
+  if (path === '/local-seo-specialist') {
+    return { page: 'local-seo-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'local-seo' };
+  }
+  if (path.startsWith('/local-seo-specialist/')) {
+    const st = path.slice('/local-seo-specialist/'.length);
+    if (STATE_PAGES_DATA[st]) {
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'local-seo' };
+    }
+  }
   if (path === '/services/wix') {
     const sSlug = path.slice('/services/'.length);
     if (DEDICATED_SERVICES[sSlug]) {
@@ -3963,12 +3981,14 @@ function App() {
     const isSquarespaceUs = usPlatform === 'squarespace';
     const isSeoUs = usPlatform === 'seo';
     const isAeoUs = usPlatform === 'aeo';
+    const isGeoUs = usPlatform === 'geo';
+    const isLocalSeoUs = usPlatform === 'local-seo';
     const targetPath = post
       ? `/blog/${post.slug}`
       : srv
       ? `/services/${srv.slug}`
       : stData
-      ? `/${isShopifyUs ? 'shopify-developer' : isWixUs ? 'wix-developer' : isSquarespaceUs ? 'squarespace-developer' : isSeoUs ? 'seo-specialist' : isAeoUs ? 'aeo-specialist' : 'wordpress-developer'}/${stData.slug}`
+      ? `/${isShopifyUs ? 'shopify-developer' : isWixUs ? 'wix-developer' : isSquarespaceUs ? 'squarespace-developer' : isSeoUs ? 'seo-specialist' : isAeoUs ? 'aeo-specialist' : isGeoUs ? 'geo-specialist' : isLocalSeoUs ? 'local-seo-specialist' : 'wordpress-developer'}/${stData.slug}`
       : page === 'shopify-dir'
       ? '/shopify-developer'
       : page === 'wix-dir'
@@ -3979,6 +3999,10 @@ function App() {
       ? '/seo-specialist'
       : page === 'aeo-dir'
       ? '/aeo-specialist'
+      : page === 'geo-dir'
+      ? '/geo-specialist'
+      : page === 'local-seo-dir'
+      ? '/local-seo-specialist'
       : page === 'usa-dir'
       ? '/wordpress-developer'
       : div
@@ -3999,6 +4023,10 @@ function App() {
         ? `SEO Specialist Serving ${stData.name} | Md Toufik Hasan`
         : isAeoUs
         ? `AEO Specialist Serving ${stData.name} | Md Toufik Hasan`
+        : isGeoUs
+        ? `GEO Specialist Serving ${stData.name} | Md Toufik Hasan`
+        : isLocalSeoUs
+        ? `Local SEO Specialist Serving ${stData.name} | Md Toufik Hasan`
         : stData.metaTitle
       : page === 'shopify-dir'
       ? 'Remote Shopify Developer for US Businesses (50 States) | Md Toufik Hasan'
@@ -4010,6 +4038,10 @@ function App() {
       ? 'Remote SEO & AEO Specialist for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'aeo-dir'
       ? 'Remote AEO & AI Search Specialist for US Businesses (50 States) | Md Toufik Hasan'
+      : page === 'geo-dir'
+      ? 'Remote GEO & Generative AI Specialist for US Businesses (50 States) | Md Toufik Hasan'
+      : page === 'local-seo-dir'
+      ? 'Remote Local SEO Specialist for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'usa-dir'
       ? 'Remote WordPress Developer for US Businesses (50 States) | Md Toufik Hasan'
       : div
@@ -4031,6 +4063,10 @@ function App() {
             ? `Looking for a remote SEO & AEO specialist serving ${stData.name} businesses? Technical SEO, Core Web Vitals, schema, and organic growth by Md Toufik Hasan.`
             : isAeoUs
             ? `Looking for a remote AEO & AI search specialist serving ${stData.name} businesses? Entity schema, ChatGPT/Perplexity visibility, and AI Overviews optimization by Md Toufik Hasan.`
+            : isGeoUs
+            ? `Looking for a remote GEO & generative AI specialist serving ${stData.name} businesses? AI citation optimization for ChatGPT, Gemini, Perplexity, and Claude by Md Toufik Hasan.`
+            : isLocalSeoUs
+            ? `Looking for a remote Local SEO specialist serving ${stData.name} businesses? Google Business Profile optimization, map pack rankings, and local schema by Md Toufik Hasan.`
             : stData.metaDesc
         );
       }
@@ -4239,15 +4275,15 @@ function App() {
   }, []);
 
   const navigate = (targetPage, sectionSelector) => {
-    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir' || targetPage === 'wix-dir' || targetPage === 'squarespace-dir' || targetPage === 'seo-dir' || targetPage === 'aeo-dir') {
-      const plat = targetPage === 'shopify-dir' ? 'shopify' : targetPage === 'wix-dir' ? 'wix' : targetPage === 'squarespace-dir' ? 'squarespace' : targetPage === 'seo-dir' ? 'seo' : targetPage === 'aeo-dir' ? 'aeo' : 'wordpress';
+    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir' || targetPage === 'wix-dir' || targetPage === 'squarespace-dir' || targetPage === 'seo-dir' || targetPage === 'aeo-dir' || targetPage === 'geo-dir' || targetPage === 'local-seo-dir') {
+      const plat = targetPage === 'shopify-dir' ? 'shopify' : targetPage === 'wix-dir' ? 'wix' : targetPage === 'squarespace-dir' ? 'squarespace' : targetPage === 'seo-dir' ? 'seo' : targetPage === 'aeo-dir' ? 'aeo' : targetPage === 'geo-dir' ? 'geo' : targetPage === 'local-seo-dir' ? 'local-seo' : 'wordpress';
       setPage(targetPage);
       setUsPlatform(plat);
       setUsState(null);
       setBlogSlug(null);
       setDivisionKey(null);
       setServiceSlug(null);
-      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : plat === 'seo' ? '/seo-specialist' : plat === 'aeo' ? '/aeo-specialist' : '/wordpress-developer');
+      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : plat === 'seo' ? '/seo-specialist' : plat === 'aeo' ? '/aeo-specialist' : plat === 'geo' ? '/geo-specialist' : plat === 'local-seo' ? '/local-seo-specialist' : '/wordpress-developer');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -4314,8 +4350,8 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
-      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' || page === 'aeo-dir' ? (
-        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : page === 'aeo-dir' ? 'aeo' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
+      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' || page === 'aeo-dir' || page === 'geo-dir' || page === 'local-seo-dir' ? (
+        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : page === 'aeo-dir' ? 'aeo' : page === 'geo-dir' ? 'geo' : page === 'local-seo-dir' ? 'local-seo' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
       ) : page === 'us-state' ? (
         <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
       ) : page === 'service' ? (

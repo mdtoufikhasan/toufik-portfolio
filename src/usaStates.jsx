@@ -1370,6 +1370,10 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
           <option>Wix / Squarespace Design</option>
           <option>WordPress Website Redesign</option>
           <option>Website Speed Optimization</option>
+          <option>SEO</option>
+          <option>AEO</option>
+          <option>GEO</option>
+          <option>Local SEO</option>
         </select>
       </div>
       <textarea
@@ -1402,8 +1406,11 @@ export function UsaDirectoryPage({ platform = 'wordpress', navigateState, naviga
   const isSquarespace = platform === 'squarespace';
   const isSeo = platform === 'seo';
   const isAeo = platform === 'aeo';
-  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : isSeo ? 'SEO' : isAeo ? 'AEO' : 'WordPress';
-  const basePath = isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : isSeo ? '/seo-specialist' : isAeo ? '/aeo-specialist' : '/wordpress-developer';
+  const isGeo = platform === 'geo';
+  const isLocalSeo = platform === 'local-seo';
+  const isSpecialist = isSeo || isAeo || isGeo || isLocalSeo;
+  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : isSeo ? 'SEO' : isAeo ? 'AEO' : isGeo ? 'GEO' : isLocalSeo ? 'Local SEO' : 'WordPress';
+  const basePath = isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : isSeo ? '/seo-specialist' : isAeo ? '/aeo-specialist' : isGeo ? '/geo-specialist' : isLocalSeo ? '/local-seo-specialist' : '/wordpress-developer';
   return (
     <main className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
       <div className="w-full px-[clamp(16px,3vw,40px)]">
@@ -1411,11 +1418,11 @@ export function UsaDirectoryPage({ platform = 'wordpress', navigateState, naviga
           USA REMOTE {platLabel.toUpperCase()} SERVICES // 50 STATES DIRECTORY
         </div>
         <h1 className="text-[clamp(2.2rem,6vw,4.75rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-6">
-          REMOTE {platLabel.toUpperCase()} {isSeo || isAeo ? 'SPECIALIST' : 'DEVELOPER'}<br />
+          REMOTE {platLabel.toUpperCase()} {isSpecialist ? 'SPECIALIST' : 'DEVELOPER'}<br />
           FOR <span className="text-volt-light dark:text-volt">US BUSINESSES.</span>
         </h1>
         <p className="max-w-3xl text-base sm:text-lg leading-[1.7] opacity-80 mb-10">
-          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : isWix ? 'Wix & Wix Studio' : isSquarespace ? 'Squarespace Fluid Engine' : isSeo ? 'Technical SEO, AEO & GEO' : isAeo ? 'Answer Engine Optimization (AEO) & AI Search' : 'website'} {isSeo || isAeo ? 'specialist' : 'developer'} based in Bangladesh serving businesses across the United States. Explore state-specific {platLabel} service pages below or reach out directly.
+          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : isWix ? 'Wix & Wix Studio' : isSquarespace ? 'Squarespace Fluid Engine' : isSeo ? 'Technical SEO, AEO & GEO' : isAeo ? 'Answer Engine Optimization (AEO) & AI Search' : isGeo ? 'Generative Engine Optimization (GEO) & AI Citation' : isLocalSeo ? 'Local SEO, Google Business Profile & Map Pack' : 'website'} {isSpecialist ? 'specialist' : 'developer'} based in Bangladesh serving businesses across the United States. Explore state-specific {platLabel} service pages below or reach out directly.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-14">
@@ -1476,7 +1483,10 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
   const isSquarespace = platform === 'squarespace';
   const isSeo = platform === 'seo';
   const isAeo = platform === 'aeo';
-  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : isSeo ? 'SEO' : isAeo ? 'AEO' : 'WordPress';
+  const isGeo = platform === 'geo';
+  const isLocalSeo = platform === 'local-seo';
+  const isSpecialist = isSeo || isAeo || isGeo || isLocalSeo;
+  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : isSquarespace ? 'Squarespace' : isSeo ? 'SEO' : isAeo ? 'AEO' : isGeo ? 'GEO' : isLocalSeo ? 'Local SEO' : 'WordPress';
   const data = isShopify
     ? {
         ...raw,
@@ -1517,6 +1527,22 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
         heroSub: `Structured entity schema, LLM-ready content architecture, and citation optimization for ChatGPT, Perplexity, Claude, and Google AI Overviews built remotely for ${raw.name} businesses.`,
         introTitle: `AI Search & AEO Visibility for ${raw.name}`,
       }
+    : isGeo
+    ? {
+        ...raw,
+        eyebrow: `REMOTE_US_GEO // ${raw.name.toUpperCase()}`,
+        h1: `Generative Engine Optimization (GEO) Specialist for ${raw.name}`,
+        heroSub: `Entity authority, structured JSON-LD, and generative AI citation optimization for ChatGPT, Gemini, Perplexity, and Claude built remotely for ${raw.name} businesses.`,
+        introTitle: `Generative AI Visibility for ${raw.name}`,
+      }
+    : isLocalSeo
+    ? {
+        ...raw,
+        eyebrow: `REMOTE_US_LOCAL_SEO // ${raw.name.toUpperCase()}`,
+        h1: `Local SEO & Google Business Profile Specialist for ${raw.name}`,
+        heroSub: `Local pack rankings, Google Business Profile optimization, local schema, and service-area landing pages built remotely for ${raw.name} businesses.`,
+        introTitle: `Local Search & Map Pack Growth for ${raw.name}`,
+      }
     : raw;
   const showcaseProjects = projects.slice(0, 3);
   const isRounded = data.layout === 'rounded-modern';
@@ -1532,11 +1558,11 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
           <a href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="hover:underline">Home</a>
           <span>/</span>
           <a
-            href={isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : isSeo ? '/seo-specialist' : isAeo ? '/aeo-specialist' : '/wordpress-developer'}
-            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : isWix ? 'wix-dir' : isSquarespace ? 'squarespace-dir' : isSeo ? 'seo-dir' : isAeo ? 'aeo-dir' : 'usa-dir'); }}
+            href={isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : isSquarespace ? '/squarespace-developer' : isSeo ? '/seo-specialist' : isAeo ? '/aeo-specialist' : isGeo ? '/geo-specialist' : isLocalSeo ? '/local-seo-specialist' : '/wordpress-developer'}
+            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : isWix ? 'wix-dir' : isSquarespace ? 'squarespace-dir' : isSeo ? 'seo-dir' : isAeo ? 'aeo-dir' : isGeo ? 'geo-dir' : isLocalSeo ? 'local-seo-dir' : 'usa-dir'); }}
             className="hover:underline"
           >
-            USA {platLabel} {isSeo || isAeo ? 'Specialist' : 'Developer'}
+            USA {platLabel} {isSpecialist ? 'Specialist' : 'Developer'}
           </a>
           <span>/</span>
           <span className="text-volt-light dark:text-volt">{data.name}</span>
