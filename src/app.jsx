@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
    ========================================================================== */
 const CAPABILITIES = [
   {
+    slug: 'wordpress',
     code: 'CMS SYSTEMS // 01',
     title: 'WORDPRESS DEVELOPMENT',
     tabName: 'WORDPRESS',
@@ -17,6 +18,7 @@ const CAPABILITIES = [
     num: '01',
   },
   {
+    slug: 'shopify',
     code: 'E-COMMERCE // 02',
     title: 'SHOPIFY STORES',
     tabName: 'SHOPIFY STORES',
@@ -25,6 +27,7 @@ const CAPABILITIES = [
     num: '02',
   },
   {
+    slug: 'wix-squarespace',
     code: 'WEB PLATFORMS // 03',
     title: 'WIX & SQUARESPACE',
     tabName: 'WIX & SQUARESPACE',
@@ -33,6 +36,7 @@ const CAPABILITIES = [
     num: '03',
   },
   {
+    slug: 'seo-aeo-geo',
     code: 'DIGITAL MARKETING // 04',
     title: 'SEO · AEO · GEO GROWTH',
     tabName: 'DIGITAL MARKETING',
@@ -41,6 +45,77 @@ const CAPABILITIES = [
     num: '04',
   },
 ];
+
+const DEDICATED_SERVICES = {
+  wordpress: {
+    slug: 'wordpress',
+    title: 'WordPress & WooCommerce Development',
+    eyebrow: 'SERVICE // 01 — WORDPRESS',
+    summary: 'Custom WordPress websites, Elementor & ACF Pro architectures, and high-converting WooCommerce stores engineered for 95+ Core Web Vitals speed.',
+    deliverables: ['Custom Responsive WordPress Design', 'Elementor / ACF Pro / CPT UI Setup', 'WooCommerce Store & Payment Integration', 'Technical On-Page SEO & Speed Optimization', 'Security Hardening & Backup Setup'],
+    tools: ['WordPress', 'WooCommerce', 'Elementor', 'ACF Pro', 'CPT UI', 'Cloudflare'],
+    timeline: '7 – 14 Days',
+    price: 'Starting at $250',
+    bestFit: 'Service businesses, agencies, healthcare clinics, B2B portals, and WooCommerce brands.',
+    faqs: [
+      { q: 'What is your WordPress development workflow?', a: 'We start with a discovery audit, wireframe approval, staging build with clean Elementor/ACF structure, speed & SEO tuning, and final launch with training.' },
+      { q: 'What pricing model do you use?', a: 'Fixed-price project packages starting at $250 for business sites, or custom quotes for complex WooCommerce and multi-page portals.' },
+      { q: 'How many revisions are included?', a: 'Up to 3 rounds of design and layout revisions are included before final launch.' },
+      { q: 'What is your current availability?', a: 'Available immediately for new projects from Dhaka, Bangladesh and remotely worldwide (GMT+6).' },
+    ],
+  },
+  shopify: {
+    slug: 'shopify',
+    title: 'Shopify D2C Store Development',
+    eyebrow: 'SERVICE // 02 — SHOPIFY',
+    summary: 'Conversion-engineered Shopify storefronts, custom Liquid sections, subscription flows, and mobile-first checkout experiences built for D2C growth.',
+    deliverables: ['Full Shopify Store Setup & Theme Customization', 'Custom Liquid Sections & Product Swatches', 'Slide-Out Cart Drawer & Upsell Funnels', 'Payment, Shipping & Shop Pay Configuration', 'Mobile Speed & Conversion Rate Optimization'],
+    tools: ['Shopify', 'Liquid', 'Shop Pay', 'Recharge', 'GA4', 'Klaviyo'],
+    timeline: '7 – 14 Days',
+    price: 'Starting at $300',
+    bestFit: 'D2C fashion, beauty, fragrance, streetwear, and subscription box e-commerce brands.',
+    faqs: [
+      { q: 'How do you approach a Shopify build?', a: 'I audit your product catalog and target buyers, customize a lean Liquid theme with zero app bloat, configure checkout/payments, and test mobile speed.' },
+      { q: 'What is the pricing model?', a: 'Fixed project milestones starting at $300 depending on catalog size and custom Liquid requirements.' },
+      { q: 'Are revisions included?', a: 'Yes, 3 revision rounds on layout, product pages, and cart flow are included.' },
+      { q: 'Are you available for ongoing store support?', a: 'Yes, available for both one-time launches and monthly CRO/maintenance retainers.' },
+    ],
+  },
+  'wix-squarespace': {
+    slug: 'wix-squarespace',
+    title: 'Wix Studio & Squarespace Design',
+    eyebrow: 'SERVICE // 03 — WIX & SQUARESPACE',
+    summary: 'Pixel-precise Wix, Wix Studio, and Squarespace websites crafted with custom CSS/JS enhancements, brand polish, and effortless client self-editing.',
+    deliverables: ['Custom Wix Studio or Squarespace Design', 'Custom CSS & Micro-Interaction Polish', 'Dynamic CMS Collections & Booking Flows', 'Mobile Breakpoint Optimization', 'On-Page SEO & Domain/SSL Setup'],
+    tools: ['Wix Studio', 'Wix CMS', 'Squarespace', 'Custom CSS', 'Figma'],
+    timeline: '5 – 10 Days',
+    price: 'Starting at $200',
+    bestFit: 'Creative studios, consultants, hospitality brands, portfolios, and boutique shops.',
+    faqs: [
+      { q: 'Why choose Wix Studio or Squarespace?', a: 'Both platforms offer rock-solid hosting, zero plugin maintenance, and easy day-to-day editing for founders and small teams.' },
+      { q: 'What is the starting price?', a: 'Packages start at $200 for clean, responsive multi-page brand websites.' },
+      { q: 'How many revisions do I get?', a: 'Up to 3 rounds of revisions are included so every section matches your brand.' },
+      { q: 'When can we start?', a: 'Available immediately for remote collaboration worldwide.' },
+    ],
+  },
+  'seo-aeo-geo': {
+    slug: 'seo-aeo-geo',
+    title: 'Digital Marketing — SEO, AEO & GEO',
+    eyebrow: 'SERVICE // 04 — SEARCH & AI GROWTH',
+    summary: 'Future-proof search marketing combining Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for Google & AI Search.',
+    deliverables: ['Full Technical & On-Page SEO Audit', 'AEO Structure for Google AI Overviews', 'GEO Citations, JSON-LD Schema & llms.txt', 'Keyword & Entity Content Architecture', 'GA4 & Google Search Console Tracking'],
+    tools: ['Google Search Console', 'GA4', 'Ahrefs', 'SEMrush', 'JSON-LD Schema', 'Microsoft Clarity'],
+    timeline: '14 – 30 Days (Sprint / Monthly)',
+    price: 'Starting at $200',
+    bestFit: 'Businesses, SaaS startups, and e-commerce brands wanting #1 Google & AI search visibility.',
+    faqs: [
+      { q: 'What is the difference between SEO, AEO, and GEO?', a: 'SEO ranks your pages in traditional Google Search; AEO optimizes direct answers for Google AI Overviews; GEO ensures ChatGPT, Perplexity, and Claude cite your brand.' },
+      { q: 'What is your pricing model?', a: 'One-time technical SEO/AEO/GEO setup sprints start at $200, with optional monthly growth retainers.' },
+      { q: 'How do you report progress?', a: 'Transparent tracking via Google Search Console, GA4, and Microsoft Clarity.' },
+      { q: 'Are you available for global clients?', a: 'Yes, serving local Bangladesh businesses and international clients remotely.' },
+    ],
+  },
+};
 
 const STACK_ROWS = [
   {
@@ -1101,11 +1176,15 @@ function HomePage({ navigate }) {
               <span>AVAILABLE FOR GLOBAL MISSIONS</span>
             </div>
 
-            <h1 className="hero-anim text-[clamp(2.6rem,5.8vw,5.75rem)] font-light leading-[0.95] tracking-[-0.04em] uppercase mb-[clamp(28px,3.8vw,44px)] text-[#F3F6F4]">
+            <h1 className="hero-anim text-[clamp(2.6rem,5.8vw,5.75rem)] font-light leading-[0.95] tracking-[-0.04em] uppercase mb-5 text-[#F3F6F4]">
               CMS DEVELOPER<br />
               &amp; <span className="text-volt font-medium">DIGITAL GROWTH</span><br />
               ARCHITECT.
             </h1>
+
+            <p className="hero-anim max-w-2xl text-[15px] sm:text-base leading-[1.65] text-[#F3F6F4]/80 mb-[clamp(24px,3.2vw,36px)]">
+              I am <strong className="text-[#F3F6F4] font-semibold">Md Toufik Hasan</strong>, a CMS Developer and Digital Marketing Specialist based in Dhaka, Bangladesh, available remotely worldwide. With 3+ years of experience and 47+ completed projects, I build high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO for global D2C brands and service businesses.
+            </p>
 
             <div className="hero-anim flex flex-wrap gap-4 items-center">
               <CircleButton
@@ -1252,10 +1331,19 @@ function HomePage({ navigate }) {
               <div className="text-[11px] font-bold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-3.5">{currentCap.code}</div>
               <h3 className="text-[clamp(2rem,4.2vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.025em] uppercase mb-4">{currentCap.title}</h3>
               <p className="max-w-[660px] opacity-75 text-base leading-relaxed mb-7">{currentCap.desc}</p>
-              <div className="flex flex-wrap gap-2">
-                {currentCap.tags.map((tag) => (
-                  <span key={tag} className="text-[10px] font-bold tracking-[0.14em] uppercase px-3 py-1.5 border border-charcoal/30 dark:border-[#F3F6F4]/25">{tag}</span>
-                ))}
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-2">
+                  {currentCap.tags.map((tag) => (
+                    <span key={tag} className="text-[10px] font-bold tracking-[0.14em] uppercase px-3 py-1.5 border border-charcoal/30 dark:border-[#F3F6F4]/25">{tag}</span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('service', currentCap.slug)}
+                  className="text-[11px] font-extrabold tracking-[0.16em] uppercase text-volt-light dark:text-volt hover:underline"
+                >
+                  VIEW SERVICE DETAILS ↗
+                </button>
               </div>
               <div aria-hidden="true" className="pointer-events-none select-none absolute right-[clamp(16px,3vw,44px)] -bottom-4 text-[clamp(7rem,16vw,14rem)] font-black leading-[0.85] text-charcoal/[0.05] dark:text-[#F3F6F4]/[0.045]">
                 {currentCap.num}
@@ -2545,7 +2633,8 @@ function BlogPage({ blogSlug, openPost, navigate }) {
 
           <div className="blog-anim flex flex-wrap items-center gap-4 text-[11px] font-bold tracking-[0.18em] uppercase mb-5">
             <span className="bg-volt text-charcoal-ink px-2.5 py-1">{selectedPost.category}</span>
-            <span className="opacity-60">{selectedPost.date}</span>
+            <span className="opacity-65">PUBLISHED: {selectedPost.date}</span>
+            <span className="opacity-65">· UPDATED: DEC 2026</span>
             <span className="opacity-60">· {selectedPost.readTime}</span>
           </div>
 
@@ -2747,6 +2836,77 @@ function BlogPage({ blogSlug, openPost, navigate }) {
             </CircleBox>
           ))}
         </div>
+      </div>
+    </main>
+  );
+}
+
+function ServiceDetailPage({ serviceSlug, navigate }) {
+  const srv = DEDICATED_SERVICES[serviceSlug] || DEDICATED_SERVICES.wordpress;
+  return (
+    <main className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
+      <div className="w-full px-[clamp(16px,3vw,40px)]">
+        <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">
+          {srv.eyebrow}
+        </div>
+        <h1 className="text-[clamp(2.2rem,6vw,4.75rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-6">
+          {srv.title}
+        </h1>
+        <p className="max-w-3xl text-base sm:text-lg leading-[1.7] opacity-80 mb-10">
+          {srv.summary}
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-6">
+            <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">TYPICAL TIMELINE</div>
+            <div className="text-xl font-extrabold">{srv.timeline}</div>
+          </div>
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-6">
+            <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">STARTING PRICE</div>
+            <div className="text-xl font-extrabold">{srv.price}</div>
+          </div>
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-6">
+            <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">BEST-FIT CLIENTS</div>
+            <div className="text-sm font-semibold opacity-80">{srv.bestFit}</div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-8">
+            <h2 className="text-xl font-extrabold uppercase mb-4">Exact Deliverables</h2>
+            <ul className="space-y-2.5 text-sm opacity-80">
+              {srv.deliverables.map((d) => (<li key={d}>• {d}</li>))}
+            </ul>
+          </div>
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-8">
+            <h2 className="text-xl font-extrabold uppercase mb-4">Tools Used</h2>
+            <div className="flex flex-wrap gap-2">
+              {srv.tools.map((t) => (
+                <span key={t} className="text-xs font-bold tracking-[0.1em] uppercase px-3 py-1.5 border border-charcoal/20 dark:border-[#F3F6F4]/20">{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mb-12">
+          <h2 className="text-2xl font-extrabold uppercase mb-6">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {srv.faqs.map((f) => (
+              <div key={f.q} className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-6">
+                <h3 className="text-lg font-extrabold mb-2">{f.q}</h3>
+                <p className="text-sm opacity-75 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <CircleButton
+          type="button"
+          onClick={() => navigate('contact')}
+          className="rounded-full py-4 px-10 text-xs font-bold uppercase tracking-[0.16em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
+        >
+          START THIS PROJECT ↗
+        </CircleButton>
       </div>
     </main>
   );
@@ -3231,8 +3391,14 @@ function resolveRouteFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash;
 
+  if (path.startsWith('/services/')) {
+    const sSlug = path.slice('/services/'.length);
+    if (DEDICATED_SERVICES[sSlug]) {
+      return { page: 'service', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: sSlug };
+    }
+  }
   if (path.startsWith('/blog/')) {
-    return { page: 'blog', blogSlug: path.slice('/blog/'.length), divisionKey: null, roleKey: 'cms' };
+    return { page: 'blog', blogSlug: path.slice('/blog/'.length), divisionKey: null, roleKey: 'cms', serviceSlug: null };
   }
   for (const rKey of Object.keys(SERVICE_ROLES)) {
     const prefix = SERVICE_ROLES[rKey].prefix;
@@ -3256,6 +3422,7 @@ function App() {
   const [blogSlug, setBlogSlug] = useState(initialRoute.blogSlug);
   const [divisionKey, setDivisionKey] = useState(initialRoute.divisionKey);
   const [roleKey, setRoleKey] = useState(initialRoute.roleKey || 'cms');
+  const [serviceSlug, setServiceSlug] = useState(initialRoute.serviceSlug || null);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -3270,11 +3437,14 @@ function App() {
   useEffect(() => {
     const post = page === 'blog' && blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : null;
     const div = page === 'division' && divisionKey ? DIVISION_PAGES[divisionKey] : null;
+    const srv = page === 'service' && serviceSlug ? DEDICATED_SERVICES[serviceSlug] : null;
     const role = SERVICE_ROLES[roleKey] || SERVICE_ROLES.cms;
     const meta = ROUTE_META[page] || ROUTE_META.home;
-    const targetPath = post ? `/blog/${post.slug}` : div ? `/${role.prefix}-${divisionKey}` : meta.path;
+    const targetPath = post ? `/blog/${post.slug}` : srv ? `/services/${srv.slug}` : div ? `/${role.prefix}-${divisionKey}` : meta.path;
     document.title = post
       ? `${post.title} — TOUFIK Journal`
+      : srv
+      ? `${srv.title} — Md Toufik Hasan (TOUFIK)`
       : div
       ? `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`
       : meta.title;
@@ -3473,11 +3643,21 @@ function App() {
   }, []);
 
   const navigate = (targetPage, sectionSelector) => {
+    if (targetPage === 'service' && sectionSelector) {
+      setPage('service');
+      setServiceSlug(sectionSelector);
+      setBlogSlug(null);
+      setDivisionKey(null);
+      window.history.pushState(null, '', `/services/${sectionSelector}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const meta = ROUTE_META[targetPage] || ROUTE_META.home;
     const wasDifferentPage = page !== targetPage;
     setPage(targetPage);
     setBlogSlug(null);
     setDivisionKey(null);
+    setServiceSlug(null);
     setRoleKey('cms');
 
     if (window.location.pathname !== meta.path || window.location.hash) {
@@ -3515,6 +3695,8 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
+      ) : page === 'service' ? (
+        <ServiceDetailPage serviceSlug={serviceSlug} navigate={navigate} />
       ) : page === 'division' ? (
         <DivisionSeoPage divisionKey={divisionKey} roleKey={roleKey} navigate={navigate} />
       ) : page === 'contact' ? (
