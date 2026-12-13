@@ -1396,19 +1396,21 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
   );
 }
 
-export function UsaDirectoryPage({ navigateState, navigate }) {
+export function UsaDirectoryPage({ platform = 'wordpress', navigateState, navigate }) {
+  const isShopify = platform === 'shopify';
+  const basePath = isShopify ? '/shopify-developer' : '/wordpress-developer';
   return (
     <main className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
       <div className="w-full px-[clamp(16px,3vw,40px)]">
         <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">
-          USA REMOTE SERVICES // 50 STATES DIRECTORY
+          USA REMOTE {isShopify ? 'SHOPIFY' : 'WORDPRESS'} SERVICES // 50 STATES DIRECTORY
         </div>
         <h1 className="text-[clamp(2.2rem,6vw,4.75rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-6">
-          REMOTE WORDPRESS DEVELOPER<br />
+          REMOTE {isShopify ? 'SHOPIFY' : 'WORDPRESS'} DEVELOPER<br />
           FOR <span className="text-volt-light dark:text-volt">US BUSINESSES.</span>
         </h1>
         <p className="max-w-3xl text-base sm:text-lg leading-[1.7] opacity-80 mb-10">
-          I am <strong>Md Toufik Hasan</strong>, an international remote website developer based in Bangladesh serving businesses across the United States. Explore state-specific service pages below or reach out directly for WordPress, Elementor Pro, WooCommerce, Shopify, Wix, and Squarespace development.
+          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : 'website'} developer based in Bangladesh serving businesses across the United States. Explore state-specific {isShopify ? 'Shopify' : 'WordPress'} service pages below or reach out directly.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-14">
@@ -1419,8 +1421,8 @@ export function UsaDirectoryPage({ navigateState, navigate }) {
               <CircleBox
                 key={slug}
                 as="a"
-                href={`/wordpress-developer/${slug}`}
-                onClick={(e) => { e.preventDefault(); navigateState(slug); }}
+                href={`${basePath}/${slug}`}
+                onClick={(e) => { e.preventDefault(); navigateState(slug, platform); }}
                 overlayClass="bg-volt dark:bg-volt"
                 className="group p-4 border border-volt-light/50 dark:border-volt/50 bg-white dark:bg-charcoal-card hover:border-volt"
               >
@@ -1462,8 +1464,18 @@ export function UsaDirectoryPage({ navigateState, navigate }) {
   );
 }
 
-export function UsStateLandingPage({ stateSlug, navigate, navigateState, projects = [] }) {
-  const data = STATE_PAGES_DATA[stateSlug] || STATE_PAGES_DATA.california;
+export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate, navigateState, projects = [] }) {
+  const raw = STATE_PAGES_DATA[stateSlug] || STATE_PAGES_DATA.california;
+  const isShopify = platform === 'shopify';
+  const data = isShopify
+    ? {
+        ...raw,
+        eyebrow: `REMOTE_US_SHOPIFY // ${raw.name.toUpperCase()}`,
+        h1: `Custom Shopify & D2C eCommerce Development for ${raw.name}`,
+        heroSub: `Conversion-engineered Shopify storefronts, custom Liquid sections, and Shop Pay checkout built remotely for ${raw.name} D2C brands.`,
+        introTitle: `Scalable Shopify Engineering for ${raw.name}`,
+      }
+    : raw;
   const showcaseProjects = projects.slice(0, 3);
   const isRounded = data.layout === 'rounded-modern';
   const isEditorial = data.layout === 'editorial';
@@ -1477,7 +1489,13 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
         <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-60 mb-6 flex flex-wrap gap-2">
           <a href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="hover:underline">Home</a>
           <span>/</span>
-          <a href="/wordpress-developer" onClick={(e) => { e.preventDefault(); navigate('usa-dir'); }} className="hover:underline">USA WordPress Developer</a>
+          <a
+            href={isShopify ? '/shopify-developer' : '/wordpress-developer'}
+            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : 'usa-dir'); }}
+            className="hover:underline"
+          >
+            USA {isShopify ? 'Shopify' : 'WordPress'} Developer
+          </a>
           <span>/</span>
           <span className="text-volt-light dark:text-volt">{data.name}</span>
         </nav>
@@ -1649,7 +1667,7 @@ export function UsStateLandingPage({ stateSlug, navigate, navigateState, project
             </div>
           </div>
           <div className="lg:col-span-7">
-            <StateInquiryForm stateName={data.name} />
+            <StateInquiryForm stateName={data.name} preselected={isShopify ? 'Shopify Website Development' : 'WordPress Website Development'} />
           </div>
         </section>
       </div>

@@ -234,13 +234,14 @@ export function CircleButton({
   };
 
   const Tag = as;
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -308,13 +309,14 @@ export function CircleBox({
   };
 
   const Tag = as;
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -375,13 +377,14 @@ function Preloader() {
       .to(leftRef.current, { xPercent: -100, duration: 0.38, ease: 'power4.inOut' }, '-=0.02')
       .to(rightRef.current, { xPercent: 100, duration: 0.38, ease: 'power4.inOut' }, '<');
 
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -393,13 +396,14 @@ function Preloader() {
 
   if (hidden) return null;
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -451,13 +455,14 @@ function Header({ page, navigate, dark, toggleTheme }) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -471,13 +476,14 @@ function Header({ page, navigate, dark, toggleTheme }) {
     document.body.style.overflow = drawerOpen ? 'hidden' : '';
     const onKey = (e) => { if (e.key === 'Escape') setDrawerOpen(false); };
     window.addEventListener('keydown', onKey);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -503,13 +509,14 @@ function Header({ page, navigate, dark, toggleTheme }) {
 
   const overDarkHero = !scrolled && page === 'home';
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -601,13 +608,14 @@ function Header({ page, navigate, dark, toggleTheme }) {
         <nav className="flex flex-col gap-3.5" aria-label="Primary Navigation">
           {navItems.map((item) => {
             const isActive = item.page === page;
-            const navigateState = (stSlug) => {
+            const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -659,13 +667,14 @@ function Header({ page, navigate, dark, toggleTheme }) {
    ========================================================================== */
 function MethodIcon({ type }) {
   if (type === 'search') {
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -676,13 +685,14 @@ function MethodIcon({ type }) {
     );
   }
   if (type === 'square') {
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -693,13 +703,14 @@ function MethodIcon({ type }) {
     );
   }
   if (type === 'code') {
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -709,13 +720,14 @@ function MethodIcon({ type }) {
       </svg>
     );
   }
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -738,13 +750,14 @@ function ProjectCard({ p, onClick, extraClass = '' }) {
     }
   };
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1202,13 +1215,14 @@ function HeroThreeCanvas() {
 
     const timerId = setTimeout(bootThree, 180);
 
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1219,13 +1233,14 @@ function HeroThreeCanvas() {
     };
   }, []);
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1283,13 +1298,14 @@ function HomePage({ navigate }) {
         });
       });
     }, containerRef);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1328,13 +1344,14 @@ function HomePage({ navigate }) {
     setSubmitted(true);
   };
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1546,13 +1563,14 @@ function HomePage({ navigate }) {
             <div className="grid grid-cols-1 md:grid-cols-4 border-t border-charcoal/15 dark:border-[#F3F6F4]/10" role="tablist">
               {CAPABILITIES.map((cap, idx) => {
                 const isActive = idx === activeCap;
-                const navigateState = (stSlug) => {
+                const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1746,13 +1764,14 @@ function HomePage({ navigate }) {
               >
                 {TESTIMONIALS.map((t, idx) => {
                   const isActive = idx === slideIdx;
-                  const navigateState = (stSlug) => {
+                  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1997,26 +2016,28 @@ function AboutPage({ navigate }) {
         });
       });
     }, aboutRef);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return () => ctx.revert();
   }, []);
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2378,26 +2399,28 @@ function SkillsPage() {
       });
     }, skillsRef);
 
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return () => ctx.revert();
   }, []);
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2494,13 +2517,14 @@ function ContactPage() {
         delay: 0.15,
       });
     }, contactRef);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2531,13 +2555,14 @@ function ContactPage() {
     setSent(true);
   };
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2905,13 +2930,14 @@ function BlogPage({ blogSlug, openPost, navigate }) {
         ease: 'power3.out',
       });
     }, blogRef);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2921,13 +2947,14 @@ function BlogPage({ blogSlug, openPost, navigate }) {
   // Single Article Reader View (/blog/:slug)
   if (selectedPost) {
     const related = BLOG_POSTS.filter((p) => p.slug !== selectedPost.slug).slice(0, 3);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3025,13 +3052,14 @@ function BlogPage({ blogSlug, openPost, navigate }) {
   }
 
   // Blog Listing View (/blog)
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3059,13 +3087,14 @@ function BlogPage({ blogSlug, openPost, navigate }) {
             {BLOG_CATEGORIES.map((cat) => {
               const count = cat === 'ALL' ? BLOG_POSTS.length : BLOG_POSTS.filter((p) => p.category === cat).length;
               const isActive = cat === activeCat;
-              const navigateState = (stSlug) => {
+              const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3176,13 +3205,14 @@ function BlogPage({ blogSlug, openPost, navigate }) {
 
 function ServiceDetailPage({ serviceSlug, navigate }) {
   const srv = DEDICATED_SERVICES[serviceSlug] || DEDICATED_SERVICES.wordpress;
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3380,13 +3410,14 @@ function DivisionSeoPage({ divisionKey, roleKey = 'cms', navigate }) {
         ease: 'power3.out',
       });
     }, pageRef);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3408,13 +3439,14 @@ function DivisionSeoPage({ divisionKey, roleKey = 'cms', navigate }) {
     },
   ];
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3542,26 +3574,28 @@ function WorksPage() {
     const ctx = gsap.context(() => {
       gsap.from('.archive-card', { y: 26, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' });
     }, gridRef);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return () => ctx.revert();
   }, [activeCat, safePage]);
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3577,13 +3611,14 @@ function WorksPage() {
             {ARCHIVE_CATEGORIES.map((cat) => {
               const count = cat === 'ALL' ? ARCHIVE_PROJECTS.length : ARCHIVE_PROJECTS.filter((p) => p.cat === cat).length;
               const isActive = cat === activeCat;
-              const navigateState = (stSlug) => {
+              const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3620,13 +3655,14 @@ function WorksPage() {
         <nav className="flex flex-wrap justify-center items-center gap-2.5" aria-label="Project archive pages">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => {
             const isActive = num === safePage;
-            const navigateState = (stSlug) => {
+            const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3667,26 +3703,28 @@ function Footer({ navigate }) {
     const id = setInterval(updateClock, 1000);
     const onScroll = () => setShowTop(window.scrollY > 420);
     window.addEventListener('scroll', onScroll, { passive: true });
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return () => { clearInterval(id); window.removeEventListener('scroll', onScroll); };
   }, []);
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3815,12 +3853,21 @@ function resolveRouteFromLocation() {
   const hash = window.location.hash;
 
   if (path === '/wordpress-developer') {
-    return { page: 'usa-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null };
+    return { page: 'usa-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'wordpress' };
   }
   if (path.startsWith('/wordpress-developer/')) {
     const st = path.slice('/wordpress-developer/'.length);
     if (STATE_PAGES_DATA[st]) {
-      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st };
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'wordpress' };
+    }
+  }
+  if (path === '/shopify-developer') {
+    return { page: 'shopify-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'shopify' };
+  }
+  if (path.startsWith('/shopify-developer/')) {
+    const st = path.slice('/shopify-developer/'.length);
+    if (STATE_PAGES_DATA[st]) {
+      return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: st, usPlatform: 'shopify' };
     }
   }
   if (path.startsWith('/services/')) {
@@ -3856,6 +3903,7 @@ function App() {
   const [roleKey, setRoleKey] = useState(initialRoute.roleKey || 'cms');
   const [serviceSlug, setServiceSlug] = useState(initialRoute.serviceSlug || null);
   const [usState, setUsState] = useState(initialRoute.usState || null);
+  const [usPlatform, setUsPlatform] = useState(initialRoute.usPlatform || 'wordpress');
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -3874,12 +3922,15 @@ function App() {
     const stData = page === 'us-state' && usState ? STATE_PAGES_DATA[usState] : null;
     const role = SERVICE_ROLES[roleKey] || SERVICE_ROLES.cms;
     const meta = ROUTE_META[page] || ROUTE_META.home;
+    const isShopifyUs = usPlatform === 'shopify';
     const targetPath = post
       ? `/blog/${post.slug}`
       : srv
       ? `/services/${srv.slug}`
       : stData
-      ? `/wordpress-developer/${stData.slug}`
+      ? `/${isShopifyUs ? 'shopify-developer' : 'wordpress-developer'}/${stData.slug}`
+      : page === 'shopify-dir'
+      ? '/shopify-developer'
       : page === 'usa-dir'
       ? '/wordpress-developer'
       : div
@@ -3890,7 +3941,11 @@ function App() {
       : srv
       ? `${srv.title} — Md Toufik Hasan (TOUFIK)`
       : stData
-      ? stData.metaTitle
+      ? isShopifyUs
+        ? `Shopify Developer Serving ${stData.name} | Md Toufik Hasan`
+        : stData.metaTitle
+      : page === 'shopify-dir'
+      ? 'Remote Shopify Developer for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'usa-dir'
       ? 'Remote WordPress Developer for US Businesses (50 States) | Md Toufik Hasan'
       : div
@@ -3899,7 +3954,14 @@ function App() {
 
     if (stData) {
       const descMeta = document.querySelector('meta[name="description"]');
-      if (descMeta) descMeta.setAttribute('content', stData.metaDesc);
+      if (descMeta) {
+        descMeta.setAttribute(
+          'content',
+          isShopifyUs
+            ? `Looking for a remote Shopify developer serving ${stData.name} businesses? Custom Shopify D2C storefronts, Liquid sections, and CRO by Md Toufik Hasan.`
+            : stData.metaDesc
+        );
+      }
     } else if (div) {
       const descMeta = document.querySelector('meta[name="description"]');
       if (descMeta) {
@@ -4090,13 +4152,14 @@ function App() {
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
-    const navigateState = (stSlug) => {
+    const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -4104,13 +4167,15 @@ function App() {
   }, []);
 
   const navigate = (targetPage, sectionSelector) => {
-    if (targetPage === 'usa-dir') {
-      setPage('usa-dir');
+    if (targetPage === 'usa-dir' || targetPage === 'shopify-dir') {
+      const plat = targetPage === 'shopify-dir' ? 'shopify' : 'wordpress';
+      setPage(targetPage);
+      setUsPlatform(plat);
       setUsState(null);
       setBlogSlug(null);
       setDivisionKey(null);
       setServiceSlug(null);
-      window.history.pushState(null, '', '/wordpress-developer');
+      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : '/wordpress-developer');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -4154,13 +4219,14 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigateState = (stSlug) => {
+  const navigateState = (stSlug, plat = 'wordpress') => {
     setPage('us-state');
+    setUsPlatform(plat);
     setUsState(stSlug);
     setBlogSlug(null);
     setDivisionKey(null);
     setServiceSlug(null);
-    window.history.pushState(null, '', `/wordpress-developer/${stSlug}`);
+    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : 'wordpress-developer'}/${stSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -4176,10 +4242,10 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
-      ) : page === 'usa-dir' ? (
-        <UsaDirectoryPage navigateState={navigateState} navigate={navigate} />
+      ) : page === 'usa-dir' || page === 'shopify-dir' ? (
+        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
       ) : page === 'us-state' ? (
-        <UsStateLandingPage stateSlug={usState} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
+        <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
       ) : page === 'service' ? (
         <ServiceDetailPage serviceSlug={serviceSlug} navigate={navigate} />
       ) : page === 'division' ? (
