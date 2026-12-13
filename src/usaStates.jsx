@@ -152,10 +152,28 @@ const PROCESS_STEPS = [
 function StateInquiryForm({ stateName, preselected = 'WordPress Website Development' }) {
   const [form, setForm] = useState({ name: '', email: '', company: '', service: preselected, details: '' });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.details.trim()) return;
+    setSending(true);
+    try {
+      await fetch('https://formsubmit.co/ajax/mdtoufikhasan165@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New ${stateName} Quote Request from ${form.name}`,
+          state: stateName,
+          name: form.name,
+          email: form.email,
+          company: form.company || 'N/A',
+          service: form.service,
+          details: form.details,
+        }),
+      });
+    } catch (_) {}
+    setSending(false);
     setSent(true);
   };
 
@@ -237,9 +255,10 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
       <div className="flex flex-wrap items-center justify-between gap-4">
         <CircleButton
           type="submit"
+          disabled={sending}
           className="rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
         >
-          Get a Free Quote ↗
+          {sending ? 'SENDING...' : 'Get a Free Quote ↗'}
         </CircleButton>
         <a href="mailto:mdtoufikhasan35@gmail.com" className="text-xs font-bold tracking-[0.1em] text-volt-light dark:text-volt hover:underline">
           mdtoufikhasan35@gmail.com

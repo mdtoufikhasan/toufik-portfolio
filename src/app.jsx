@@ -1262,6 +1262,7 @@ function HomePage({ navigate }) {
   const [stepIdx, setStepIdx] = useState(0);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -1299,11 +1300,29 @@ function HomePage({ navigate }) {
   const featuredWorks = ARCHIVE_PROJECTS.slice(0, 6);
   const currentStep = UPLINK_STEPS[stepIdx];
 
-  const handleUplinkSubmit = (e) => {
+  const handleUplinkSubmit = async (e) => {
     e.preventDefault();
     if (!formData[currentStep.key].trim()) return;
-    if (stepIdx < UPLINK_STEPS.length - 1) setStepIdx((s) => s + 1);
-    else setSubmitted(true);
+    if (stepIdx < UPLINK_STEPS.length - 1) {
+      setStepIdx((s) => s + 1);
+      return;
+    }
+    setSending(true);
+    try {
+      await fetch('https://formsubmit.co/ajax/mdtoufikhasan165@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New Portfolio Inquiry from ${formData.name}`,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          source: 'Home Page Uplink',
+        }),
+      });
+    } catch (_) {}
+    setSending(false);
+    setSubmitted(true);
   };
 
   const navigateState = (stSlug) => {
@@ -1878,8 +1897,8 @@ function HomePage({ navigate }) {
                               BACK
                             </CircleButton>
                           )}
-                          <CircleButton type="submit" className="rounded-full py-3.5 px-9 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]">
-                            {stepIdx === UPLINK_STEPS.length - 1 ? 'TRANSMIT' : 'CONTINUE'}
+                          <CircleButton type="submit" disabled={sending} className="rounded-full py-3.5 px-9 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]">
+                            {sending ? 'SENDING...' : stepIdx === UPLINK_STEPS.length - 1 ? 'TRANSMIT' : 'CONTINUE'}
                           </CircleButton>
                         </div>
                       </div>
@@ -2459,6 +2478,7 @@ function ContactPage() {
   const contactRef = useRef(null);
   const [form, setForm] = useState({ name: '', email: '', mission: '' });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -2484,9 +2504,24 @@ function ContactPage() {
   return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.mission.trim()) return;
+    setSending(true);
+    try {
+      await fetch('https://formsubmit.co/ajax/mdtoufikhasan165@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New Contact Inquiry from ${form.name}`,
+          name: form.name,
+          email: form.email,
+          message: form.mission,
+          source: 'Contact Page',
+        }),
+      });
+    } catch (_) {}
+    setSending(false);
     setSent(true);
   };
 
@@ -2645,9 +2680,10 @@ function ContactPage() {
                   <div className="flex flex-wrap items-center justify-between gap-5 pt-4">
                     <CircleButton
                       type="submit"
+                      disabled={sending}
                       className="rounded-full py-4 px-9 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
                     >
-                      EXECUTE_HANDSHAKE
+                      {sending ? 'SENDING...' : 'EXECUTE_HANDSHAKE'}
                     </CircleButton>
                   </div>
                 </div>
