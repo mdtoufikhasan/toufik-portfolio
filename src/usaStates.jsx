@@ -1398,19 +1398,21 @@ function StateInquiryForm({ stateName, preselected = 'WordPress Website Developm
 
 export function UsaDirectoryPage({ platform = 'wordpress', navigateState, navigate }) {
   const isShopify = platform === 'shopify';
-  const basePath = isShopify ? '/shopify-developer' : '/wordpress-developer';
+  const isWix = platform === 'wix';
+  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : 'WordPress';
+  const basePath = isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : '/wordpress-developer';
   return (
     <main className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
       <div className="w-full px-[clamp(16px,3vw,40px)]">
         <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">
-          USA REMOTE {isShopify ? 'SHOPIFY' : 'WORDPRESS'} SERVICES // 50 STATES DIRECTORY
+          USA REMOTE {platLabel.toUpperCase()} SERVICES // 50 STATES DIRECTORY
         </div>
         <h1 className="text-[clamp(2.2rem,6vw,4.75rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase mb-6">
-          REMOTE {isShopify ? 'SHOPIFY' : 'WORDPRESS'} DEVELOPER<br />
+          REMOTE {platLabel.toUpperCase()} DEVELOPER<br />
           FOR <span className="text-volt-light dark:text-volt">US BUSINESSES.</span>
         </h1>
         <p className="max-w-3xl text-base sm:text-lg leading-[1.7] opacity-80 mb-10">
-          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : 'website'} developer based in Bangladesh serving businesses across the United States. Explore state-specific {isShopify ? 'Shopify' : 'WordPress'} service pages below or reach out directly.
+          I am <strong>Md Toufik Hasan</strong>, an international remote {isShopify ? 'Shopify & D2C eCommerce' : isWix ? 'Wix & Wix Studio' : 'website'} developer based in Bangladesh serving businesses across the United States. Explore state-specific {platLabel} service pages below or reach out directly.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-14">
@@ -1467,6 +1469,8 @@ export function UsaDirectoryPage({ platform = 'wordpress', navigateState, naviga
 export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate, navigateState, projects = [] }) {
   const raw = STATE_PAGES_DATA[stateSlug] || STATE_PAGES_DATA.california;
   const isShopify = platform === 'shopify';
+  const isWix = platform === 'wix';
+  const platLabel = isShopify ? 'Shopify' : isWix ? 'Wix' : 'WordPress';
   const data = isShopify
     ? {
         ...raw,
@@ -1474,6 +1478,14 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
         h1: `Custom Shopify & D2C eCommerce Development for ${raw.name}`,
         heroSub: `Conversion-engineered Shopify storefronts, custom Liquid sections, and Shop Pay checkout built remotely for ${raw.name} D2C brands.`,
         introTitle: `Scalable Shopify Engineering for ${raw.name}`,
+      }
+    : isWix
+    ? {
+        ...raw,
+        eyebrow: `REMOTE_US_WIX // ${raw.name.toUpperCase()}`,
+        h1: `Custom Wix & Wix Studio Website Design for ${raw.name}`,
+        heroSub: `Pixel-precise Wix & Wix Studio websites with dynamic CMS collections, booking flows, and mobile polish built remotely for ${raw.name} businesses.`,
+        introTitle: `Modern Wix Studio Design for ${raw.name}`,
       }
     : raw;
   const showcaseProjects = projects.slice(0, 3);
@@ -1490,11 +1502,11 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
           <a href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="hover:underline">Home</a>
           <span>/</span>
           <a
-            href={isShopify ? '/shopify-developer' : '/wordpress-developer'}
-            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : 'usa-dir'); }}
+            href={isShopify ? '/shopify-developer' : isWix ? '/wix-developer' : '/wordpress-developer'}
+            onClick={(e) => { e.preventDefault(); navigate(isShopify ? 'shopify-dir' : isWix ? 'wix-dir' : 'usa-dir'); }}
             className="hover:underline"
           >
-            USA {isShopify ? 'Shopify' : 'WordPress'} Developer
+            USA {platLabel} Developer
           </a>
           <span>/</span>
           <span className="text-volt-light dark:text-volt">{data.name}</span>
@@ -1667,7 +1679,7 @@ export function UsStateLandingPage({ stateSlug, platform = 'wordpress', navigate
             </div>
           </div>
           <div className="lg:col-span-7">
-            <StateInquiryForm stateName={data.name} preselected={isShopify ? 'Shopify Website Development' : 'WordPress Website Development'} />
+            <StateInquiryForm stateName={data.name} preselected={isShopify ? 'Shopify Website Development' : isWix ? 'Wix / Squarespace Design' : 'WordPress Website Development'} />
           </div>
         </section>
       </div>
