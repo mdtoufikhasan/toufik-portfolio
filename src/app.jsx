@@ -2194,15 +2194,30 @@ function ContactPage() {
               overlayClass="bg-volt/15"
               className="h-[164px] p-5 bg-white dark:bg-charcoal-card border border-charcoal/15 dark:border-[#F3F6F4]/12 justify-between"
             >
-              <div className="text-[10px] font-bold tracking-[0.16em] uppercase opacity-55">
-                VOICE_CHANNEL
+              <div className="text-[10px] font-bold tracking-[0.16em] uppercase opacity-55 flex items-center justify-between">
+                <span>VOICE_CHANNEL</span>
+                <a
+                  href="https://wa.me/8801511548165"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Chat on WhatsApp +8801511548165"
+                  title="Chat on WhatsApp"
+                  className="inline-flex items-center gap-1.5 text-volt-light dark:text-volt hover:opacity-80 transition-opacity"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.37 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+                  </svg>
+                  <span>WHATSAPP</span>
+                </a>
               </div>
               <div>
                 <a
-                  href="tel:+8801712548165"
+                  href="https://wa.me/8801511548165"
+                  target="_blank"
+                  rel="noreferrer"
                   className="text-base sm:text-lg font-extrabold tracking-[-0.01em] text-volt-light dark:text-volt hover:underline block"
                 >
-                  +8801712548165
+                  +8801511548165
                 </a>
                 <span className="text-[10px] font-semibold tracking-[0.14em] uppercase opacity-55">
                   DIRECT / WHATSAPP
@@ -2950,7 +2965,7 @@ function DivisionSeoPage({ divisionKey, roleKey = 'cms', navigate }) {
             </div>
             <h2 className="text-2xl font-extrabold mb-3">Serving {div.hubs}</h2>
             <p className="text-sm opacity-75 leading-relaxed">
-              Remote-first collaboration with dedicated WhatsApp (+8801712548165), Zoom, and email support for businesses across {div.region}.
+              Remote-first collaboration with dedicated WhatsApp (+8801511548165), Zoom, and email support for businesses across {div.region}.
             </p>
           </div>
           <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-8">
@@ -3294,7 +3309,7 @@ function App() {
       alternateName: 'TOUFIK',
       url: 'https://www.mdtoufikhasan.com/',
       email: 'mailto:mdtoufikhasan35@gmail.com',
-      telephone: '+8801712548165',
+      telephone: '+8801511548165',
       jobTitle: 'CMS Developer & Digital Marketing Specialist',
       address: {
         '@type': 'PostalAddress',
@@ -3343,7 +3358,7 @@ function App() {
             name: `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`,
             description: `Looking for the ${role.title} in ${div.name}? Md Toufik Hasan (TOUFIK) specializes in ${role.desc}`,
             url: fullUrl,
-            telephone: '+8801712548165',
+            telephone: '+8801511548165',
             email: 'mdtoufikhasan35@gmail.com',
             areaServed: {
               '@type': 'AdministrativeArea',
