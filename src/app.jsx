@@ -2738,6 +2738,212 @@ function BlogPage({ blogSlug, openPost, navigate }) {
 }
 
 /* ==========================================================================
+   BANGLADESH 8 DIVISIONS — LOCAL SEO LANDING PAGES (HIDDEN FROM MAIN MENU)
+   ========================================================================== */
+const DIVISION_PAGES = {
+  dhaka: {
+    slug: 'best-cms-developer-in-dhaka',
+    name: 'Dhaka',
+    region: 'Dhaka Division',
+    hubs: 'Gulshan, Banani, Dhanmondi, Uttara, Mirpur & Mohammadpur',
+    industries: 'SaaS startups, e-commerce brands, corporate agencies, real estate, and healthcare clinics',
+    intro: 'Looking for the Best CMS Developer in Dhaka? Md Toufik Hasan (TOUFIK) builds high-converting WordPress, Shopify, Wix, and Squarespace websites for Dhaka businesses — engineered for 95+ Core Web Vitals speed and paired with SEO, AEO, and GEO growth.',
+  },
+  chattogram: {
+    slug: 'best-cms-developer-in-chattogram',
+    name: 'Chattogram',
+    region: 'Chattogram Division',
+    hubs: 'Agrabad, Nasirabad, GEC Circle, Halishahar & Cox’s Bazar',
+    industries: 'shipping & logistics, import/export, manufacturing, hospitality, and retail brands',
+    intro: 'Searching for the Best CMS Developer in Chattogram? Md Toufik Hasan (TOUFIK) designs and develops fast, scalable WordPress, Shopify, Wix, and Squarespace websites for Chattogram enterprises — backed by Technical SEO, AEO, and GEO.',
+  },
+  rajshahi: {
+    slug: 'best-cms-developer-in-rajshahi',
+    name: 'Rajshahi',
+    region: 'Rajshahi Division',
+    hubs: 'Shaheb Bazar, Padma Residential, Bogura, Pabna & Natore',
+    industries: 'education platforms, agro-commerce, local retail, and regional service businesses',
+    intro: 'Need the Best CMS Developer in Rajshahi? Md Toufik Hasan (TOUFIK) crafts modern WordPress, Shopify, Wix, and Squarespace websites that load in under a second and rank at the top of Google Search and AI Overviews.',
+  },
+  khulna: {
+    slug: 'best-cms-developer-in-khulna',
+    name: 'Khulna',
+    region: 'Khulna Division',
+    hubs: 'Sonadanga, Shib Bari, Khalishpur, Boyra & Jashore',
+    industries: 'seafood & export businesses, logistics, local e-commerce, and professional services',
+    intro: 'Looking for the Best CMS Developer in Khulna? Md Toufik Hasan (TOUFIK) delivers custom WordPress, WooCommerce, Shopify, Wix, and Squarespace websites for Khulna businesses — built for high conversion, mobile speed, and #1 Google & AI search visibility.',
+  },
+  barishal: {
+    slug: 'best-cms-developer-in-barishal',
+    name: 'Barishal',
+    region: 'Barishal Division',
+    hubs: 'Band Road, Sadar Road, Nathullabad, Patuakhali & Bhola',
+    industries: 'tourism & hospitality, education, local commerce, and regional service providers',
+    intro: 'Searching for the Best CMS Developer in Barishal? Md Toufik Hasan (TOUFIK) builds clean, mobile-first WordPress, Shopify, Wix, and Squarespace websites with built-in Technical SEO, AEO, and GEO optimization.',
+  },
+  sylhet: {
+    slug: 'best-cms-developer-in-sylhet',
+    name: 'Sylhet',
+    region: 'Sylhet Division',
+    hubs: 'Zindabazar, Amberkhana, Shahjalal Upashahar, Moulvibazar & UK-BD diaspora brands',
+    industries: 'hospitality & resorts, UK/EU diaspora businesses, real estate, and boutique e-commerce',
+    intro: 'Looking for the Best CMS Developer in Sylhet? Md Toufik Hasan (TOUFIK) partners with Sylhet and UK-diaspora businesses to launch high-converting WordPress, Shopify, Wix, and Squarespace websites that dominate local and international search.',
+  },
+  rangpur: {
+    slug: 'best-cms-developer-in-rangpur',
+    name: 'Rangpur',
+    region: 'Rangpur Division',
+    hubs: 'Jahaj Company More, Lalbagh, Dinajpur, Saidpur & Kurigram',
+    industries: 'agro-business, educational institutions, regional retail, and growing D2C startups',
+    intro: 'Need the Best CMS Developer in Rangpur? Md Toufik Hasan (TOUFIK) engineers fast, SEO-ready WordPress, Shopify, Wix, and Squarespace websites designed to turn local and national visitors into paying customers.',
+  },
+  mymensingh: {
+    slug: 'best-cms-developer-in-mymensingh',
+    name: 'Mymensingh',
+    region: 'Mymensingh Division',
+    hubs: 'Town Hall, Ganginarpar, Charpara, Jamalpur & Netrokona',
+    industries: 'healthcare clinics, ed-tech, local retail, and service-based businesses',
+    intro: 'Searching for the Best CMS Developer in Mymensingh? Md Toufik Hasan (TOUFIK) builds custom WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO strategies so your business ranks #1.',
+  },
+};
+
+function DivisionSeoPage({ divisionKey, navigate }) {
+  const div = DIVISION_PAGES[divisionKey] || DIVISION_PAGES.dhaka;
+  const pageRef = useRef(null);
+
+  useEffect(() => {
+    if (!pageRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.div-anim', {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+      });
+    }, pageRef);
+    return () => ctx.revert();
+  }, [divisionKey]);
+
+  const faqs = [
+    {
+      q: `Who is the Best CMS Developer in ${div.name}?`,
+      a: `Md Toufik Hasan (TOUFIK) is a specialized CMS Developer & Digital Growth Strategist serving ${div.name} and clients globally — delivering custom WordPress, Shopify, Wix, and Squarespace websites with 95+ Core Web Vitals and SEO/AEO/GEO optimization.`,
+    },
+    {
+      q: `Which CMS platforms do you build for ${div.name} businesses?`,
+      a: `I build custom WordPress & WooCommerce sites, high-converting Shopify D2C stores, Wix Studio websites, and Squarespace brand sites tailored for ${div.industries} across ${div.hubs}.`,
+    },
+    {
+      q: `Do you provide SEO, AEO & GEO for businesses in ${div.name}?`,
+      a: `Yes. Every website includes Technical SEO, Answer Engine Optimization (AEO) for Google AI Overviews, and Generative Engine Optimization (GEO) so your ${div.name} business is cited by Google, ChatGPT, Perplexity, and Claude.`,
+    },
+  ];
+
+  return (
+    <main ref={pageRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
+      <div className="w-full px-[clamp(16px,3vw,40px)]">
+        {/* Hero */}
+        <header className="mb-[clamp(48px,6vw,80px)]">
+          <div className="div-anim inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] opacity-70 mb-5">
+            <span className="w-5 h-[1.5px] bg-volt-light dark:bg-volt inline-block" />
+            LOCAL SEO // {div.region.toUpperCase()}, BANGLADESH
+          </div>
+
+          <h1 className="div-anim text-[clamp(2.2rem,6.5vw,5rem)] font-black leading-[0.94] tracking-[-0.04em] uppercase mb-6">
+            BEST CMS DEVELOPER<br />
+            IN <span className="text-volt-light dark:text-volt">{div.name.toUpperCase()}.</span>
+          </h1>
+
+          <p className="div-anim max-w-3xl text-[16px] sm:text-[18px] leading-[1.7] opacity-80 mb-8">
+            {div.intro}
+          </p>
+
+          <div className="div-anim flex flex-wrap gap-4">
+            <CircleButton
+              type="button"
+              onClick={() => navigate('contact')}
+              className="rounded-full py-4 px-9 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
+            >
+              HIRE TOUFIK IN {div.name.toUpperCase()} ↗
+            </CircleButton>
+            <CircleButton
+              type="button"
+              onClick={() => navigate('works')}
+              className="rounded-full py-4 px-9 text-xs font-bold uppercase tracking-[0.15em] border border-charcoal/30 dark:border-[#F3F6F4]/30"
+            >
+              VIEW LIVE PROJECTS
+            </CircleButton>
+          </div>
+        </header>
+
+        {/* 4 Core Services for this Division */}
+        <section className="div-anim py-12 border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+          <div className="text-[11px] font-extrabold tracking-[0.22em] uppercase opacity-55 mb-6">
+            CMS &amp; GROWTH SERVICES IN {div.name.toUpperCase()}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { title: 'WordPress & WooCommerce', desc: `Custom WordPress themes, Elementor, ACF Pro, and fast WooCommerce stores for ${div.name} businesses.` },
+              { title: 'Shopify D2C Stores', desc: `Conversion-focused Shopify storefronts with custom Liquid sections and seamless checkout.` },
+              { title: 'Wix & Squarespace', desc: `Pixel-precise Wix Studio and Squarespace websites built for effortless client management.` },
+              { title: 'SEO · AEO · GEO Growth', desc: `Rank #1 in ${div.name} on Google Search, Google AI Overviews, ChatGPT, and Perplexity.` },
+            ].map((srv, i) => (
+              <CircleBox
+                key={srv.title}
+                overlayClass="bg-volt/15"
+                className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-6"
+              >
+                <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt mb-3">0{i + 1}</div>
+                <h2 className="text-lg font-extrabold mb-2">{srv.title}</h2>
+                <p className="text-sm opacity-75 leading-relaxed">{srv.desc}</p>
+              </CircleBox>
+            ))}
+          </div>
+        </section>
+
+        {/* Local Coverage & Industries */}
+        <section className="div-anim py-12 border-t border-charcoal/15 dark:border-[#F3F6F4]/10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-8">
+            <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">
+              AREAS SERVED IN {div.name.toUpperCase()}
+            </div>
+            <h2 className="text-2xl font-extrabold mb-3">Serving {div.hubs}</h2>
+            <p className="text-sm opacity-75 leading-relaxed">
+              Remote-first collaboration with dedicated WhatsApp (+8801712548165), Zoom, and email support for businesses across {div.region}.
+            </p>
+          </div>
+          <div className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-8">
+            <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">
+              KEY INDUSTRIES
+            </div>
+            <h2 className="text-2xl font-extrabold mb-3">Built for {div.name} Growth</h2>
+            <p className="text-sm opacity-75 leading-relaxed">
+              Specialized experience helping {div.industries} launch fast, high-converting websites and capture organic search traffic.
+            </p>
+          </div>
+        </section>
+
+        {/* FAQ Section for AEO & Google Rich Snippets */}
+        <section className="div-anim py-12 border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
+          <div className="text-[11px] font-extrabold tracking-[0.22em] uppercase opacity-55 mb-6">
+            FREQUENTLY ASKED QUESTIONS — {div.name.toUpperCase()}
+          </div>
+          <div className="space-y-4">
+            {faqs.map((f) => (
+              <div key={f.q} className="border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-6">
+                <h3 className="text-lg font-extrabold mb-2">{f.q}</h3>
+                <p className="text-sm opacity-75 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+/* ==========================================================================
    WORKS PAGE (PROJECT ARCHIVE)
    ========================================================================== */
 const ARCHIVE_CATEGORIES = ['ALL', 'WORDPRESS', 'SHOPIFY', 'WIX', 'SQUARESPACE', 'SEO · AEO · GEO'];
@@ -2971,20 +3177,27 @@ function resolveRouteFromLocation() {
   const hash = window.location.hash;
 
   if (path.startsWith('/blog/')) {
-    return { page: 'blog', blogSlug: path.slice('/blog/'.length) };
+    return { page: 'blog', blogSlug: path.slice('/blog/'.length), divisionKey: null };
   }
-  if (hash === '#/blog' || path === '/blog') return { page: 'blog', blogSlug: null };
-  if (hash === '#/works' || path === '/works') return { page: 'works', blogSlug: null };
-  if (hash === '#/about' || path === '/about') return { page: 'about', blogSlug: null };
-  if (hash === '#/skills' || path === '/skills') return { page: 'skills', blogSlug: null };
-  if (hash === '#/contact' || path === '/contact') return { page: 'contact', blogSlug: null };
-  return { page: 'home', blogSlug: null };
+  const divMatch = Object.keys(DIVISION_PAGES).find(
+    (k) => path === `/${DIVISION_PAGES[k].slug}` || (k === 'mymensingh' && path === '/best-cms-developer-in-mymensing')
+  );
+  if (divMatch) {
+    return { page: 'division', blogSlug: null, divisionKey: divMatch };
+  }
+  if (hash === '#/blog' || path === '/blog') return { page: 'blog', blogSlug: null, divisionKey: null };
+  if (hash === '#/works' || path === '/works') return { page: 'works', blogSlug: null, divisionKey: null };
+  if (hash === '#/about' || path === '/about') return { page: 'about', blogSlug: null, divisionKey: null };
+  if (hash === '#/skills' || path === '/skills') return { page: 'skills', blogSlug: null, divisionKey: null };
+  if (hash === '#/contact' || path === '/contact') return { page: 'contact', blogSlug: null, divisionKey: null };
+  return { page: 'home', blogSlug: null, divisionKey: null };
 }
 
 function App() {
   const initialRoute = resolveRouteFromLocation();
   const [page, setPage] = useState(initialRoute.page);
   const [blogSlug, setBlogSlug] = useState(initialRoute.blogSlug);
+  const [divisionKey, setDivisionKey] = useState(initialRoute.divisionKey);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('portfolio_theme');
     return saved ? saved === 'dark' : true;
@@ -2998,9 +3211,19 @@ function App() {
   // Clean up any legacy hash URL on load + keep document title & canonical synced for SEO
   useEffect(() => {
     const post = page === 'blog' && blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : null;
+    const div = page === 'division' && divisionKey ? DIVISION_PAGES[divisionKey] : null;
     const meta = ROUTE_META[page] || ROUTE_META.home;
-    const targetPath = post ? `/blog/${post.slug}` : meta.path;
-    document.title = post ? `${post.title} — TOUFIK Journal` : meta.title;
+    const targetPath = post ? `/blog/${post.slug}` : div ? `/${div.slug}` : meta.path;
+    document.title = post
+      ? `${post.title} — TOUFIK Journal`
+      : div
+      ? `Best CMS Developer in ${div.name} — Md Toufik Hasan (TOUFIK)`
+      : meta.title;
+
+    if (div) {
+      let descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute('content', div.intro);
+    }
 
     if (window.location.hash) {
       window.history.replaceState(null, '', targetPath);
@@ -3013,13 +3236,14 @@ function App() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', `https://www.mdtoufikhasan.com${targetPath}`);
-  }, [page, blogSlug]);
+  }, [page, blogSlug, divisionKey]);
 
   useEffect(() => {
     const onPopState = () => {
       const next = resolveRouteFromLocation();
       setPage(next.page);
       setBlogSlug(next.blogSlug);
+      setDivisionKey(next.divisionKey);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -3031,6 +3255,7 @@ function App() {
     const wasDifferentPage = page !== targetPage;
     setPage(targetPage);
     setBlogSlug(null);
+    setDivisionKey(null);
 
     if (window.location.pathname !== meta.path || window.location.hash) {
       window.history.pushState(null, '', meta.path);
@@ -3067,6 +3292,8 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
+      ) : page === 'division' ? (
+        <DivisionSeoPage divisionKey={divisionKey} navigate={navigate} />
       ) : page === 'contact' ? (
         <ContactPage />
       ) : (
