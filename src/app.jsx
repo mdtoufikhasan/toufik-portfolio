@@ -1393,7 +1393,7 @@ function HomePage({ navigate }) {
             </h1>
 
             <p className="hero-anim max-w-2xl text-[15px] sm:text-base leading-[1.65] text-[#F3F6F4]/80 mb-[clamp(24px,3.2vw,36px)]">
-              I am <strong className="text-[#F3F6F4] font-semibold">Md Toufik Hasan</strong>, a CMS Developer and Digital Marketing Specialist based in Dhaka, Bangladesh, available remotely worldwide. With 3+ years of experience and 47+ completed projects, I build high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO for global D2C brands and service businesses.
+              I am <strong className="text-[#F3F6F4] font-semibold">Md Toufik Hasan</strong>, a CMS Developer and Digital Marketing Specialist based in Dhaka, Bangladesh, available remotely worldwide. With 3+ years of experience and 450+ completed projects, I build high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO for global D2C brands and service businesses.
             </p>
 
             <div className="hero-anim flex flex-wrap gap-4 items-center">
