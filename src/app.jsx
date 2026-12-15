@@ -1355,16 +1355,16 @@ function HomePage({ navigate }) {
       {/* SECTION 0: HERO (FULL-BLEED THREE.JS 3D BACKGROUND) */}
       <section
         id="home"
-        className="relative min-h-screen flex flex-col justify-between pt-[calc(64px+clamp(44px,6vw,84px))] lg:pt-[calc(90px+clamp(48px,6vw,96px))] overflow-hidden bg-[#0c0e0d] text-[#F3F6F4]"
+        className="relative min-h-screen flex flex-col justify-between pt-[calc(64px+clamp(44px,6vw,84px))] lg:pt-[calc(90px+clamp(48px,6vw,96px))] overflow-hidden bg-paper dark:bg-[#0c0e0d] text-charcoal dark:text-[#F3F6F4] transition-colors duration-300"
       >
         {/* Full-bleed Three.js Holographic Planet Background */}
         <HeroThreeCanvas />
 
         <div className="relative z-10 w-full px-[clamp(16px,3vw,40px)] flex-1 flex items-center pb-[clamp(48px,6vw,80px)]">
           <div className="max-w-4xl">
-            <div className="hero-anim inline-flex items-center gap-2.5 mb-5 text-[11px] font-bold tracking-[0.2em] uppercase text-[#F3F6F4]/80">
+            <div className="hero-anim inline-flex items-center gap-2.5 mb-5 text-[11px] font-bold tracking-[0.2em] uppercase text-charcoal/80 dark:text-[#F3F6F4]/80">
               <svg
-                className="w-4 h-4 text-volt animate-[spin_10s_linear_infinite]"
+                className="w-4 h-4 text-volt-light dark:text-volt animate-[spin_10s_linear_infinite]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -1381,28 +1381,28 @@ function HomePage({ navigate }) {
               <span>AVAILABLE FOR GLOBAL MISSIONS</span>
             </div>
 
-            <h1 className="hero-anim text-[clamp(2.6rem,5.8vw,5.75rem)] font-light leading-[0.95] tracking-[-0.04em] uppercase mb-5 text-[#F3F6F4]">
+            <h1 className="hero-anim text-[clamp(2.6rem,5.8vw,5.75rem)] font-light leading-[0.95] tracking-[-0.04em] uppercase mb-5 text-charcoal dark:text-[#F3F6F4]">
               CMS DEVELOPER<br />
-              &amp; <span className="text-volt font-medium">DIGITAL GROWTH</span><br />
+              &amp; <span className="text-volt-light dark:text-volt font-medium">DIGITAL GROWTH</span><br />
               ARCHITECT.
             </h1>
 
-            <p className="hero-anim max-w-2xl text-[15px] sm:text-base leading-[1.65] text-[#F3F6F4]/80 mb-[clamp(24px,3.2vw,36px)]">
-              I am <strong className="text-[#F3F6F4] font-semibold">Md Toufik Hasan</strong>, a CMS Developer and Digital Marketing Specialist based in Dhaka, Bangladesh, available remotely worldwide. With 3+ years of experience and 450+ completed projects, I build high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO for global D2C brands and service businesses.
+            <p className="hero-anim max-w-2xl text-[15px] sm:text-base leading-[1.65] text-charcoal/80 dark:text-[#F3F6F4]/80 mb-[clamp(24px,3.2vw,36px)]">
+              I am <strong className="text-charcoal dark:text-[#F3F6F4] font-semibold">Md Toufik Hasan</strong>, a CMS Developer and Digital Marketing Specialist based in Dhaka, Bangladesh, available remotely worldwide. With 3+ years of experience and 450+ completed projects, I build high-converting WordPress, Shopify, Wix, and Squarespace websites paired with SEO, AEO, and GEO for global D2C brands and service businesses.
             </p>
 
             <div className="hero-anim flex flex-wrap gap-4 items-center">
               <CircleButton
                 type="button"
                 onClick={() => navigate('works', '')}
-                className="rounded-full py-[clamp(0.85rem,1.8vw,1rem)] px-[clamp(1.6rem,3.2vw,2.5rem)] text-xs font-bold uppercase tracking-[0.15em] bg-[#F3F6F4] text-charcoal border border-[#F3F6F4]"
+                className="rounded-full py-[clamp(0.85rem,1.8vw,1rem)] px-[clamp(1.6rem,3.2vw,2.5rem)] text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] border border-charcoal dark:bg-[#F3F6F4] dark:text-charcoal dark:border-[#F3F6F4]"
               >
                 EXPLORE_WORKS
               </CircleButton>
               <CircleButton
                 type="button"
                 onClick={() => navigate('contact', '')}
-                className="rounded-full py-[clamp(0.85rem,1.8vw,1rem)] px-[clamp(1.6rem,3.2vw,2.5rem)] text-xs font-bold uppercase tracking-[0.15em] bg-transparent text-[#F3F6F4] border border-[#F3F6F4]/35"
+                className="rounded-full py-[clamp(0.85rem,1.8vw,1rem)] px-[clamp(1.6rem,3.2vw,2.5rem)] text-xs font-bold uppercase tracking-[0.15em] bg-transparent text-charcoal border border-charcoal/35 dark:text-[#F3F6F4] dark:border-[#F3F6F4]/35"
               >
                 START_MISSION
               </CircleButton>
