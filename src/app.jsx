@@ -2357,12 +2357,6 @@ const SKILL_GROUPS = [
         tags: ['Figma', 'UI/UX', 'Design Systems', 'Wireframing'],
       },
       {
-        title: 'Raw Code & Motion (GSAP)',
-        pct: 92,
-        desc: 'Semantic HTML5, Tailwind CSS, JavaScript, React, and GSAP choreography for bespoke interactive animations and zero-bloat frontends.',
-        tags: ['React', 'Tailwind CSS', 'GSAP', 'JavaScript'],
-      },
-      {
         title: 'Analytics & Growth Tracking',
         pct: 95,
         desc: 'End-to-end measurement with GA4, Search Console, Tag Manager, conversion attribution, and continuous data-backed growth iteration.',
