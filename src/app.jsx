@@ -3565,7 +3565,11 @@ function WorksPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const gridRef = useRef(null);
 
-  const filtered = activeCat === 'ALL' ? ARCHIVE_PROJECTS : ARCHIVE_PROJECTS.filter((p) => p.cat === activeCat);
+  const filtered = activeCat === 'ALL'
+    ? ARCHIVE_PROJECTS
+    : activeCat === 'SEO · AEO · GEO'
+    ? ARCHIVE_PROJECTS.filter((p) => p.cat === activeCat || (p.tags && (p.tags.includes('SEO') || p.tags.includes('AEO') || p.tags.includes('GEO'))))
+    : ARCHIVE_PROJECTS.filter((p) => p.cat === activeCat);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = currentPage > totalPages ? 1 : currentPage;
   const pageItems = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
