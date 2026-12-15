@@ -553,14 +553,20 @@ function Header({ page, navigate, dark, toggleTheme }) {
               onClick={toggleTheme}
               aria-label="Toggle Light/Dark Theme"
               title="Toggle Theme"
-              className={`h-9 px-3 rounded-full border inline-flex items-center gap-2 text-[10px] font-extrabold tracking-[0.14em] uppercase transition-colors ${
-                overDarkHero
-                  ? 'border-[#F3F6F4]/25 bg-[#F3F6F4]/5 text-[#F3F6F4] hover:border-volt'
-                  : 'border-charcoal/25 dark:border-[#F3F6F4]/25 bg-charcoal/5 dark:bg-[#F3F6F4]/5 hover:border-volt-light dark:hover:border-volt'
+              className={`w-10 h-10 rounded-full border inline-flex items-center justify-center ${
+                overDarkHero ? 'border-[#F3F6F4]/35 text-[#F3F6F4]' : 'border-charcoal/30 dark:border-[#F3F6F4]/30'
               }`}
             >
-              <span className={`w-2 h-2 rounded-full ${dark ? 'bg-volt shadow-[0_0_8px_#C8F904]' : 'bg-charcoal dark:bg-[#F3F6F4]'}`} />
-              <span>{dark ? 'DARK' : 'LIGHT'}</span>
+              {dark ? (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
             </CircleButton>
 
             <button
