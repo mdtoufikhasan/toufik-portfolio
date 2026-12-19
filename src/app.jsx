@@ -137,7 +137,9 @@ const STACK_ROWS = [
   },
 ];
 
+// NEWEST FIRST: Always add new projects at the top so they appear #1 on Home ("Selected Works") & Works page.
 const ARCHIVE_PROJECTS = [
+  { title: 'Endless Zen', domain: 'ENDLESS-ZEN.MYSHOPIFY.COM', cat: 'SHOPIFY', badge: 'BOTANICAL WELLNESS', url: 'https://endless-zen.myshopify.com/', image: '/assets/endless-zen.jpg', headline: 'ROOTED IN NATURE,\nUNLIMITED IN YOU.', sub: 'Organic botanical wellness & recovery Shopify D2C store', desc: 'Doctor-founded botanical wellness Shopify storefront featuring curated recovery rituals, massage oils, pain balms, customer reviews, and smooth D2C checkout.', tags: ['SHOPIFY', 'SEO', 'AEO', 'GEO'], grad: 'linear-gradient(135deg, #232d21 0%, #111610 100%)' },
   { title: 'Amare The Label', domain: 'AMARETHELABEL.NL', cat: 'SHOPIFY', badge: 'E-COMMERCE', url: 'https://amarethelabel.nl/', image: '/assets/amare-the-label.jpg', headline: 'THE INSTANT\nCOLLECTION', sub: 'Luxury modest fashion D2C Shopify store', desc: 'Bespoke Shopify D2C modest fashion storefront featuring editorial lookbooks, color swatch collections, and seamless EU checkout.', tags: ['SHOPIFY', 'SEO', 'AEO', 'GEO'], grad: 'linear-gradient(135deg, #1a2420 0%, #0f1412 100%)' },
   { title: 'The Velvet Embrace', domain: 'THEVELVETEMBRACE.COM', cat: 'SHOPIFY', badge: 'SUBSCRIPTION', url: 'https://thevelvetembrace.com/', image: '/assets/the-velvet-embrace.jpg', headline: 'A LITTLE LUXURY.\nA LOT OF LOVE.', sub: 'Seasonal luxury gifting & subscription box store', desc: 'Conversion-focused Shopify subscription & gifting storefront featuring The Velvet Circle membership, seasonal collections, and Shop Pay.', tags: ['SHOPIFY', 'SEO', 'AEO', 'GEO'], grad: 'linear-gradient(135deg, #211c1f 0%, #110e10 100%)' },
   { title: 'BILLYUNAYR', domain: 'BILLYUNAYR.COM', cat: 'SHOPIFY', badge: 'STREETWEAR', url: 'https://billyunayr.com/', image: '/assets/billyunayr.jpg', headline: 'QUIET MONEY.\nHEAVY FLEECE.', sub: 'Luxury heavyweight streetwear Shopify D2C store', desc: 'Editorial luxury streetwear Shopify storefront featuring seasonal runway drops, category lookbooks, and high-converting product pages.', tags: ['SHOPIFY', 'SEO', 'AEO', 'GEO'], grad: 'linear-gradient(135deg, #161817 0%, #0a0c0b 100%)' },
@@ -1289,6 +1291,7 @@ function HomePage({ navigate }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [certOpen, setCertOpen] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -1832,7 +1835,7 @@ function HomePage({ navigate }) {
         </div>
       </section>
 
-      {/* SECTION 6: EXPERIENCE & EDUCATION */}
+      {/* SECTION 6: EXPERIENCE & CERTIFICATION */}
       <section id="experience" className="py-[clamp(48px,6.5vw,88px)] border-t border-charcoal/15 dark:border-[#F3F6F4]/10">
         <div className="w-full px-[clamp(16px,3vw,40px)]">
           <div className="gsap-reveal">
@@ -1841,43 +1844,115 @@ function HomePage({ navigate }) {
               06 / TRAJECTORY
             </div>
             <h2 className="text-[clamp(2.2rem,6.2vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] uppercase">
-              EXPERIENCE &amp; <span className="text-volt-light dark:text-volt">EDUCATION.</span>
+              EXPERIENCE &amp; <span className="text-volt-light dark:text-volt">CERTIFICATION.</span>
             </h2>
             <p className="opacity-70 text-[15px] mt-3 mb-[clamp(32px,4vw,52px)]">
-              A structured timeline of CMS engineering, digital marketing growth, and continuous specialization.
+              A structured timeline of CMS engineering, digital marketing growth, and nationally recognized NSDA certification.
             </p>
           </div>
 
-          <div className="gsap-reveal grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,5vw,72px)]">
-            {[{ heading: 'WORK EXPERIENCE', count: '3 ROLES', items: EXPERIENCE }, { heading: 'EDUCATION', count: '3 ENTRIES', items: EDUCATION }].map((col) => (
-              <div key={col.heading}>
-                <div className="flex items-center justify-between pb-4 border-b border-charcoal/15 dark:border-[#F3F6F4]/10 mb-7">
-                  <h3 className="text-[13px] font-extrabold tracking-[0.2em] uppercase">{col.heading}</h3>
-                  <span className="text-[11px] font-semibold tracking-[0.12em] uppercase opacity-55">{col.count}</span>
-                </div>
-                <div className="relative pl-7 border-l border-charcoal/15 dark:border-[#F3F6F4]/12 space-y-9">
-                  {col.items.map((item) => (
-                    <div key={item.title} className="relative">
-                      <span className={`absolute -left-[34px] top-1.5 w-[11px] h-[11px] rounded-full border-2 border-paper dark:border-charcoal ${item.current ? 'bg-volt-light dark:bg-volt shadow-[0_0_0_4px_rgba(202,251,61,0.22)]' : 'bg-charcoal/35 dark:bg-[#F3F6F4]/30'}`} />
-                      <div className="flex items-center gap-2.5 mb-2">
-                        <span className={`text-[11px] font-bold tracking-[0.16em] uppercase ${item.current ? 'text-volt-light dark:text-volt' : 'opacity-55'}`}>{item.date}</span>
-                        {item.badge && <span className="bg-volt text-charcoal-ink text-[9px] font-extrabold tracking-[0.15em] px-2 py-0.5 uppercase">{item.badge}</span>}
-                      </div>
-                      <h4 className="text-xl font-extrabold mb-1">{item.title}</h4>
-                      <div className="text-[13px] font-semibold opacity-55 mb-2.5">{item.org}</div>
-                      <p className="text-sm opacity-75 leading-relaxed mb-3.5">{item.desc}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {item.tags.map((tag) => (
-                          <span key={tag} className="text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 border border-charcoal/25 dark:border-[#F3F6F4]/25">{tag}</span>
-                        ))}
-                      </div>
+          <div className="gsap-reveal grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,5vw,72px)] items-start">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-charcoal/15 dark:border-[#F3F6F4]/10 mb-7">
+                <h3 className="text-[13px] font-extrabold tracking-[0.2em] uppercase">WORK EXPERIENCE</h3>
+                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase opacity-55">3 ROLES</span>
+              </div>
+              <div className="relative pl-7 border-l border-charcoal/15 dark:border-[#F3F6F4]/12 space-y-9">
+                {EXPERIENCE.map((item) => (
+                  <div key={item.title} className="relative">
+                    <span className={`absolute -left-[34px] top-1.5 w-[11px] h-[11px] rounded-full border-2 border-paper dark:border-charcoal ${item.current ? 'bg-volt-light dark:bg-volt shadow-[0_0_0_4px_rgba(202,251,61,0.22)]' : 'bg-charcoal/35 dark:bg-[#F3F6F4]/30'}`} />
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <span className={`text-[11px] font-bold tracking-[0.16em] uppercase ${item.current ? 'text-volt-light dark:text-volt' : 'opacity-55'}`}>{item.date}</span>
+                      {item.badge && <span className="bg-volt text-charcoal-ink text-[9px] font-extrabold tracking-[0.15em] px-2 py-0.5 uppercase">{item.badge}</span>}
                     </div>
-                  ))}
+                    <h4 className="text-xl font-extrabold mb-1">{item.title}</h4>
+                    <div className="text-[13px] font-semibold opacity-55 mb-2.5">{item.org}</div>
+                    <p className="text-sm opacity-75 leading-relaxed mb-3.5">{item.desc}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 border border-charcoal/25 dark:border-[#F3F6F4]/25">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-charcoal/15 dark:border-[#F3F6F4]/10 mb-7">
+                <h3 className="text-[13px] font-extrabold tracking-[0.2em] uppercase">NSDA CERTIFICATION</h3>
+                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase opacity-55">BNQF LEVEL-3</span>
+              </div>
+
+              <div className="border border-charcoal/15 dark:border-[#F3F6F4]/15 bg-white dark:bg-charcoal-card p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="bg-volt text-charcoal-ink text-[9px] font-extrabold tracking-[0.15em] px-2.5 py-1 uppercase">GOVT. CERTIFIED</span>
+                    <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-65">VALID: 2025 — 2030</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCertOpen(true)}
+                    className="text-[10px] font-extrabold tracking-[0.16em] uppercase text-volt-light dark:text-volt hover:underline"
+                  >
+                    VIEW FULL SIZE ↗
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setCertOpen(true)}
+                  aria-label="Enlarge NSDA National Skills Certificate"
+                  className="group block w-full overflow-hidden border border-charcoal/15 dark:border-[#F3F6F4]/15 bg-[#f7f7f5] mb-5 cursor-zoom-in"
+                >
+                  <img
+                    src="/assets/nsda-certificate-en.png"
+                    alt="NSDA National Skills Certificate — Digital Marketing for Freelancing Level-3 awarded to Md Toufik Hasan"
+                    loading="lazy"
+                    className="w-full h-auto max-h-[460px] object-contain mx-auto transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+
+                <h4 className="text-lg sm:text-xl font-extrabold mb-1">
+                  Digital Marketing for Freelancing, Level-3
+                </h4>
+                <div className="text-[13px] font-semibold opacity-60 mb-3">
+                  National Skills Development Authority (NSDA) · Chief Adviser&apos;s Office, Bangladesh
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <span className="text-[10px] font-bold tracking-[0.12em] uppercase px-2.5 py-1 border border-charcoal/25 dark:border-[#F3F6F4]/25">SERIAL: NSC-ICT-DMF-L3-002267</span>
+                  <span className="text-[10px] font-bold tracking-[0.12em] uppercase px-2.5 py-1 border border-charcoal/25 dark:border-[#F3F6F4]/25">SEO &amp; SEM</span>
+                  <span className="text-[10px] font-bold tracking-[0.12em] uppercase px-2.5 py-1 border border-charcoal/25 dark:border-[#F3F6F4]/25">SOCIAL MEDIA MARKETING</span>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
+
+        {certOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="NSDA Certificate Full Preview"
+            onClick={() => setCertOpen(false)}
+            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          >
+            <div className="relative max-w-3xl w-full max-h-[92vh] overflow-auto bg-white p-2 sm:p-3 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => setCertOpen(false)}
+                className="sticky top-2 float-right z-10 bg-charcoal text-[#F3F6F4] hover:bg-volt hover:text-charcoal-ink text-xs font-extrabold tracking-[0.15em] uppercase px-3.5 py-1.5 rounded-full transition-colors"
+              >
+                CLOSE ✕
+              </button>
+              <img
+                src="/assets/nsda-certificate-en.png"
+                alt="NSDA National Skills Certificate — Digital Marketing for Freelancing Level-3"
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        )}
       </section>
 
       {/* SECTION 7: 07 / THE UPLINK */}
