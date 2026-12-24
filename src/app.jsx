@@ -2,6 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { UsaDirectoryPage, UsStateLandingPage, STATE_PAGES_DATA } from './usaStates.jsx';
+import NotFoundPage from './NotFoundPage.jsx';
+import BlogArticleView from './BlogArticleView.jsx';
+import WordPressDevelopmentPage from './WordPressDevelopmentPage.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -2860,6 +2863,7 @@ const BLOG_POSTS = [
   {
     slug: 'seo-aeo-geo-guide-2026',
     title: 'SEO vs AEO vs GEO: How to Rank on Google & AI Search in 2026',
+    image: '/assets/blog/seo-aeo-geo-guide-2026.jpg',
     category: 'SEO · AEO · GEO',
     date: 'DEC 04, 2026',
     readTime: '6 MIN READ',
@@ -2884,6 +2888,7 @@ const BLOG_POSTS = [
   {
     slug: 'shopify-cro-speed-blueprint',
     title: 'Shopify Conversion & Liquid Speed Blueprint for D2C Brands',
+    image: '/assets/blog/shopify-cro-speed-blueprint.jpg',
     category: 'SHOPIFY',
     date: 'NOV 28, 2026',
     readTime: '5 MIN READ',
@@ -2904,6 +2909,7 @@ const BLOG_POSTS = [
   {
     slug: 'wordpress-core-web-vitals',
     title: 'Engineering 95+ Core Web Vitals on WordPress Without Breaking Design',
+    image: '/assets/blog/wordpress-core-web-vitals.jpg',
     category: 'WORDPRESS',
     date: 'NOV 19, 2026',
     readTime: '5 MIN READ',
@@ -2924,6 +2930,7 @@ const BLOG_POSTS = [
   {
     slug: 'wix-studio-vs-squarespace',
     title: 'Wix Studio vs Squarespace in 2026: Choosing the Right Brand CMS',
+    image: '/assets/blog/wix-studio-vs-squarespace.jpg',
     category: 'WIX & SQUARESPACE',
     date: 'NOV 10, 2026',
     readTime: '4 MIN READ',
@@ -2944,6 +2951,7 @@ const BLOG_POSTS = [
   {
     slug: 'schema-markup-for-ai-overviews',
     title: 'JSON-LD Schema & Entity Architecture for Google AI Overviews',
+    image: '/assets/blog/schema-markup-for-ai-overviews.jpg',
     category: 'SEO · AEO · GEO',
     date: 'OCT 29, 2026',
     readTime: '5 MIN READ',
@@ -2964,6 +2972,7 @@ const BLOG_POSTS = [
   {
     slug: 'woocommerce-checkout-optimization',
     title: 'Cutting WooCommerce Cart Abandonment with Frictionless UX',
+    image: '/assets/blog/woocommerce-checkout-optimization.jpg',
     category: 'WORDPRESS',
     date: 'OCT 15, 2026',
     readTime: '4 MIN READ',
@@ -3027,107 +3036,14 @@ function BlogPage({ blogSlug, openPost, navigate }) {
   // Single Article Reader View (/blog/:slug)
   if (selectedPost) {
     const related = BLOG_POSTS.filter((p) => p.slug !== selectedPost.slug).slice(0, 3);
-    const navigateState = (stSlug, plat = 'wordpress') => {
-    setPage('us-state');
-    setUsPlatform(plat);
-    setUsState(stSlug);
-    setBlogSlug(null);
-    setDivisionKey(null);
-    setServiceSlug(null);
-    window.history.pushState(null, '', `/${plat === 'shopify' ? 'shopify-developer' : plat === 'wix' ? 'wix-developer' : 'wordpress-developer'}/${stSlug}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  return (
-      <main ref={blogRef} className="pt-[calc(64px+clamp(44px,6vw,88px))] lg:pt-[calc(90px+clamp(44px,6vw,88px))] pb-[clamp(64px,8vw,112px)]">
-        <article className="w-full px-[clamp(16px,3vw,40px)] max-w-5xl mx-auto">
-          <div className="blog-anim mb-8">
-            <CircleButton
-              type="button"
-              onClick={() => openPost(null)}
-              className="rounded-full py-2.5 px-6 text-[11px] font-bold uppercase tracking-[0.16em] border border-charcoal/25 dark:border-[#F3F6F4]/20"
-            >
-              ← BACK TO JOURNAL
-            </CircleButton>
-          </div>
-
-          <div className="blog-anim flex flex-wrap items-center gap-4 text-[11px] font-bold tracking-[0.18em] uppercase mb-5">
-            <span className="bg-volt text-charcoal-ink px-2.5 py-1">{selectedPost.category}</span>
-            <span className="opacity-65">PUBLISHED: {selectedPost.date}</span>
-            <span className="opacity-65">· UPDATED: DEC 2026</span>
-            <span className="opacity-60">· {selectedPost.readTime}</span>
-          </div>
-
-          <h1 className="blog-anim text-[clamp(2rem,5vw,4rem)] font-black leading-[1.02] tracking-[-0.035em] mb-6">
-            {selectedPost.title}
-          </h1>
-
-          <p className="blog-anim text-lg sm:text-xl leading-relaxed opacity-80 pb-8 border-b border-charcoal/15 dark:border-[#F3F6F4]/12 mb-10">
-            {selectedPost.excerpt}
-          </p>
-
-          <div className="blog-anim space-y-10 mb-14">
-            {selectedPost.sections.map((sec, idx) => (
-              <section key={sec.heading}>
-                <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-2">
-                  0{idx + 1} // KEY INSIGHT
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] mb-3.5">
-                  {sec.heading}
-                </h2>
-                <p className="text-base sm:text-[17px] leading-[1.8] opacity-80">
-                  {sec.body}
-                </p>
-              </section>
-            ))}
-          </div>
-
-          {/* Author & CTA Box */}
-          <div className="blog-anim border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-16">
-            <div>
-              <div className="text-[10px] font-extrabold tracking-[0.2em] text-volt-light dark:text-volt uppercase mb-1.5">
-                WRITTEN BY MD TOUFIK HASAN
-              </div>
-              <h3 className="text-xl font-extrabold mb-1">Need help implementing this on your website?</h3>
-              <p className="text-sm opacity-70">WordPress · Shopify · Wix · Squarespace · SEO / AEO / GEO</p>
-            </div>
-            <CircleButton
-              type="button"
-              onClick={() => navigate('contact')}
-              className="shrink-0 rounded-full py-3.5 px-8 text-xs font-bold uppercase tracking-[0.15em] bg-charcoal text-[#F3F6F4] dark:bg-[#F3F6F4] dark:text-charcoal border border-charcoal dark:border-[#F3F6F4]"
-            >
-              START_MISSION ↗
-            </CircleButton>
-          </div>
-
-          {/* Related Articles */}
-          <div className="blog-anim pt-10 border-t border-charcoal/15 dark:border-[#F3F6F4]/12">
-            <div className="text-[11px] font-extrabold tracking-[0.2em] uppercase opacity-55 mb-6">
-              MORE FROM THE JOURNAL
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {related.map((post) => (
-                <CircleBox
-                  key={post.slug}
-                  as="article"
-                  overlayClass="bg-volt/15"
-                  onClick={() => openPost(post.slug)}
-                  className="group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-6 cursor-pointer hover:border-volt-light dark:hover:border-volt"
-                >
-                  <div className="text-[10px] font-extrabold tracking-[0.18em] text-volt-light dark:text-volt uppercase mb-2.5">
-                    {post.category}
-                  </div>
-                  <h4 className="text-lg font-extrabold leading-snug mb-3 flex-1">{post.title}</h4>
-                  <div className="flex items-center justify-between text-[10px] font-bold tracking-[0.14em] uppercase opacity-60 pt-3 border-t border-charcoal/10 dark:border-[#F3F6F4]/10">
-                    <span>{post.readTime}</span>
-                    <span className="text-volt-light dark:text-volt text-sm">↗</span>
-                  </div>
-                </CircleBox>
-              ))}
-            </div>
-          </div>
-        </article>
-      </main>
+    return (
+      <BlogArticleView
+        blogRef={blogRef}
+        selectedPost={selectedPost}
+        related={related}
+        openPost={openPost}
+        navigate={navigate}
+      />
     );
   }
 
@@ -3208,6 +3124,15 @@ function BlogPage({ blogSlug, openPost, navigate }) {
             onClick={() => openPost(featuredPost.slug)}
             className="blog-anim group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-card p-8 md:p-12 mb-8 cursor-pointer hover:border-volt-light dark:hover:border-volt"
           >
+            {featuredPost.image && (
+              <div className="aspect-[16/7] w-full overflow-hidden rounded-xl mb-7 border border-charcoal/10 dark:border-white/10">
+                <img
+                  src={featuredPost.image}
+                  alt={featuredPost.title}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+            )}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-3 text-[10px] font-extrabold tracking-[0.18em] uppercase mb-5">
@@ -3250,6 +3175,15 @@ function BlogPage({ blogSlug, openPost, navigate }) {
               className="blog-anim group border border-charcoal/15 dark:border-[#F3F6F4]/12 bg-white dark:bg-charcoal-alt p-7 flex flex-col justify-between cursor-pointer hover:border-volt-light dark:hover:border-volt"
             >
               <div>
+                {post.image && (
+                  <div className="aspect-[16/9] w-full overflow-hidden rounded-lg mb-5 border border-charcoal/10 dark:border-white/10">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold tracking-[0.18em] uppercase mb-5">
                   <span className="text-volt-light dark:text-volt">{post.category}</span>
                   <span className="opacity-50">0{idx + 1}</span>
@@ -3847,7 +3781,7 @@ function Footer({ navigate }) {
               <div>
                 <h4 className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-volt-light dark:text-volt mb-4">SERVICES</h4>
                 <ul className="space-y-2.5 text-sm opacity-75">
-                  <li>WordPress &amp; Shopify</li><li>Wix &amp; Squarespace</li><li>Digital Marketing &amp; SEO</li><li>AEO &amp; GEO Optimization</li>
+                  <li>WordPress &amp; Shopify</li><li>Wix &amp; Squarespace</li><li>Digital Marketing &amp; SEO</li><li>AEO &amp; GEO Optimization</li><li>Google Tracking</li><li>GMB Optimization</li>
                 </ul>
               </div>
               <div>
@@ -3930,13 +3864,17 @@ const ROUTE_META = {
     path: '/contact',
     title: 'Contact TOUFIK — Start Your Web or SEO/AEO/GEO Project',
   },
+  '404': {
+    path: '/404',
+    title: '404 — Page Not Found | TOUFIK',
+  },
 };
 
 function resolveRouteFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash;
 
-  if (path === '/wordpress-developer') {
+  if (path === '/wordpress-website-development' || path === '/wordpress-developer') {
     return { page: 'usa-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'wordpress' };
   }
   if (path.startsWith('/wordpress-developer/')) {
@@ -4015,7 +3953,10 @@ function resolveRouteFromLocation() {
     }
   }
   if (path.startsWith('/blog/')) {
-    return { page: 'blog', blogSlug: path.slice('/blog/'.length), divisionKey: null, roleKey: 'cms', serviceSlug: null };
+    const slug = path.slice('/blog/'.length);
+    if (BLOG_POSTS.some((p) => p.slug === slug)) {
+      return { page: 'blog', blogSlug: slug, divisionKey: null, roleKey: 'cms', serviceSlug: null };
+    }
   }
   for (const rKey of Object.keys(SERVICE_ROLES)) {
     const prefix = SERVICE_ROLES[rKey].prefix;
@@ -4030,7 +3971,10 @@ function resolveRouteFromLocation() {
   if (hash === '#/about' || path === '/about') return { page: 'about', blogSlug: null, divisionKey: null, roleKey: 'cms' };
   if (hash === '#/skills' || path === '/skills') return { page: 'skills', blogSlug: null, divisionKey: null, roleKey: 'cms' };
   if (hash === '#/contact' || path === '/contact') return { page: 'contact', blogSlug: null, divisionKey: null, roleKey: 'cms' };
-  return { page: 'home', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  if (path === '/' && !hash.startsWith('#/')) {
+    return { page: 'home', blogSlug: null, divisionKey: null, roleKey: 'cms' };
+  }
+  return { page: '404', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'wordpress' };
 }
 
 function App() {
@@ -4088,7 +4032,9 @@ function App() {
       : page === 'local-seo-dir'
       ? '/local-seo-specialist'
       : page === 'usa-dir'
-      ? '/wordpress-developer'
+      ? '/wordpress-website-development'
+      : page === '404'
+      ? window.location.pathname
       : div
       ? `/${role.prefix}-${divisionKey}`
       : meta.path;
@@ -4127,7 +4073,7 @@ function App() {
       : page === 'local-seo-dir'
       ? 'Remote Local SEO Specialist for US Businesses (50 States) | Md Toufik Hasan'
       : page === 'usa-dir'
-      ? 'Remote WordPress Developer for US Businesses (50 States) | Md Toufik Hasan'
+      ? 'WordPress Website Development | Md Toufik Hasan (TOUFIK)'
       : div
       ? `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`
       : meta.title;
@@ -4164,8 +4110,20 @@ function App() {
       }
     }
 
-    if (window.location.hash) {
+    if (window.location.hash && page !== '404') {
       window.history.replaceState(null, '', targetPath);
+    }
+
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (page === '404') {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'index, follow');
     }
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -4341,6 +4299,9 @@ function App() {
       setBlogSlug(next.blogSlug);
       setDivisionKey(next.divisionKey);
       setRoleKey(next.roleKey || 'cms');
+      setServiceSlug(next.serviceSlug || null);
+      setUsState(next.usState || null);
+      setUsPlatform(next.usPlatform || 'wordpress');
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -4367,7 +4328,7 @@ function App() {
       setBlogSlug(null);
       setDivisionKey(null);
       setServiceSlug(null);
-      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : plat === 'seo' ? '/seo-specialist' : plat === 'aeo' ? '/aeo-specialist' : plat === 'geo' ? '/geo-specialist' : plat === 'local-seo' ? '/local-seo-specialist' : '/wordpress-developer');
+      window.history.pushState(null, '', plat === 'shopify' ? '/shopify-developer' : plat === 'wix' ? '/wix-developer' : plat === 'squarespace' ? '/squarespace-developer' : plat === 'seo' ? '/seo-specialist' : plat === 'aeo' ? '/aeo-specialist' : plat === 'geo' ? '/geo-specialist' : plat === 'local-seo' ? '/local-seo-specialist' : '/wordpress-website-development');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -4434,8 +4395,10 @@ function App() {
         <SkillsPage />
       ) : page === 'blog' ? (
         <BlogPage blogSlug={blogSlug} openPost={openPost} navigate={navigate} />
-      ) : page === 'usa-dir' || page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' || page === 'aeo-dir' || page === 'geo-dir' || page === 'local-seo-dir' ? (
-        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : page === 'aeo-dir' ? 'aeo' : page === 'geo-dir' ? 'geo' : page === 'local-seo-dir' ? 'local-seo' : 'wordpress'} navigateState={navigateState} navigate={navigate} />
+      ) : page === 'usa-dir' ? (
+        <WordPressDevelopmentPage navigate={navigate} />
+      ) : page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' || page === 'aeo-dir' || page === 'geo-dir' || page === 'local-seo-dir' ? (
+        <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : page === 'aeo-dir' ? 'aeo' : page === 'geo-dir' ? 'geo' : 'local-seo'} navigateState={navigateState} navigate={navigate} />
       ) : page === 'us-state' ? (
         <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
       ) : page === 'service' ? (
@@ -4444,6 +4407,8 @@ function App() {
         <DivisionSeoPage divisionKey={divisionKey} roleKey={roleKey} navigate={navigate} />
       ) : page === 'contact' ? (
         <ContactPage />
+      ) : page === '404' ? (
+        <NotFoundPage navigate={navigate} invalidPath={window.location.pathname + window.location.hash} />
       ) : (
         <HomePage navigate={navigate} />
       )}
