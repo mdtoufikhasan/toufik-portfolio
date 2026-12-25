@@ -5,6 +5,9 @@ import { UsaDirectoryPage, UsStateLandingPage, STATE_PAGES_DATA } from './usaSta
 import NotFoundPage from './NotFoundPage.jsx';
 import BlogArticleView from './BlogArticleView.jsx';
 import WordPressDevelopmentPage from './WordPressDevelopmentPage.jsx';
+import AlabamaWordPressPage from './AlabamaWordPressPage.jsx';
+import AlaskaWordPressPage from './AlaskaWordPressPage.jsx';
+import ArizonaWordPressPage from './ArizonaWordPressPage.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -4400,7 +4403,15 @@ function App() {
       ) : page === 'shopify-dir' || page === 'wix-dir' || page === 'squarespace-dir' || page === 'seo-dir' || page === 'aeo-dir' || page === 'geo-dir' || page === 'local-seo-dir' ? (
         <UsaDirectoryPage platform={page === 'shopify-dir' ? 'shopify' : page === 'wix-dir' ? 'wix' : page === 'squarespace-dir' ? 'squarespace' : page === 'seo-dir' ? 'seo' : page === 'aeo-dir' ? 'aeo' : page === 'geo-dir' ? 'geo' : 'local-seo'} navigateState={navigateState} navigate={navigate} />
       ) : page === 'us-state' ? (
-        <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
+        usState === 'alabama' && usPlatform === 'wordpress' ? (
+          <AlabamaWordPressPage navigate={navigate} />
+        ) : usState === 'alaska' && usPlatform === 'wordpress' ? (
+          <AlaskaWordPressPage navigate={navigate} />
+        ) : usState === 'arizona' && usPlatform === 'wordpress' ? (
+          <ArizonaWordPressPage navigate={navigate} />
+        ) : (
+          <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
+        )
       ) : page === 'service' ? (
         <ServiceDetailPage serviceSlug={serviceSlug} navigate={navigate} />
       ) : page === 'division' ? (

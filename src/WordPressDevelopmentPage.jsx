@@ -372,11 +372,17 @@ export default function WordPressDevelopmentPage({ navigate }) {
                     +
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 pt-0 text-xs sm:text-sm text-charcoal/70 dark:text-white/70 leading-relaxed border-t border-charcoal/8 dark:border-white/8 mt-0 pt-3.5">
-                    {item.a}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-5 pt-3.5 text-xs sm:text-sm text-charcoal/70 dark:text-white/70 leading-relaxed border-t border-charcoal/8 dark:border-white/8">
+                      {item.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
