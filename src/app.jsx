@@ -8,6 +8,18 @@ import WordPressDevelopmentPage from './WordPressDevelopmentPage.jsx';
 import AlabamaWordPressPage from './AlabamaWordPressPage.jsx';
 import AlaskaWordPressPage from './AlaskaWordPressPage.jsx';
 import ArizonaWordPressPage from './ArizonaWordPressPage.jsx';
+import ArkansasWordPressPage from './ArkansasWordPressPage.jsx';
+import CaliforniaWordPressPage from './CaliforniaWordPressPage.jsx';
+import ColoradoWordPressPage from './ColoradoWordPressPage.jsx';
+import ConnecticutWordPressPage from './ConnecticutWordPressPage.jsx';
+import DelawareWordPressPage from './DelawareWordPressPage.jsx';
+import FloridaWordPressPage from './FloridaWordPressPage.jsx';
+import GeorgiaWordPressPage from './GeorgiaWordPressPage.jsx';
+import HawaiiWordPressPage from './HawaiiWordPressPage.jsx';
+import IdahoWordPressPage from './IdahoWordPressPage.jsx';
+import IllinoisWordPressPage from './IllinoisWordPressPage.jsx';
+import IndianaWordPressPage from './IndianaWordPressPage.jsx';
+import IowaWordPressPage from './IowaWordPressPage.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -3880,6 +3892,39 @@ function resolveRouteFromLocation() {
   if (path === '/wordpress-website-development' || path === '/wordpress-developer') {
     return { page: 'usa-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'wordpress' };
   }
+  if (path === '/wordpress-website-development-california') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'california', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-colorado') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'colorado', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-connecticut') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'connecticut', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-delaware') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'delaware', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-florida') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'florida', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-georgia') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'georgia', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-hawaii') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'hawaii', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-idaho') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'idaho', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-illinois') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'illinois', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-indiana') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'indiana', usPlatform: 'wordpress' };
+  }
+  if (path === '/wordpress-website-development-iowa') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'iowa', usPlatform: 'wordpress' };
+  }
   if (path.startsWith('/wordpress-developer/')) {
     const st = path.slice('/wordpress-developer/'.length);
     if (STATE_PAGES_DATA[st]) {
@@ -4409,6 +4454,30 @@ function App() {
           <AlaskaWordPressPage navigate={navigate} />
         ) : usState === 'arizona' && usPlatform === 'wordpress' ? (
           <ArizonaWordPressPage navigate={navigate} />
+        ) : usState === 'arkansas' && usPlatform === 'wordpress' ? (
+          <ArkansasWordPressPage navigate={navigate} />
+        ) : usState === 'california' && usPlatform === 'wordpress' ? (
+          <CaliforniaWordPressPage navigate={navigate} />
+        ) : usState === 'colorado' && usPlatform === 'wordpress' ? (
+          <ColoradoWordPressPage navigate={navigate} />
+        ) : usState === 'connecticut' && usPlatform === 'wordpress' ? (
+          <ConnecticutWordPressPage navigate={navigate} />
+        ) : usState === 'delaware' && usPlatform === 'wordpress' ? (
+          <DelawareWordPressPage navigate={navigate} />
+        ) : usState === 'florida' && usPlatform === 'wordpress' ? (
+          <FloridaWordPressPage navigate={navigate} />
+        ) : usState === 'georgia' && usPlatform === 'wordpress' ? (
+          <GeorgiaWordPressPage navigate={navigate} />
+        ) : usState === 'hawaii' && usPlatform === 'wordpress' ? (
+          <HawaiiWordPressPage navigate={navigate} />
+        ) : usState === 'idaho' && usPlatform === 'wordpress' ? (
+          <IdahoWordPressPage navigate={navigate} />
+        ) : usState === 'illinois' && usPlatform === 'wordpress' ? (
+          <IllinoisWordPressPage navigate={navigate} />
+        ) : usState === 'indiana' && usPlatform === 'wordpress' ? (
+          <IndianaWordPressPage navigate={navigate} />
+        ) : usState === 'iowa' && usPlatform === 'wordpress' ? (
+          <IowaWordPressPage navigate={navigate} />
         ) : (
           <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
         )
