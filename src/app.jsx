@@ -20,6 +20,55 @@ import IdahoWordPressPage from './IdahoWordPressPage.jsx';
 import IllinoisWordPressPage from './IllinoisWordPressPage.jsx';
 import IndianaWordPressPage from './IndianaWordPressPage.jsx';
 import IowaWordPressPage from './IowaWordPressPage.jsx';
+import KansasWordPressPage from './KansasWordPressPage.jsx';
+import KentuckyWordPressPage from './KentuckyWordPressPage.jsx';
+import LouisianaWordPressPage from './LouisianaWordPressPage.jsx';
+import MaineWordPressPage from './MaineWordPressPage.jsx';
+import MarylandWordPressPage from './MarylandWordPressPage.jsx';
+import MassachusettsWordPressPage from './MassachusettsWordPressPage.jsx';
+import MichiganWordPressPage from './MichiganWordPressPage.jsx';
+import MinnesotaWordPressPage from './MinnesotaWordPressPage.jsx';
+import MississippiWordPressPage from './MississippiWordPressPage.jsx';
+import MissouriWordPressPage from './MissouriWordPressPage.jsx';
+import MontanaWordPressPage from './MontanaWordPressPage.jsx';
+import NebraskaWordPressPage from './NebraskaWordPressPage.jsx';
+import NevadaWordPressPage from './NevadaWordPressPage.jsx';
+import NewHampshireWordPressPage from './NewHampshireWordPressPage.jsx';
+import NewJerseyWordPressPage from './NewJerseyWordPressPage.jsx';
+import NewMexicoWordPressPage from './NewMexicoWordPressPage.jsx';
+import NewYorkWordPressPage from './NewYorkWordPressPage.jsx';
+import NorthCarolinaWordPressPage from './NorthCarolinaWordPressPage.jsx';
+import NorthDakotaWordPressPage from './NorthDakotaWordPressPage.jsx';
+import OhioWordPressPage from './OhioWordPressPage.jsx';
+import OklahomaWordPressPage from './OklahomaWordPressPage.jsx';
+import OregonWordPressPage from './OregonWordPressPage.jsx';
+import PennsylvaniaWordPressPage from './PennsylvaniaWordPressPage.jsx';
+import RhodeIslandWordPressPage from './RhodeIslandWordPressPage.jsx';
+import SouthCarolinaWordPressPage from './SouthCarolinaWordPressPage.jsx';
+import SouthDakotaWordPressPage from './SouthDakotaWordPressPage.jsx';
+import TennesseeWordPressPage from './TennesseeWordPressPage.jsx';
+import TexasWordPressPage from './TexasWordPressPage.jsx';
+import UtahWordPressPage from './UtahWordPressPage.jsx';
+import VermontWordPressPage from './VermontWordPressPage.jsx';
+import VirginiaWordPressPage from './VirginiaWordPressPage.jsx';
+import WashingtonWordPressPage from './WashingtonWordPressPage.jsx';
+import WestVirginiaWordPressPage from './WestVirginiaWordPressPage.jsx';
+import WisconsinWordPressPage from './WisconsinWordPressPage.jsx';
+import WyomingWordPressPage from './WyomingWordPressPage.jsx';
+import DhakaWordPressPage from './DhakaWordPressPage.jsx';
+import ChattogramWordPressPage from './ChattogramWordPressPage.jsx';
+import RajshahiWordPressPage from './RajshahiWordPressPage.jsx';
+import KhulnaWordPressPage from './KhulnaWordPressPage.jsx';
+import SylhetWordPressPage from './SylhetWordPressPage.jsx';
+import BarishalWordPressPage from './BarishalWordPressPage.jsx';
+import RangpurWordPressPage from './RangpurWordPressPage.jsx';
+import MymensinghWordPressPage from './MymensinghWordPressPage.jsx';
+import DivisionShopifyPage, { SHOPIFY_DIVISION_PAGES } from './DivisionShopifyPage.jsx';
+import DivisionWixPage, { WIX_DIVISION_PAGES } from './DivisionWixPage.jsx';
+import DivisionSquarespacePage, { SQUARESPACE_DIVISION_PAGES } from './DivisionSquarespacePage.jsx';
+import DivisionSeoExpertPage, { SEO_DIVISION_PAGES } from './DivisionSeoExpertPage.jsx';
+import DivisionAeoExpertPage, { AEO_DIVISION_PAGES } from './DivisionAeoExpertPage.jsx';
+import DivisionGeoExpertPage, { GEO_DIVISION_PAGES } from './DivisionGeoExpertPage.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -3925,6 +3974,9 @@ function resolveRouteFromLocation() {
   if (path === '/wordpress-website-development-iowa') {
     return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'iowa', usPlatform: 'wordpress' };
   }
+  if (path === '/wordpress-website-development-kansas' || path === '/wordpress-website-development-kansas/') {
+    return { page: 'us-state', usPlatform: 'wordpress', usState: 'kansas', projectSlug: null, blogSlug: null };
+  }
   if (path.startsWith('/wordpress-developer/')) {
     const st = path.slice('/wordpress-developer/'.length);
     if (STATE_PAGES_DATA[st]) {
@@ -4009,9 +4061,21 @@ function resolveRouteFromLocation() {
   for (const rKey of Object.keys(SERVICE_ROLES)) {
     const prefix = SERVICE_ROLES[rKey].prefix;
     for (const dKey of Object.keys(DIVISION_PAGES)) {
-      if (path === `/${prefix}-${dKey}` || (dKey === 'mymensingh' && path === `/${prefix}-mymensing`)) {
+      if (
+        path === `/${prefix}-${dKey}` ||
+        (dKey === 'mymensingh' && path === `/${prefix}-mymensing`) ||
+        (rKey === 'seo' && path === `/best-seo-expert-in-${dKey}`)
+      ) {
         return { page: 'division', blogSlug: null, divisionKey: dKey, roleKey: rKey };
       }
+    }
+  }
+  for (const dKey of Object.keys(DIVISION_PAGES)) {
+    if (path === `/best-aeo-expert-in-${dKey}` || (dKey === 'mymensingh' && path === '/best-aeo-expert-in-mymensing')) {
+      return { page: 'division', blogSlug: null, divisionKey: dKey, roleKey: 'aeo' };
+    }
+    if (path === `/best-geo-expert-in-${dKey}` || (dKey === 'mymensingh' && path === '/best-geo-expert-in-mymensing')) {
+      return { page: 'division', blogSlug: null, divisionKey: dKey, roleKey: 'geo' };
     }
   }
   if (hash === '#/blog' || path === '/blog') return { page: 'blog', blogSlug: null, divisionKey: null, roleKey: 'cms' };
@@ -4123,7 +4187,35 @@ function App() {
       : page === 'usa-dir'
       ? 'WordPress Website Development | Md Toufik Hasan (TOUFIK)'
       : div
-      ? `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`
+      ? divisionKey === 'dhaka' && roleKey === 'wordpress'
+        ? 'WordPress Developer in Dhaka | Custom Sites & Stores'
+        : divisionKey === 'chattogram' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Chattogram | B2B & WooCommerce'
+        : divisionKey === 'rajshahi' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Rajshahi | Stores & Education'
+        : divisionKey === 'khulna' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Khulna | Corporate Sites & Stores'
+        : divisionKey === 'sylhet' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Sylhet | Hotels, Tours & Dining'
+        : divisionKey === 'barishal' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Barishal | Small Business Sites'
+        : divisionKey === 'rangpur' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Rangpur | Repairs & Online Stores'
+        : divisionKey === 'mymensingh' && roleKey === 'wordpress'
+        ? 'WordPress Developer for Mymensingh | Clinics & Education'
+        : roleKey === 'shopify' && SHOPIFY_DIVISION_PAGES[divisionKey]
+        ? SHOPIFY_DIVISION_PAGES[divisionKey].seoTitle
+        : roleKey === 'wix' && WIX_DIVISION_PAGES[divisionKey]
+        ? WIX_DIVISION_PAGES[divisionKey].seoTitle
+        : roleKey === 'squarespace' && SQUARESPACE_DIVISION_PAGES[divisionKey]
+        ? SQUARESPACE_DIVISION_PAGES[divisionKey].seoTitle
+        : roleKey === 'seo' && SEO_DIVISION_PAGES[divisionKey]
+        ? SEO_DIVISION_PAGES[divisionKey].seoTitle
+        : roleKey === 'aeo' && AEO_DIVISION_PAGES[divisionKey]
+        ? AEO_DIVISION_PAGES[divisionKey].seoTitle
+        : roleKey === 'geo' && GEO_DIVISION_PAGES[divisionKey]
+        ? GEO_DIVISION_PAGES[divisionKey].seoTitle
+        : `${role.title} in ${div.name} — Md Toufik Hasan (TOUFIK)`
       : meta.title;
 
     if (stData) {
@@ -4153,7 +4245,35 @@ function App() {
       if (descMeta) {
         descMeta.setAttribute(
           'content',
-          `Looking for the ${role.title} in ${div.name}? Md Toufik Hasan (TOUFIK) specializes in ${role.desc}`
+          divisionKey === 'dhaka' && roleKey === 'wordpress'
+            ? 'Hire Md Toufik Hasan in Dhaka for Figma to WordPress development, WooCommerce stores and faster business websites your team can update.'
+            : divisionKey === 'chattogram' && roleKey === 'wordpress'
+            ? 'Need a WordPress developer for your Chattogram business? Get a searchable catalog, a wholesale quote process or a WooCommerce store built around your buyers.'
+            : divisionKey === 'rajshahi' && roleKey === 'wordpress'
+            ? 'Work with Md Toufik Hasan on a WordPress site for your Rajshahi business, from seasonal WooCommerce preorders to course pages and admissions inquiries.'
+            : divisionKey === 'khulna' && roleKey === 'wordpress'
+            ? 'Build a WordPress website for a Khulna supplier or service business. Get Figma development, editable product catalogs, WooCommerce and ongoing support.'
+            : divisionKey === 'sylhet' && roleKey === 'wordpress'
+            ? 'Hire a freelance WordPress developer for your Sylhet hotel, travel agency or restaurant. Help guests compare rooms, plan trips and book from a phone.'
+            : divisionKey === 'barishal' && roleKey === 'wordpress'
+            ? 'Launch a WordPress website for your Barishal shop or service business. Get an affordable landing page, a WooCommerce store or help with an existing site.'
+            : divisionKey === 'rangpur' && roleKey === 'wordpress'
+            ? 'Get help with a broken WordPress page, slow WooCommerce checkout or a new business website for Rangpur. Work directly with Md Toufik Hasan.'
+            : divisionKey === 'mymensingh' && roleKey === 'wordpress'
+            ? 'Get a WordPress website for your Mymensingh clinic, school or store. Make doctor schedules, admissions notices and product information easy to update.'
+            : roleKey === 'shopify' && SHOPIFY_DIVISION_PAGES[divisionKey]
+            ? SHOPIFY_DIVISION_PAGES[divisionKey].metaDesc
+            : roleKey === 'wix' && WIX_DIVISION_PAGES[divisionKey]
+            ? WIX_DIVISION_PAGES[divisionKey].metaDesc
+            : roleKey === 'squarespace' && SQUARESPACE_DIVISION_PAGES[divisionKey]
+            ? SQUARESPACE_DIVISION_PAGES[divisionKey].metaDesc
+            : roleKey === 'seo' && SEO_DIVISION_PAGES[divisionKey]
+            ? SEO_DIVISION_PAGES[divisionKey].metaDesc
+            : roleKey === 'aeo' && AEO_DIVISION_PAGES[divisionKey]
+            ? AEO_DIVISION_PAGES[divisionKey].metaDesc
+            : roleKey === 'geo' && GEO_DIVISION_PAGES[divisionKey]
+            ? GEO_DIVISION_PAGES[divisionKey].metaDesc
+            : `Looking for the ${role.title} in ${div.name}? Md Toufik Hasan (TOUFIK) specializes in ${role.desc}`
         );
       }
     }
@@ -4478,13 +4598,113 @@ function App() {
           <IndianaWordPressPage navigate={navigate} />
         ) : usState === 'iowa' && usPlatform === 'wordpress' ? (
           <IowaWordPressPage navigate={navigate} />
+        ) : usState === 'kansas' && usPlatform === 'wordpress' ? (
+          <KansasWordPressPage navigate={navigate} />
+        ) : usState === 'kentucky' && usPlatform === 'wordpress' ? (
+          <KentuckyWordPressPage navigate={navigate} />
+        ) : usState === 'louisiana' && usPlatform === 'wordpress' ? (
+          <LouisianaWordPressPage navigate={navigate} />
+        ) : usState === 'maine' && usPlatform === 'wordpress' ? (
+          <MaineWordPressPage navigate={navigate} />
+        ) : usState === 'maryland' && usPlatform === 'wordpress' ? (
+          <MarylandWordPressPage navigate={navigate} />
+        ) : usState === 'massachusetts' && usPlatform === 'wordpress' ? (
+          <MassachusettsWordPressPage navigate={navigate} />
+        ) : usState === 'michigan' && usPlatform === 'wordpress' ? (
+          <MichiganWordPressPage navigate={navigate} />
+        ) : usState === 'minnesota' && usPlatform === 'wordpress' ? (
+          <MinnesotaWordPressPage navigate={navigate} />
+        ) : usState === 'mississippi' && usPlatform === 'wordpress' ? (
+          <MississippiWordPressPage navigate={navigate} />
+        ) : usState === 'missouri' && usPlatform === 'wordpress' ? (
+          <MissouriWordPressPage navigate={navigate} />
+        ) : usState === 'montana' && usPlatform === 'wordpress' ? (
+          <MontanaWordPressPage navigate={navigate} />
+        ) : usState === 'nebraska' && usPlatform === 'wordpress' ? (
+          <NebraskaWordPressPage navigate={navigate} />
+        ) : usState === 'nevada' && usPlatform === 'wordpress' ? (
+          <NevadaWordPressPage navigate={navigate} />
+        ) : usState === 'new-hampshire' && usPlatform === 'wordpress' ? (
+          <NewHampshireWordPressPage navigate={navigate} />
+        ) : usState === 'new-jersey' && usPlatform === 'wordpress' ? (
+          <NewJerseyWordPressPage navigate={navigate} />
+        ) : usState === 'new-mexico' && usPlatform === 'wordpress' ? (
+          <NewMexicoWordPressPage navigate={navigate} />
+        ) : usState === 'new-york' && usPlatform === 'wordpress' ? (
+          <NewYorkWordPressPage navigate={navigate} />
+        ) : usState === 'north-carolina' && usPlatform === 'wordpress' ? (
+          <NorthCarolinaWordPressPage navigate={navigate} />
+        ) : usState === 'north-dakota' && usPlatform === 'wordpress' ? (
+          <NorthDakotaWordPressPage navigate={navigate} />
+        ) : usState === 'ohio' && usPlatform === 'wordpress' ? (
+          <OhioWordPressPage navigate={navigate} />
+        ) : usState === 'oklahoma' && usPlatform === 'wordpress' ? (
+          <OklahomaWordPressPage navigate={navigate} />
+        ) : usState === 'oregon' && usPlatform === 'wordpress' ? (
+          <OregonWordPressPage navigate={navigate} />
+        ) : usState === 'pennsylvania' && usPlatform === 'wordpress' ? (
+          <PennsylvaniaWordPressPage navigate={navigate} />
+        ) : usState === 'rhode-island' && usPlatform === 'wordpress' ? (
+          <RhodeIslandWordPressPage navigate={navigate} />
+        ) : usState === 'south-carolina' && usPlatform === 'wordpress' ? (
+          <SouthCarolinaWordPressPage navigate={navigate} />
+        ) : usState === 'south-dakota' && usPlatform === 'wordpress' ? (
+          <SouthDakotaWordPressPage navigate={navigate} />
+        ) : usState === 'tennessee' && usPlatform === 'wordpress' ? (
+          <TennesseeWordPressPage navigate={navigate} />
+        ) : usState === 'texas' && usPlatform === 'wordpress' ? (
+          <TexasWordPressPage navigate={navigate} />
+        ) : usState === 'utah' && usPlatform === 'wordpress' ? (
+          <UtahWordPressPage navigate={navigate} />
+        ) : usState === 'vermont' && usPlatform === 'wordpress' ? (
+          <VermontWordPressPage navigate={navigate} />
+        ) : usState === 'virginia' && usPlatform === 'wordpress' ? (
+          <VirginiaWordPressPage navigate={navigate} />
+        ) : usState === 'washington' && usPlatform === 'wordpress' ? (
+          <WashingtonWordPressPage navigate={navigate} />
+        ) : usState === 'west-virginia' && usPlatform === 'wordpress' ? (
+          <WestVirginiaWordPressPage navigate={navigate} />
+        ) : usState === 'wisconsin' && usPlatform === 'wordpress' ? (
+          <WisconsinWordPressPage navigate={navigate} />
+        ) : usState === 'wyoming' && usPlatform === 'wordpress' ? (
+          <WyomingWordPressPage navigate={navigate} />
         ) : (
           <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
         )
       ) : page === 'service' ? (
         <ServiceDetailPage serviceSlug={serviceSlug} navigate={navigate} />
       ) : page === 'division' ? (
-        <DivisionSeoPage divisionKey={divisionKey} roleKey={roleKey} navigate={navigate} />
+        divisionKey === 'dhaka' && roleKey === 'wordpress' ? (
+          <DhakaWordPressPage navigate={navigate} />
+        ) : divisionKey === 'chattogram' && roleKey === 'wordpress' ? (
+          <ChattogramWordPressPage navigate={navigate} />
+        ) : divisionKey === 'rajshahi' && roleKey === 'wordpress' ? (
+          <RajshahiWordPressPage navigate={navigate} />
+        ) : divisionKey === 'khulna' && roleKey === 'wordpress' ? (
+          <KhulnaWordPressPage navigate={navigate} />
+        ) : divisionKey === 'sylhet' && roleKey === 'wordpress' ? (
+          <SylhetWordPressPage navigate={navigate} />
+        ) : divisionKey === 'barishal' && roleKey === 'wordpress' ? (
+          <BarishalWordPressPage navigate={navigate} />
+        ) : divisionKey === 'rangpur' && roleKey === 'wordpress' ? (
+          <RangpurWordPressPage navigate={navigate} />
+        ) : divisionKey === 'mymensingh' && roleKey === 'wordpress' ? (
+          <MymensinghWordPressPage navigate={navigate} />
+        ) : roleKey === 'shopify' && SHOPIFY_DIVISION_PAGES[divisionKey] ? (
+          <DivisionShopifyPage divisionKey={divisionKey} navigate={navigate} />
+        ) : roleKey === 'wix' && WIX_DIVISION_PAGES[divisionKey] ? (
+          <DivisionWixPage divisionKey={divisionKey} navigate={navigate} />
+        ) : roleKey === 'squarespace' && SQUARESPACE_DIVISION_PAGES[divisionKey] ? (
+          <DivisionSquarespacePage divisionKey={divisionKey} navigate={navigate} />
+        ) : roleKey === 'seo' && SEO_DIVISION_PAGES[divisionKey] ? (
+          <DivisionSeoExpertPage divisionKey={divisionKey} navigate={navigate} />
+        ) : roleKey === 'aeo' && AEO_DIVISION_PAGES[divisionKey] ? (
+          <DivisionAeoExpertPage divisionKey={divisionKey} navigate={navigate} />
+        ) : roleKey === 'geo' && GEO_DIVISION_PAGES[divisionKey] ? (
+          <DivisionGeoExpertPage divisionKey={divisionKey} navigate={navigate} />
+        ) : (
+          <DivisionSeoPage divisionKey={divisionKey} roleKey={roleKey} navigate={navigate} />
+        )
       ) : page === 'contact' ? (
         <ContactPage />
       ) : page === '404' ? (
