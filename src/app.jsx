@@ -69,6 +69,30 @@ import DivisionSquarespacePage, { SQUARESPACE_DIVISION_PAGES } from './DivisionS
 import DivisionSeoExpertPage, { SEO_DIVISION_PAGES } from './DivisionSeoExpertPage.jsx';
 import DivisionAeoExpertPage, { AEO_DIVISION_PAGES } from './DivisionAeoExpertPage.jsx';
 import DivisionGeoExpertPage, { GEO_DIVISION_PAGES } from './DivisionGeoExpertPage.jsx';
+import AlabamaShopifyPage from './AlabamaShopifyPage.jsx';
+import AlaskaShopifyPage from './AlaskaShopifyPage.jsx';
+import ArizonaShopifyPage from './ArizonaShopifyPage.jsx';
+import ArkansasShopifyPage from './ArkansasShopifyPage.jsx';
+import CaliforniaShopifyPage from './CaliforniaShopifyPage.jsx';
+import ColoradoShopifyPage from './ColoradoShopifyPage.jsx';
+import ConnecticutShopifyPage from './ConnecticutShopifyPage.jsx';
+import DelawareShopifyPage from './DelawareShopifyPage.jsx';
+import FloridaShopifyPage from './FloridaShopifyPage.jsx';
+import GeorgiaShopifyPage from './GeorgiaShopifyPage.jsx';
+import HawaiiShopifyPage from './HawaiiShopifyPage.jsx';
+import IdahoShopifyPage from './IdahoShopifyPage.jsx';
+import IllinoisShopifyPage from './IllinoisShopifyPage.jsx';
+import IndianaShopifyPage from './IndianaShopifyPage.jsx';
+import IowaShopifyPage from './IowaShopifyPage.jsx';
+import KansasShopifyPage from './KansasShopifyPage.jsx';
+import KentuckyShopifyPage from './KentuckyShopifyPage.jsx';
+import LouisianaShopifyPage from './LouisianaShopifyPage.jsx';
+import MaineShopifyPage from './MaineShopifyPage.jsx';
+import MarylandShopifyPage from './MarylandShopifyPage.jsx';
+import MassachusettsShopifyPage from './MassachusettsShopifyPage.jsx';
+import MichiganShopifyPage from './MichiganShopifyPage.jsx';
+import MinnesotaShopifyPage from './MinnesotaShopifyPage.jsx';
+import MississippiShopifyPage from './MississippiShopifyPage.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -3986,6 +4010,78 @@ function resolveRouteFromLocation() {
   if (path === '/shopify-developer') {
     return { page: 'shopify-dir', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: null, usPlatform: 'shopify' };
   }
+  if (path === '/shopify-website-development-alabama' || path === '/shopify-website-development-alabama/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'alabama', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-alaska' || path === '/shopify-website-development-alaska/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'alaska', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-arizona' || path === '/shopify-website-development-arizona/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'arizona', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-arkansas' || path === '/shopify-website-development-arkansas/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'arkansas', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-california' || path === '/shopify-website-development-california/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'california', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-colorado' || path === '/shopify-website-development-colorado/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'colorado', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-connecticut' || path === '/shopify-website-development-connecticut/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'connecticut', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-delaware' || path === '/shopify-website-development-delaware/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'delaware', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-florida' || path === '/shopify-website-development-florida/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'florida', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-georgia' || path === '/shopify-website-development-georgia/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'georgia', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-hawaii' || path === '/shopify-website-development-hawaii/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'hawaii', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-idaho' || path === '/shopify-website-development-idaho/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'idaho', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-illinois' || path === '/shopify-website-development-illinois/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'illinois', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-indiana' || path === '/shopify-website-development-indiana/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'indiana', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-iowa' || path === '/shopify-website-development-iowa/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'iowa', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-kansas' || path === '/shopify-website-development-kansas/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'kansas', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-kentucky' || path === '/shopify-website-development-kentucky/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'kentucky', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-louisiana' || path === '/shopify-website-development-louisiana/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'louisiana', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-maine' || path === '/shopify-website-development-maine/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'maine', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-maryland' || path === '/shopify-website-development-maryland/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'maryland', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-massachusetts' || path === '/shopify-website-development-massachusetts/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'massachusetts', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-michigan' || path === '/shopify-website-development-michigan/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'michigan', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-minnesota' || path === '/shopify-website-development-minnesota/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'minnesota', usPlatform: 'shopify' };
+  }
+  if (path === '/shopify-website-development-mississippi' || path === '/shopify-website-development-mississippi/') {
+    return { page: 'us-state', blogSlug: null, divisionKey: null, roleKey: 'cms', serviceSlug: null, usState: 'mississippi', usPlatform: 'shopify' };
+  }
   if (path.startsWith('/shopify-developer/')) {
     const st = path.slice('/shopify-developer/'.length);
     if (STATE_PAGES_DATA[st]) {
@@ -4156,7 +4252,55 @@ function App() {
       ? `${srv.title} — Md Toufik Hasan (TOUFIK)`
       : stData
       ? isShopifyUs
-        ? `Shopify Developer Serving ${stData.name} | Md Toufik Hasan`
+        ? stData.slug === 'alabama'
+          ? 'Shopify Website Development Alabama | Toufik Hasan'
+          : stData.slug === 'alaska'
+          ? 'Shopify Website Development Alaska | Toufik Hasan'
+          : stData.slug === 'arizona'
+          ? 'Shopify Website Development Arizona | Toufik Hasan'
+          : stData.slug === 'arkansas'
+          ? 'Shopify Website Development Arkansas | Toufik Hasan'
+          : stData.slug === 'california'
+          ? 'Shopify Website Development California | Toufik Hasan'
+          : stData.slug === 'colorado'
+          ? 'Shopify Website Development Colorado | Toufik Hasan'
+          : stData.slug === 'connecticut'
+          ? 'Shopify Website Development Connecticut | Toufik Hasan'
+          : stData.slug === 'delaware'
+          ? 'Shopify Website Development Delaware | Toufik Hasan'
+          : stData.slug === 'florida'
+          ? 'Shopify Website Development Florida | Toufik Hasan'
+          : stData.slug === 'georgia'
+          ? 'Shopify Website Development Georgia | Toufik Hasan'
+          : stData.slug === 'hawaii'
+          ? 'Shopify Website Development Hawaii | Toufik Hasan'
+          : stData.slug === 'idaho'
+          ? 'Shopify Website Development Idaho | Toufik Hasan'
+          : stData.slug === 'illinois'
+          ? 'Shopify Website Development Illinois | Toufik Hasan'
+          : stData.slug === 'indiana'
+          ? 'Shopify Website Development Indiana | Toufik Hasan'
+          : stData.slug === 'iowa'
+          ? 'Shopify Website Development Iowa | Toufik Hasan'
+          : stData.slug === 'kansas'
+          ? 'Shopify Website Development Kansas | Toufik Hasan'
+          : stData.slug === 'kentucky'
+          ? 'Shopify Website Development Kentucky | Toufik Hasan'
+          : stData.slug === 'louisiana'
+          ? 'Shopify Website Development Louisiana | Toufik Hasan'
+          : stData.slug === 'maine'
+          ? 'Shopify Website Development Maine | Toufik Hasan'
+          : stData.slug === 'maryland'
+          ? 'Shopify Website Development Maryland | Toufik Hasan'
+          : stData.slug === 'massachusetts'
+          ? 'Shopify Website Development Massachusetts | Toufik Hasan'
+          : stData.slug === 'michigan'
+          ? 'Shopify Website Development Michigan | Toufik Hasan'
+          : stData.slug === 'minnesota'
+          ? 'Shopify Website Development Minnesota | Toufik Hasan'
+          : stData.slug === 'mississippi'
+          ? 'Shopify Website Development Mississippi | Toufik Hasan'
+          : `Shopify Developer Serving ${stData.name} | Md Toufik Hasan`
         : isWixUs
         ? `Wix Developer Serving ${stData.name} | Md Toufik Hasan`
         : isSquarespaceUs
@@ -4224,7 +4368,55 @@ function App() {
         descMeta.setAttribute(
           'content',
           isShopifyUs
-            ? `Looking for a remote Shopify developer serving ${stData.name} businesses? Custom Shopify D2C storefronts, Liquid sections, and CRO by Md Toufik Hasan.`
+            ? stData.slug === 'alabama'
+              ? 'Hire a freelance Shopify developer for Alabama businesses. Get custom store design, theme development, migration, speed optimization and ongoing support.'
+              : stData.slug === 'alaska'
+              ? 'Hire a freelance Shopify developer for Alaska businesses. Get custom Shopify store design, shipping setup, migration, SEO and speed optimization.'
+              : stData.slug === 'arizona'
+              ? 'Hire a freelance Shopify developer for Arizona businesses. Get custom Shopify website design, store setup, theme customization, SEO and speed optimization.'
+              : stData.slug === 'arkansas'
+              ? 'Hire a freelance Shopify developer for Arkansas businesses. Get custom store design, wholesale solutions, theme development, migration, SEO and ongoing support.'
+              : stData.slug === 'california'
+              ? 'Hire a freelance Shopify developer for California businesses. Get custom Shopify website design, theme customization, store redesign, SEO and speed optimization.'
+              : stData.slug === 'colorado'
+              ? 'Hire a freelance Shopify developer for Colorado businesses. Get custom store design, advanced product filtering, theme development, SEO and speed optimization.'
+              : stData.slug === 'connecticut'
+              ? 'Hire a freelance Shopify developer for Connecticut businesses. Get custom store design, product personalization, theme development, SEO and speed optimization.'
+              : stData.slug === 'delaware'
+              ? 'Hire a freelance Shopify developer for Delaware businesses. Get custom store design, gift shop development, theme customization, migration and SEO services.'
+              : stData.slug === 'florida'
+              ? 'Hire a freelance Shopify developer for Florida businesses. Get custom store design, apparel website development, theme customization, SEO and speed optimization.'
+              : stData.slug === 'georgia'
+              ? 'Hire a freelance Shopify developer for Georgia businesses. Get custom store design, shoppable lookbooks, theme development, migration and SEO services.'
+              : stData.slug === 'hawaii'
+              ? 'Hire a freelance Shopify developer for Hawaii businesses. Get custom store design, subscription setup, theme development, migration, SEO and speed optimization.'
+              : stData.slug === 'idaho'
+              ? 'Hire a freelance Shopify developer for Idaho businesses. Get custom store design, product compatibility features, theme development, SEO and optimization.'
+              : stData.slug === 'illinois'
+              ? 'Hire a freelance Shopify developer for Illinois businesses. Get custom store design, B2B development, theme customization, migration, SEO and speed optimization.'
+              : stData.slug === 'indiana'
+              ? 'Hire a freelance Shopify developer for Indiana businesses. Get custom store design, parts catalog development, theme customization, SEO and speed optimization.'
+              : stData.slug === 'iowa'
+              ? 'Hire a freelance Shopify developer for Iowa businesses. Get custom store design, local pickup setup, theme development, migration, SEO and speed optimization.'
+              : stData.slug === 'kansas'
+              ? 'Hire a freelance Shopify developer for Kansas businesses. Get custom store design, quote request setup, theme development, migration and SEO services.'
+              : stData.slug === 'kentucky'
+              ? 'Hire a freelance Shopify developer for Kentucky businesses. Get custom store design, size guide customization, theme development, SEO and speed optimization.'
+              : stData.slug === 'louisiana'
+              ? 'Hire a freelance Shopify developer for Louisiana businesses. Get custom store design, preorder setup, theme development, migration, SEO and speed optimization.'
+              : stData.slug === 'maine'
+              ? 'Hire a freelance Shopify developer for Maine businesses. Get custom store design, delivery date setup, theme development, migration and SEO services.'
+              : stData.slug === 'maryland'
+              ? 'Hire a freelance Shopify developer for Maryland businesses. Get custom store design, marine eCommerce solutions, theme development, SEO and optimization.'
+              : stData.slug === 'massachusetts'
+              ? 'Hire a freelance Shopify developer for Massachusetts businesses. Get custom store design, digital product setup, theme development, SEO and optimization.'
+              : stData.slug === 'michigan'
+              ? 'Hire a freelance Shopify developer for Michigan businesses. Get custom store design, vehicle fitment filters, theme development, SEO and speed optimization.'
+              : stData.slug === 'minnesota'
+              ? 'Hire a freelance Shopify developer for Minnesota businesses. Get custom clothing store design, theme development, migration, SEO and speed optimization.'
+              : stData.slug === 'mississippi'
+              ? 'Hire a freelance Shopify developer for Mississippi businesses. Get custom furniture store design, theme development, migration, SEO and speed optimization.'
+              : `Looking for a remote Shopify developer serving ${stData.name} businesses? Custom Shopify D2C storefronts, Liquid sections, and CRO by Md Toufik Hasan.`
             : isWixUs
             ? `Looking for a remote Wix & Wix Studio developer serving ${stData.name} businesses? Custom Wix design, CMS, and mobile optimization by Md Toufik Hasan.`
             : isSquarespaceUs
@@ -4668,6 +4860,54 @@ function App() {
           <WisconsinWordPressPage navigate={navigate} />
         ) : usState === 'wyoming' && usPlatform === 'wordpress' ? (
           <WyomingWordPressPage navigate={navigate} />
+        ) : usState === 'alabama' && usPlatform === 'shopify' ? (
+          <AlabamaShopifyPage navigate={navigate} />
+        ) : usState === 'alaska' && usPlatform === 'shopify' ? (
+          <AlaskaShopifyPage navigate={navigate} />
+        ) : usState === 'arizona' && usPlatform === 'shopify' ? (
+          <ArizonaShopifyPage navigate={navigate} />
+        ) : usState === 'arkansas' && usPlatform === 'shopify' ? (
+          <ArkansasShopifyPage navigate={navigate} />
+        ) : usState === 'california' && usPlatform === 'shopify' ? (
+          <CaliforniaShopifyPage navigate={navigate} />
+        ) : usState === 'colorado' && usPlatform === 'shopify' ? (
+          <ColoradoShopifyPage navigate={navigate} />
+        ) : usState === 'connecticut' && usPlatform === 'shopify' ? (
+          <ConnecticutShopifyPage navigate={navigate} />
+        ) : usState === 'delaware' && usPlatform === 'shopify' ? (
+          <DelawareShopifyPage navigate={navigate} />
+        ) : usState === 'florida' && usPlatform === 'shopify' ? (
+          <FloridaShopifyPage navigate={navigate} />
+        ) : usState === 'georgia' && usPlatform === 'shopify' ? (
+          <GeorgiaShopifyPage navigate={navigate} />
+        ) : usState === 'hawaii' && usPlatform === 'shopify' ? (
+          <HawaiiShopifyPage navigate={navigate} />
+        ) : usState === 'idaho' && usPlatform === 'shopify' ? (
+          <IdahoShopifyPage navigate={navigate} />
+        ) : usState === 'illinois' && usPlatform === 'shopify' ? (
+          <IllinoisShopifyPage navigate={navigate} />
+        ) : usState === 'indiana' && usPlatform === 'shopify' ? (
+          <IndianaShopifyPage navigate={navigate} />
+        ) : usState === 'iowa' && usPlatform === 'shopify' ? (
+          <IowaShopifyPage navigate={navigate} />
+        ) : usState === 'kansas' && usPlatform === 'shopify' ? (
+          <KansasShopifyPage navigate={navigate} />
+        ) : usState === 'kentucky' && usPlatform === 'shopify' ? (
+          <KentuckyShopifyPage navigate={navigate} />
+        ) : usState === 'louisiana' && usPlatform === 'shopify' ? (
+          <LouisianaShopifyPage navigate={navigate} />
+        ) : usState === 'maine' && usPlatform === 'shopify' ? (
+          <MaineShopifyPage navigate={navigate} />
+        ) : usState === 'maryland' && usPlatform === 'shopify' ? (
+          <MarylandShopifyPage navigate={navigate} />
+        ) : usState === 'massachusetts' && usPlatform === 'shopify' ? (
+          <MassachusettsShopifyPage navigate={navigate} />
+        ) : usState === 'michigan' && usPlatform === 'shopify' ? (
+          <MichiganShopifyPage navigate={navigate} />
+        ) : usState === 'minnesota' && usPlatform === 'shopify' ? (
+          <MinnesotaShopifyPage navigate={navigate} />
+        ) : usState === 'mississippi' && usPlatform === 'shopify' ? (
+          <MississippiShopifyPage navigate={navigate} />
         ) : (
           <UsStateLandingPage stateSlug={usState} platform={usPlatform} navigate={navigate} navigateState={navigateState} projects={ARCHIVE_PROJECTS} />
         )
