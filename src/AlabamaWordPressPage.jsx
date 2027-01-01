@@ -1,907 +1,770 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { CircleButton, CircleBox } from './app.jsx';
+import React from 'react';
 
-const WHY_WORDPRESS_POINTS = [
-  {
-    title: 'You control your content',
-    desc: 'add services, photos and articles from a visual editor.',
-  },
-  {
-    title: 'It grows with you',
-    desc: 'new pages and features can be added without starting over.',
-  },
-  {
-    title: 'Wide tool support',
-    desc: 'forms, booking, payments and email tools connect through plugins.',
-  },
-  {
-    title: 'Search friendly',
-    desc: 'you can edit page titles, headings, URLs and descriptions.',
-  },
-];
-
-const WP_SERVICES = [
-  {
-    num: '01',
-    tag: 'STRATEGY & UI',
-    title: 'WordPress Website Design',
-    desc: 'WordPress website design for Alabama businesses starts with your customers: what they need to know and what you want them to do next. I plan the page structure, design the layout, and build it so your team can update content without editing code.',
-    featured: true,
-  },
-  {
-    num: '02',
-    tag: 'BUILD',
-    title: 'New Website Development',
-    desc: 'I build business websites with WordPress, using tools such as Elementor and ACF Pro where they fit the project.',
-    featured: false,
-  },
-  {
-    num: '03',
-    tag: 'MODERNIZE',
-    title: 'Website Redesign',
-    desc: 'If your site looks dated, is hard to use on a phone, or no longer reflects your services, I can redesign it while planning how to keep pages that already bring search traffic.',
-    featured: false,
-  },
-  {
-    num: '04',
-    tag: 'PERFORMANCE',
-    title: 'Speed Optimization',
-    desc: 'Slow pages frustrate visitors. I review images, scripts, plugins and Core Web Vitals, then fix the issues found. Results depend on your hosting, theme and third-party tools.',
-    featured: false,
-  },
-];
-
-const SMALL_BIZ_POINTS = [
-  'Clear pages for each main service',
-  'A layout that is easy to use on mobile',
-  'A contact or quote form, plus tap-to-call links',
-  'Basic on-page SEO, such as page titles, headings and descriptions',
-  'A content editor your team can manage',
-];
-
-const WEBSITE_SHOULD_DO = [
-  { label: 'Home', desc: 'your main offer and a clear next step.' },
-  { label: 'Service pages', desc: 'one page per service, with details customers ask about.' },
-  { label: 'About', desc: 'who you are and how you work.' },
-  { label: 'Proof', desc: 'real projects, photos and genuine reviews.' },
-  { label: 'Contact', desc: 'a short form, phone link, email and business hours.' },
-];
-
-const STORE_COVERS = [
-  'Product categories, product pages and variations such as size or color',
-  'Cart, checkout and payment gateway setup',
-  'Shipping and tax settings based on the rules you or your accountant provide',
-  'Order emails and a test order before launch',
-  'A walkthrough on adding products and managing orders',
-];
-
-const SPEED_SEO_PILLARS = [
-  {
-    num: '01',
-    title: 'Speed',
-    desc: 'compressed images, fewer unnecessary plugins, caching and Core Web Vitals checks.',
-  },
-  {
-    num: '02',
-    title: 'On-page SEO',
-    desc: 'one clear H1, organized headings, unique titles and descriptions, image alt text and internal links.',
-  },
-  {
-    num: '03',
-    title: 'Tracking',
-    desc: 'Google Search Console and analytics setup so you can see how people find you.',
-  },
-];
-
-const WHY_WORK_WITH_ME = [
-  {
-    metric: '1:1',
-    title: 'Direct communication',
-    desc: 'you talk to the person building your site.',
-  },
-  {
-    metric: '450+',
-    title: 'Experience',
-    desc: '3+ years and 450+ completed projects.',
-  },
-  {
-    metric: 'SEO + DEV',
-    title: 'Development plus SEO',
-    desc: 'search basics are considered while the site is built. Rankings are never guaranteed.',
-  },
-  {
-    metric: '11–12H',
-    title: 'Remote, with a clear schedule',
-    desc: 'Dhaka is 11 hours ahead of Alabama in summer and 12 in winter. Calls can be booked for your morning or evening.',
-  },
-];
-
-const SELECTED_PROJECTS = [
-  {
-    name: 'Car Express Transport',
-    tag: 'WORDPRESS · QUOTE CALCULATOR',
-    desc: 'auto transport website with an instant shipping quote calculator.',
-    image: '/assets/car-express-transport.jpg',
-  },
-  {
-    name: 'First Choice Tax Pros',
-    tag: 'WORDPRESS · BOOKING & REVIEWS',
-    desc: 'tax advisory website with appointment booking and Google reviews.',
-    image: '/assets/first-choice-tax-pros.jpg',
-  },
-  {
-    name: 'Landmark Homecare',
-    tag: 'WORDPRESS · CONSULTATION',
-    desc: 'home care website with consultation booking.',
-    image: '/assets/landmark-homecare.jpg',
-  },
-];
-
-const PROCESS_STEPS = [
-  { step: '01', title: 'Discovery', desc: 'your goals, customers and current site.' },
-  { step: '02', title: 'Scope', desc: 'pages, features, timeline and price in writing.' },
-  { step: '03', title: 'Design', desc: 'layout for your review.' },
-  { step: '04', title: 'Development', desc: 'the approved design built in WordPress.' },
-  { step: '05', title: 'Testing', desc: 'mobile, forms, links and speed.' },
-  { step: '06', title: 'Launch', desc: 'publishing and final checks.' },
-  { step: '07', title: 'Support', desc: 'help after launch under agreed terms.' },
-];
-
-const FAQS = [
-  {
-    q: 'How much does a WordPress website cost?',
-    a: 'It depends on the number of pages, custom design, features, online selling and content. If you need an affordable WordPress developer in Alabama, we can start with the essential pages and add features later. You get a written quote before work begins.',
-  },
-  {
-    q: 'How long does a project take?',
-    a: 'Timelines depend on scope and how quickly content and feedback arrive. You receive an estimate with your quote.',
-  },
-  {
-    q: 'Are you located in Alabama?',
-    a: 'No. I am based in Dhaka, Bangladesh, and work with clients remotely.',
-  },
-  {
-    q: 'Will I own my website?',
-    a: 'Your domain, hosting account and website content should be in your name. Licenses for premium themes and plugins are agreed in the project scope.',
-  },
-  {
-    q: 'Do you provide support after launch?',
-    a: 'Yes. Post-launch support terms, what is included, and ongoing maintenance options are agreed clearly in your project scope.',
-  },
-  {
-    q: 'Can you improve my current website instead of rebuilding it?',
-    a: 'Often, yes. I review the theme, plugins, speed and content first, then recommend a repair, redesign or rebuild.',
-  },
-  {
-    q: 'What do you need from me to start?',
-    a: 'Your goals, service list, logo, photos, any existing website access and examples of sites you like.',
-  },
-  {
-    q: 'Can I update the website myself?',
-    a: 'Yes. WordPress has a visual editor, and you can edit text, images and posts after handover.',
-  },
-  {
-    q: 'How do we communicate across time zones?',
-    a: 'By email, WhatsApp and scheduled calls, at times that suit your morning or evening.',
-  },
-];
+const TAL_CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap');
+.tal{--bg:#F5F8F6;--card:#FFFFFF;--alt:#EAF0EC;--ink:#111412;--line:rgba(22,24,23,.12);--txt:#161817;--mute:#4B524E;--volt:#CAFB3D;--volt-deep:#B2E326;--volt-txt:#5A7A00;--row-bg:#161817;--row-txt:#F3F6F4;--row-mute:#B9C2BC;--row-dot:#CAFB3D;width:100%;overflow:clip;background:var(--bg);color:var(--txt);font:400 17px/1.65 Manrope,Arial,sans-serif;transition:background .25s ease,color .25s ease}
+.dark .tal{--bg:#161817;--card:#1F2220;--alt:#1B1E1C;--ink:#111412;--line:#2E3330;--txt:#F3F6F4;--mute:#B9C2BC;--volt:#CAFB3D;--volt-deep:#B2E326;--volt-txt:#CAFB3D;--row-bg:#F3F6F4;--row-txt:#111412;--row-mute:#353A37;--row-dot:#111412}
+.tal *{box-sizing:border-box}
+.tal h1,.tal h2,.tal h3{font-family:Unbounded,Arial,sans-serif;color:inherit;line-height:1.2;letter-spacing:-.02em}
+.tal h1{font-size:clamp(34px,5.6vw,76px);font-weight:800;line-height:1.08}
+.tal h2{font-size:clamp(26px,3.4vw,44px);font-weight:600;max-width:20em}
+.tal h3{font-size:19px;font-weight:600}
+.tal p{max-width:65ch;color:var(--mute)}
+.tal ul,.tal ol{list-style:none;margin:0;padding:0}
+.tal li{position:relative;padding-left:22px}
+.tal li:before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--volt-txt)}
+.tal section{padding:clamp(56px,8vw,112px) max(20px,calc(50% - 720px))}
+.tal .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--volt-txt);margin-bottom:14px}
+.tal .lead{margin-top:18px;font-size:19px}
+.tal .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.tal a.btn{display:inline-block;padding:15px 30px;border:1.5px solid currentColor;border-radius:99px;color:inherit;font-weight:700;text-decoration:none;text-align:center;transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease}
+.tal a.btn.fill{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.tal a.btn:hover{background:var(--volt-deep);border-color:var(--volt-deep);color:var(--ink);transform:translateY(-2px)}
+.tal a:focus-visible,.tal summary:focus-visible{outline:3px solid var(--volt-txt);outline-offset:3px}
+.tal .hero{position:relative;text-align:center;padding-top:calc(90px + clamp(48px,7vw,96px));background:linear-gradient(180deg,rgba(245,248,246,.88) 0%,rgba(245,248,246,.82) 55%,var(--bg) 100%),url('/assets/alabama-wp-showcase.jpg') center/cover no-repeat}
+.dark .tal .hero{background:linear-gradient(180deg,rgba(22,24,23,.80) 0%,rgba(22,24,23,.68) 45%,var(--bg) 100%),radial-gradient(ellipse at 50% 0,rgba(202,251,61,.16) 0,transparent 60%),url('/assets/alabama-wp-showcase.jpg') center/cover no-repeat}
+.tal .hero p{margin-left:auto;margin-right:auto}
+.tal .hero .btns{justify-content:center}
+.tal .hero h1 em{display:block;font-style:normal;font-size:1.65em;color:transparent;-webkit-text-stroke:2px var(--volt-txt)}
+.tal .path{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.tal .path div{padding:28px 22px;border-radius:24px;background:var(--ink);color:#F3F6F4;font:600 18px/1.4 Unbounded,sans-serif;transform:rotate(-2.5deg);transition:transform .25s ease}
+.dark .tal .path div{background:var(--txt);color:var(--ink)}
+.tal .path div:hover{transform:rotate(0deg) translateY(-4px)}
+.tal .path div:nth-child(2){background:var(--volt);color:var(--ink);transform:translateY(-14px)}
+.tal .path div:nth-child(2):hover{transform:translateY(-18px)}
+.tal .path div:nth-child(3){background:var(--card);color:var(--volt-txt);border:1.5px solid var(--volt-txt);transform:rotate(2.5deg)}
+.tal .path div:nth-child(3):hover{transform:rotate(0deg) translateY(-4px)}
+.tal .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:52px}
+.tal .tags li{border:1px solid var(--line);border-radius:99px;padding:8px 20px;background:var(--card);transition:border-color .22s ease,color .22s ease}
+.tal .tags li:hover{border-color:var(--volt-txt);color:var(--volt-txt)}
+.tal .tags li:before{display:none}
+.tal .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.tal .grid>div,.tal .box,.tal ol li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.tal .grid>div:hover,.tal .box:hover,.tal ol li:hover{transform:translateY(-4px);border-color:var(--volt-txt);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.dark .tal .grid>div:hover,.dark .tal .box:hover,.dark .tal ol li:hover{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.tal .grid p{margin-top:12px}
+.tal .bento{grid-template-columns:repeat(6,1fr)}
+.tal .bento>div{grid-column:span 2}
+.tal .bento>div:nth-child(1),.tal .bento>div:nth-child(6){grid-column:span 4}
+.tal .bento>div:nth-child(1){background:var(--volt);border:0;color:var(--ink)}
+.tal .bento>div:nth-child(1) p{color:var(--ink);opacity:.85}
+.tal .bento>div:nth-child(1):hover{box-shadow:0 20px 45px rgba(202,251,61,.25)}
+.tal .bento>div:nth-child(6){background:var(--card);border:1.5px solid var(--volt-txt)}
+.tal .bento>div:nth-child(6) h3{color:var(--volt-txt)}
+.tal .split{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.tal .sage{background:var(--alt)}
+.tal .row{position:sticky;top:72px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;padding:40px;margin-top:24px;border-radius:28px;background:var(--row-bg);color:var(--row-txt);min-height:270px;box-shadow:0 -14px 36px rgba(0,0,0,.18)}
+.dark .tal .row{box-shadow:0 -14px 36px rgba(0,0,0,.45)}
+.tal .row:nth-child(2){top:88px;background:var(--card);color:var(--txt);border:1.5px solid var(--volt-txt)}
+.tal .row:nth-child(2) p{color:var(--mute)}
+.tal .row:nth-child(2) small{color:var(--volt-txt)}
+.tal .row:nth-child(2) li:before{background:var(--volt-txt)}
+.tal .row:nth-child(3){top:104px;background:var(--volt);color:var(--ink)}
+.tal .row:nth-child(4){top:120px}
+.tal .row:nth-child(5){top:136px;background:var(--card);color:var(--txt);border:1.5px solid var(--volt-txt)}
+.tal .row:nth-child(5) p{color:var(--mute)}
+.tal .row:nth-child(5) small{color:var(--volt-txt)}
+.tal .row:nth-child(5) li:before{background:var(--volt-txt)}
+.tal .row p{color:var(--row-mute)}
+.tal .row li:before{background:var(--row-dot)}
+.tal .row:nth-child(3) p{color:var(--ink);opacity:.88}
+.tal .row:nth-child(3) li:before{background:var(--ink)}
+.tal .row small{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.tal .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.tal .box h3{margin-bottom:16px}
+.tal .box.before{opacity:.82}
+.tal .box.before li:before{background:#6B736E}
+.tal .box.after{border:2px solid var(--volt-txt);box-shadow:0 20px 50px rgba(202,251,61,.08)}
+.tal .badge{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:99px;background:var(--volt);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.tal .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.tal .flow li{padding:18px;border-radius:99px;background:var(--volt);color:var(--ink);font-weight:800;text-align:center}
+.tal .flow li:before{display:none}
+.tal .work{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.tal .work h3{font-size:clamp(22px,2.6vw,32px)}
+.tal .work a{margin-top:auto}
+.tal ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;counter-reset:s}
+.tal ol li{counter-increment:s}
+.tal ol li:before{content:counter(s);position:static;display:block;width:auto;height:auto;background:none;font:800 60px/1.2 Unbounded,sans-serif;color:var(--volt-txt)}
+.tal .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.tal .plans .box{display:flex;flex-direction:column;gap:16px}
+.tal .plans a{margin-top:auto}
+.tal details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 28px;margin:0 auto 12px;max-width:1040px;text-align:left;transition:border-color .22s ease}
+.tal details[open]{border-color:var(--volt-txt)}
+.tal summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tal summary::-webkit-details-marker{display:none}
+.tal summary:after{content:"+";flex-shrink:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--alt);border:1px solid var(--line);color:var(--txt);font-size:20px;font-weight:700;line-height:1;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+.tal details[open] summary:after{background:var(--volt);border-color:var(--volt);color:var(--ink);transform:rotate(45deg)}
+.tal details p{max-width:none;padding-bottom:22px;border-top:1px solid var(--line);padding-top:16px}
+.tal .faq-sec{text-align:center}
+.tal .faq-sec h2{margin-left:auto;margin-right:auto}
+.tal .clay{background:var(--volt);color:var(--ink);text-align:center}
+.tal .clay .eyebrow{color:rgba(17,20,18,.75)}
+.tal .clay h2,.tal .clay p{margin-left:auto;margin-right:auto;color:var(--ink)}
+.tal .clay .btns{justify-content:center}
+.tal .clay a.btn.fill{background:var(--ink);border-color:var(--ink);color:#F3F6F4}
+.tal .clay a.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--volt)}
+@media(max-width:900px){.tal .split,.tal .grid,.tal .two,.tal .plans,.tal ol,.tal .flow,.tal .path,.tal .row{grid-template-columns:1fr}.tal .bento>div:nth-child(n){grid-column:auto}.tal .row{position:static;padding:28px;gap:18px}.tal .hero{padding-top:calc(64px + clamp(40px,6vw,72px))}.tal .hero h1 em{-webkit-text-stroke:1.5px var(--volt-txt)}}
+`;
 
 export default function AlabamaWordPressPage({ navigate }) {
-  const pageRef = useRef(null);
-  const [openFaq, setOpenFaq] = useState(0);
-
-  useEffect(() => {
-    if (!pageRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.alabama-anim', {
-        y: 20,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.04,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }, pageRef);
-    return () => ctx.revert();
-  }, []);
+  const go = (page) => (e) => {
+    if (navigate) {
+      e.preventDefault();
+      navigate(page);
+    }
+  };
 
   return (
-    <main
-      ref={pageRef}
-      className="bg-paper dark:bg-charcoal text-charcoal dark:text-[#F3F6F4] overflow-hidden"
-    >
-      {/* 1. MODERN HERO SECTION WITH ARCHITECTURAL GRID & SNAPSHOT CARD */}
-      <section className="relative pt-[calc(64px+clamp(36px,6vw,72px))] lg:pt-[calc(90px+clamp(36px,6vw,72px))] pb-[clamp(56px,7vw,96px)] px-[clamp(16px,3vw,40px)] border-b border-charcoal/12 dark:border-white/10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.05] bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:48px_48px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_75%_35%,rgba(202,251,61,0.14),transparent_70%)]"
-        />
+    <main className="tal">
+      <style>{TAL_CSS}</style>
 
-        <div className="relative z-10 w-full max-w-[1520px] mx-auto">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="alabama-anim text-[11px] font-bold tracking-[0.16em] uppercase opacity-65 mb-8 flex flex-wrap gap-2"
-          >
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('home');
-              }}
-              className="hover:text-volt-light dark:hover:text-volt"
-            >
-              Home
-            </a>
-            <span>/</span>
-            <a
-              href="/wordpress-website-development"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('usa-dir');
-              }}
-              className="hover:text-volt-light dark:hover:text-volt"
-            >
-              WordPress Website Development
-            </a>
-            <span>/</span>
-            <span className="text-volt-light dark:text-volt">Alabama</span>
-          </nav>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <div className="alabama-anim inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-charcoal/15 dark:border-white/15 bg-white/70 dark:bg-charcoal-card/80 backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-[0.2em] text-volt-light dark:text-volt mb-5">
-                <span className="w-2 h-2 rounded-full bg-volt-light dark:bg-volt animate-pulse" />
-                WORDPRESS DEVELOPER IN ALABAMA
-              </div>
-
-              <h1 className="alabama-anim text-[clamp(2.2rem,5vw,4.25rem)] font-black leading-[0.98] tracking-[-0.035em] mb-6">
-                WordPress Website Developer in Alabama for{' '}
-                <span className="text-volt-light dark:text-volt">Growing Businesses</span>
-              </h1>
-
-              <p className="alabama-anim text-base sm:text-lg leading-relaxed text-charcoal/75 dark:text-white/75 max-w-2xl mb-8">
-                Hire a freelance WordPress developer for your Alabama business, working remotely with
-                you from planning to launch. Get a website that explains your services clearly,
-                works well on phones, and makes it easy for customers to contact you.
-              </p>
-
-              <div className="alabama-anim flex flex-wrap items-center gap-4">
-                <CircleButton
-                  type="button"
-                  onClick={() => navigate('contact')}
-                  overlayClass="bg-volt-deep text-charcoal-ink"
-                  className="px-7 py-4 rounded-full bg-charcoal text-white dark:bg-volt dark:text-charcoal-ink text-xs font-extrabold uppercase tracking-[0.14em] border border-charcoal dark:border-volt"
-                >
-                  Discuss Your WordPress Project
-                </CircleButton>
-                <CircleButton
-                  type="button"
-                  onClick={() => navigate('works')}
-                  overlayClass="bg-volt text-charcoal-ink"
-                  className="px-7 py-4 rounded-full border border-charcoal/25 dark:border-white/25 text-xs font-extrabold uppercase tracking-[0.14em]"
-                >
-                  See My Work →
-                </CircleButton>
-              </div>
+      <section className="dark hero">
+        <div>
+          <div>
+            <h1>
+              WordPress Website Development in <em>Alabama</em>
+            </h1>
+            <p className="lead">
+              I build custom WordPress websites for Alabama businesses that want to attract
+              qualified inquiries, showcase their expertise and make it easier for customers to
+              take the next step.
+            </p>
+            <div className="btns">
+              <a className="btn fill" href="/contact" onClick={go('contact')}>
+                Discuss Your Project
+              </a>
+              <a className="btn" href="/works" onClick={go('works')}>
+                Explore My Work
+              </a>
             </div>
-
-            {/* Modern Glassmorphic Snapshot Card */}
-            <div className="lg:col-span-5 alabama-anim">
-              <CircleBox
-                overlayClass="bg-volt/10"
-                className="rounded-3xl border border-charcoal/12 dark:border-white/12 bg-white/85 dark:bg-charcoal-card/90 backdrop-blur-md p-7 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] hover:border-volt-light dark:hover:border-volt/50"
-              >
-                <div className="flex items-center justify-between gap-3 pb-5 border-b border-charcoal/10 dark:border-white/10">
-                  <div className="flex items-center gap-3.5">
-                    <img
-                      src="/assets/toufik-portrait.jpg"
-                      alt="Md Toufik Hasan"
-                      className="w-12 h-12 rounded-full object-cover border border-volt-light dark:border-volt"
-                    />
-                    <div>
-                      <div className="text-sm font-extrabold">Md Toufik Hasan</div>
-                      <div className="text-xs text-charcoal/60 dark:text-white/60">
-                        CMS Developer &amp; SEO Specialist
-                      </div>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-volt/20 text-[10px] font-extrabold uppercase tracking-[0.14em] text-volt-light dark:text-volt">
-                    <span className="w-1.5 h-1.5 rounded-full bg-volt-light dark:bg-volt" />
-                    Remote
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 py-5 border-b border-charcoal/10 dark:border-white/10">
-                  <div>
-                    <div className="text-2xl font-black text-volt-light dark:text-volt">3+ Yrs</div>
-                    <div className="text-xs text-charcoal/65 dark:text-white/65">
-                      CMS &amp; SEO Experience
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black text-volt-light dark:text-volt">450+</div>
-                    <div className="text-xs text-charcoal/65 dark:text-white/65">
-                      Completed Projects
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-5">
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-charcoal/50 dark:text-white/50 mb-3">
-                    CORE STACK
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {['WordPress', 'Elementor', 'ACF Pro', 'WooCommerce', 'On-Page SEO'].map(
-                      (tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 rounded-full text-[11px] font-semibold bg-paper-alt dark:bg-white/5 border border-charcoal/10 dark:border-white/10"
-                        >
-                          {tag}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
-              </CircleBox>
-            </div>
+          </div>
+          <div className="path" aria-hidden="true">
+            <div>Do you offer what I need?</div>
+            <div>Can I trust your business?</div>
+            <div>How do I get started?</div>
           </div>
         </div>
+        <ul className="tags">
+          <li>Custom WordPress Development</li>
+          <li>Mobile-First Design</li>
+          <li>SEO-Friendly Architecture</li>
+        </ul>
       </section>
 
-      {/* 2. WORDPRESS DEVELOPMENT FOR ALABAMA BUSINESSES */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 alabama-anim">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              DIRECT COLLABORATION
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-              WordPress Development for Alabama Businesses
-            </h2>
-          </div>
-
-          <div className="lg:col-span-7 alabama-anim space-y-4 text-base sm:text-[17px] leading-[1.85] text-charcoal/80 dark:text-white/80">
+      <section>
+        <div className="eyebrow">Why Your Website Matters</div>
+        <h2>Is Your Website Helping Customers Choose You?</h2>
+        <p className="lead">
+          Potential customers often visit your website with three important questions. A
+          well-planned website should answer each one quickly.
+        </p>
+        <div className="grid">
+          <div>
+            <h3>Do You Offer What I Need?</h3>
             <p>
-              I&apos;m Md Toufik Hasan, a CMS developer and digital marketing specialist based in
-              Dhaka, Bangladesh. I work remotely with business owners, including those in Alabama,
-              who need a new WordPress website or a better version of the one they have.
+              I organize your services around customer problems, making it easier for visitors to
+              identify the right solution.
             </p>
+          </div>
+          <div>
+            <h3>Can I Trust Your Business?</h3>
             <p>
-              You work directly with me. We start with what your business needs the website to do,
-              then choose the design and features that support that goal.
+              I highlight your previous projects, qualifications, authentic customer feedback and
+              relevant industry experience.
             </p>
+          </div>
+          <div>
+            <h3>How Do I Get Started?</h3>
+            <p>
+              I create clear purchasing and inquiry pathways that guide visitors toward calling,
+              requesting an estimate or exploring your services.
+            </p>
+          </div>
+        </div>
+        <div className="btns">
+          <a className="btn fill" href="/contact" onClick={go('contact')}>
+            Improve My Website
+          </a>
+        </div>
+      </section>
+
+      <section className="sage">
+        <div className="split">
+          <div>
+            <div className="eyebrow">Meet Your Developer</div>
+            <h2>Meet Your WordPress Developer</h2>
+            <p className="lead">
+              Hi, I&apos;m Md Toufik Hasan, a freelance WordPress developer and digital marketing
+              specialist based in Bangladesh, working remotely with businesses worldwide.
+            </p>
+            <p className="lead">
+              My background in website development and search optimization allows me to approach
+              projects from both a technical and marketing perspective.
+            </p>
+            <p className="lead">
+              I work directly with Alabama business owners to understand their services, customers
+              and growth objectives before planning the website.
+            </p>
+          </div>
+          <div className="box after">
+            <h3>One Developer. Direct Communication.</h3>
+            <p>
+              From our initial discussion through development and launch, you&apos;ll communicate
+              directly with the person building your website.
+            </p>
+            <p className="lead">
+              My technical expertise includes WordPress, Elementor, Advanced Custom Fields,
+              WooCommerce, custom themes and plugin development.
+            </p>
+            <div className="btns">
+              <a className="btn fill" href="/about" onClick={go('about')}>
+                More About Me
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. WHY CHOOSE WORDPRESS FOR YOUR BUSINESS? */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim max-w-3xl mb-10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              OWNERSHIP &amp; FLEXIBILITY
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-4">
-              Why Choose WordPress for Your Business?
-            </h2>
-            <p className="text-base leading-[1.75] text-charcoal/75 dark:text-white/75">
-              WordPress lets you own and manage your website without paying a developer for every
-              small text change. It works for a five-page service site and can grow into a blog,
-              booking system or online store.
+      <section>
+        <div className="eyebrow">WordPress Services</div>
+        <h2>WordPress Solutions Built Around Your Business</h2>
+        <div className="grid bento">
+          <div>
+            <h3>Custom WordPress Website Development</h3>
+            <p>
+              Get a purpose-built website with flexible functionality, professional layouts and a
+              content structure that reflects your business.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {WHY_WORDPRESS_POINTS.map((pt, i) => (
-              <CircleBox
-                key={pt.title}
-                overlayClass="bg-volt/15"
-                className="alabama-anim group rounded-2xl p-6 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt/60 hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="w-9 h-9 rounded-xl bg-paper-alt dark:bg-white/5 flex items-center justify-center text-xs font-extrabold text-volt-light dark:text-volt mb-4 group-hover:bg-volt group-hover:text-charcoal-ink transition-colors">
-                  0{i + 1}
-                </div>
-                <h3 className="text-base font-extrabold mb-2">{pt.title}</h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-charcoal/65 dark:text-white/65">
-                  {pt.desc}
-                </p>
-              </CircleBox>
-            ))}
+          <div>
+            <h3>WordPress Website Design</h3>
+            <p>
+              Create a consistent visual identity through thoughtful typography, engaging imagery
+              and responsive page layouts.
+            </p>
           </div>
-
-          <p className="alabama-anim mt-6 text-xs sm:text-sm text-charcoal/65 dark:text-white/60">
-            WordPress also needs care. Core, theme and plugin updates and regular backups keep it
-            working well.
-          </p>
+          <div>
+            <h3>Elementor Website Development</h3>
+            <p>
+              Build editable landing pages and reusable sections that allow your team to manage
+              website content independently.
+            </p>
+          </div>
+          <div>
+            <h3>WooCommerce Development</h3>
+            <p>
+              Sell products online with organized catalogs, payment integrations, shipping
+              configurations and customer-friendly purchasing experiences.
+            </p>
+          </div>
+          <div>
+            <h3>WordPress Website Redesign</h3>
+            <p>
+              Improve an outdated website with clearer messaging, modern layouts and better
+              navigation while reviewing existing SEO assets.
+            </p>
+          </div>
+          <div>
+            <h3>Custom WordPress Plugin Development</h3>
+            <p>
+              Introduce specialized functionality for business directories, quotation systems,
+              custom calculations and third-party integrations.
+            </p>
+          </div>
+          <div>
+            <h3>WordPress Speed Optimization</h3>
+            <p>
+              Address performance issues through image compression, caching, database improvements
+              and efficient resource loading.
+            </p>
+          </div>
+          <div>
+            <h3>WordPress Migration Services</h3>
+            <p>
+              Move your website between hosting providers or migrate to WordPress with backups,
+              redirect planning and post-migration testing.
+            </p>
+          </div>
+          <div>
+            <h3>WordPress Maintenance Services</h3>
+            <p>
+              Keep your website maintained through software updates, backup checks, technical
+              troubleshooting and performance monitoring.
+            </p>
+          </div>
+        </div>
+        <div className="btns">
+          <a className="btn fill" href="/skills" onClick={go('skills')}>
+            Explore My Services
+          </a>
         </div>
       </section>
 
-      {/* 4. WORDPRESS SERVICES (MODERN BENTO CARDS) */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim mb-10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              CORE CAPABILITIES
+      <section>
+        <div className="eyebrow">Industries</div>
+        <h2>Different Businesses Need Different Websites</h2>
+        <p className="lead">
+          I plan each website around how customers research, evaluate and purchase from your
+          industry.
+        </p>
+        <div className="rows">
+          <div className="row">
+            <div>
+              <small>Construction &amp; Contractors</small>
+              <h3>Turn Completed Projects Into New Opportunities</h3>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">WordPress Services</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {WP_SERVICES.map((srv) => (
-              <CircleBox
-                key={srv.num}
-                overlayClass={srv.featured ? 'bg-charcoal-ink/10' : 'bg-volt/15'}
-                className={`alabama-anim relative overflow-hidden rounded-3xl p-7 sm:p-9 transition-all duration-300 hover:-translate-y-1 ${
-                  srv.featured
-                    ? 'bg-volt text-charcoal-ink border border-volt shadow-[0_18px_45px_rgba(202,251,61,0.18)]'
-                    : 'bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt/50'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none select-none absolute -bottom-4 right-5 text-7xl font-black leading-none ${
-                    srv.featured ? 'text-charcoal-ink/10' : 'text-charcoal/[0.04] dark:text-white/[0.04]'
-                  }`}
-                >
-                  {srv.num}
-                </span>
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span
-                      className={`text-[10px] font-extrabold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full ${
-                        srv.featured
-                          ? 'bg-charcoal-ink/10 text-charcoal-ink'
-                          : 'bg-paper-alt dark:bg-white/5 text-volt-light dark:text-volt'
-                      }`}
-                    >
-                      {srv.tag}
-                    </span>
-                    <span
-                      className={`text-xs font-extrabold ${
-                        srv.featured ? 'text-charcoal-ink/65' : 'text-charcoal/40 dark:text-white/40'
-                      }`}
-                    >
-                      {srv.num}
-                    </span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">
-                    {srv.title}
-                  </h3>
-                  <p
-                    className={`text-sm sm:text-[15px] leading-relaxed ${
-                      srv.featured ? 'text-charcoal-ink/85' : 'text-charcoal/70 dark:text-white/70'
-                    }`}
-                  >
-                    {srv.desc}
-                  </p>
-                </div>
-              </CircleBox>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. SMALL BUSINESS WORDPRESS WEBSITES + WHAT YOUR WEBSITE SHOULD DO */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)] grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 alabama-anim rounded-3xl p-7 sm:p-9 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              ESSENTIALS
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-4">
-              Small Business WordPress Websites
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-charcoal/75 dark:text-white/75 mb-6">
-              A small business WordPress website does not need to be complicated. For most Alabama
-              service businesses, a strong starting point includes:
+            <p>
+              Show potential customers the quality of your work through organized project galleries,
+              detailed service pages and accessible estimate requests.
             </p>
-            <ul className="space-y-3">
-              {SMALL_BIZ_POINTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-xl px-4 py-3 bg-paper dark:bg-charcoal/60 border border-charcoal/8 dark:border-white/8 text-sm sm:text-[15px]"
-                >
-                  <span className="text-volt-light dark:text-volt font-extrabold mt-0.5">✓</span>
-                  <span className="text-charcoal/85 dark:text-white/85">{item}</span>
-                </li>
-              ))}
+            <ul>
+              <li>Residential and commercial service pages</li>
+              <li>Before-and-after project galleries</li>
+              <li>Service area information</li>
+              <li>Estimate request functionality</li>
             </ul>
           </div>
-
-          <div className="lg:col-span-6 alabama-anim rounded-3xl p-7 sm:p-9 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 flex flex-col justify-between">
+          <div className="row">
             <div>
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-                SITE STRUCTURE
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-4">
-                What Your Website Should Do
-              </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-charcoal/75 dark:text-white/75 mb-6">
-                A good business website answers a visitor&apos;s questions quickly: what you do,
-                where you work, why they can trust you and how to reach you.
-              </p>
-              <ul className="space-y-3 mb-6">
-                {WEBSITE_SHOULD_DO.map((item) => (
-                  <li
-                    key={item.label}
-                    className="flex items-start gap-3 rounded-xl px-4 py-3 bg-paper dark:bg-charcoal/60 border border-charcoal/8 dark:border-white/8 text-sm sm:text-[15px]"
-                  >
-                    <span className="text-volt-light dark:text-volt font-extrabold">•</span>
-                    <span className="text-charcoal/85 dark:text-white/85">
-                      <strong className="font-bold text-charcoal dark:text-white">
-                        {item.label}:
-                      </strong>{' '}
-                      {item.desc}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <small>Manufacturing &amp; Industrial</small>
+              <h3>Present Your Technical Capabilities Clearly</h3>
             </div>
-            <p className="text-xs sm:text-sm text-charcoal/65 dark:text-white/60 pt-4 border-t border-charcoal/10 dark:border-white/10">
-              Before we start, it helps to gather your logo, service list, photos and two or three
-              websites you like.
+            <p>
+              Help purchasing managers and commercial buyers understand your production
+              capabilities, available materials and specialized services.
             </p>
+            <ul>
+              <li>Manufacturing capability pages</li>
+              <li>Technical product catalogs</li>
+              <li>Downloadable specification documents</li>
+              <li>Commercial quotation functionality</li>
+            </ul>
           </div>
-        </div>
-      </section>
-
-      {/* 6. CUSTOM WORDPRESS DEVELOPMENT */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim mb-10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              TAILORED ENGINEERING
+          <div className="row">
+            <div>
+              <small>Local Service Businesses</small>
+              <h3>Make It Easy for Customers to Reach You</h3>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-              Custom WordPress Development
-            </h2>
+            <p>
+              Create a convenient mobile experience for customers searching for nearby service
+              providers.
+            </p>
+            <ul>
+              <li>Individual service pages</li>
+              <li>Click-to-call functionality</li>
+              <li>Business hours and coverage information</li>
+              <li>Appointment scheduling integration</li>
+            </ul>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <CircleBox
-              overlayClass="bg-volt/15"
-              className="alabama-anim rounded-3xl p-7 sm:p-9 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt/50 transition-colors"
-            >
-              <div className="inline-block px-3 py-1 rounded-full bg-paper-alt dark:bg-white/5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-volt-light dark:text-volt mb-4">
-                BESPOKE THEME
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold mb-3">Custom Theme Development</h3>
-              <p className="text-sm sm:text-[15px] leading-[1.8] text-charcoal/75 dark:text-white/75">
-                Custom WordPress theme development makes sense when a ready-made theme cannot
-                support your layout or brand, or carries many features you never use. The process
-                covers design approval, development, testing on common screen sizes, and handover. A
-                custom theme usually takes more time and budget than adapting an existing one.
-              </p>
-            </CircleBox>
-
-            <CircleBox
-              overlayClass="bg-volt/15"
-              className="alabama-anim rounded-3xl p-7 sm:p-9 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt/50 transition-colors"
-            >
-              <div className="inline-block px-3 py-1 rounded-full bg-paper-alt dark:bg-white/5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-volt-light dark:text-volt mb-4">
-                CUSTOM FUNCTIONALITY
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold mb-3">
-                Custom Plugin Development
-              </h3>
-              <p className="text-sm sm:text-[15px] leading-[1.8] text-charcoal/75 dark:text-white/75">
-                Custom WordPress plugin development adds a feature that existing plugins do not
-                handle well, such as a special calculator or a workflow unique to your business.
-                Before building, I check whether a maintained plugin already does the job. Custom
-                plugins need testing and updates over time.
-              </p>
-            </CircleBox>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. WOOCOMMERCE STORES */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 alabama-anim">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              E-COMMERCE
+          <div className="row">
+            <div>
+              <small>Retail &amp; Ecommerce</small>
+              <h3>Bring Your Products Online</h3>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-4">
-              WooCommerce Stores
-            </h2>
-            <p className="text-base leading-[1.8] text-charcoal/75 dark:text-white/75 mb-5">
-              Planning to sell online? I build WooCommerce storefronts with product pages, cart and
-              checkout set up around how you sell. Ask about your products, shipping and payment
-              needs.
+            <p>
+              Expand your customer reach with a manageable WooCommerce store designed around
+              product discovery and convenient purchasing.
             </p>
-            <p className="text-xs text-charcoal/60 dark:text-white/55">
-              Payment providers charge their own fees, and premium extensions may need yearly
-              licenses.
-            </p>
+            <ul>
+              <li>Product and category management</li>
+              <li>Secure payment integrations</li>
+              <li>Inventory management</li>
+              <li>Shipping and local pickup options</li>
+            </ul>
           </div>
-
-          <div className="lg:col-span-7 alabama-anim rounded-3xl p-7 sm:p-9 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10">
-            <h3 className="text-xl font-extrabold mb-5">What a Store Project Covers</h3>
-            <ul className="space-y-3">
-              {STORE_COVERS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-xl px-4 py-3 bg-paper dark:bg-charcoal/60 border border-charcoal/8 dark:border-white/8 text-sm sm:text-[15px]"
-                >
-                  <span className="text-volt-light dark:text-volt font-extrabold mt-0.5">✓</span>
-                  <span className="text-charcoal/85 dark:text-white/85">{item}</span>
-                </li>
-              ))}
+          <div className="row">
+            <div>
+              <small>Professional Services</small>
+              <h3>Build Confidence Before the First Conversation</h3>
+            </div>
+            <p>
+              Present your expertise, professional background and service approach through a
+              structured business website.
+            </p>
+            <ul>
+              <li>Detailed service descriptions</li>
+              <li>Team and professional profiles</li>
+              <li>Educational resource libraries</li>
+              <li>Consultation scheduling</li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* 8. SPEED, MOBILE AND ON-PAGE SEO */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim max-w-3xl mb-10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              PERFORMANCE &amp; VISIBILITY
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-4">
-              Speed, Mobile and On-Page SEO
-            </h2>
-            <p className="text-base leading-[1.75] text-charcoal/75 dark:text-white/75">
-              Many visitors will see your site on a phone first. I build layouts that adjust to small
-              screens, with readable text and buttons that are easy to tap.
+      <section className="sage">
+        <div className="eyebrow">Case Transformation</div>
+        <h2>How a Better Website Can Improve a Contractor&apos;s Sales Process</h2>
+        <p className="lead">
+          Imagine a Birmingham remodeling contractor offering kitchen renovations, bathroom
+          remodeling and complete home improvements.
+        </p>
+        <p className="lead">
+          The existing website displays every service on a single page, with limited project
+          information and no clear explanation of how to request an estimate. Here&apos;s how I
+          would restructure that experience.
+        </p>
+        <div className="two">
+          <div className="box before">
+            <h3>Before</h3>
+            <ul>
+              <li>One general services page</li>
+              <li>Unorganized project photographs</li>
+              <li>Limited information about previous work</li>
+              <li>Unclear service coverage</li>
+              <li>Generic contact button</li>
+            </ul>
+          </div>
+          <div className="box after">
+            <h3>After</h3>
+            <ul>
+              <li>Dedicated pages for each remodeling service</li>
+              <li>Project galleries organized by renovation type</li>
+              <li>Individual project descriptions</li>
+              <li>Relevant service area information</li>
+              <li>Clear estimate request options</li>
+            </ul>
+          </div>
+        </div>
+        <h3 style={{ marginTop: 48 }}>A Better Customer Journey</h3>
+        <ul className="flow">
+          <li>Search for a Service</li>
+          <li>Discover a Relevant Project</li>
+          <li>Understand the Renovation Process</li>
+          <li>Request a Project Estimate</li>
+        </ul>
+        <p className="lead">
+          This structure helps potential customers evaluate the contractor&apos;s experience and
+          communicate their requirements before the first conversation.
+        </p>
+      </section>
+
+      <section className="dark">
+        <div className="eyebrow">Portfolio</div>
+        <h2>Explore My WordPress Work</h2>
+        <p className="lead">
+          See how I approach different business challenges through custom website development.
+        </p>
+        <div className="two">
+          <div className="box work">
+            <h3>Car Express Transport</h3>
+            <p>
+              <b>Transportation &amp; Logistics</b>
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {SPEED_SEO_PILLARS.map((item) => (
-              <CircleBox
-                key={item.title}
-                overlayClass="bg-volt/15"
-                className="alabama-anim rounded-2xl p-6 sm:p-7 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt/50 transition-colors"
-              >
-                <div className="text-[11px] font-extrabold text-volt-light dark:text-volt mb-2">
-                  {item.num}
-                </div>
-                <h3 className="text-lg font-extrabold mb-2">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-charcoal/70 dark:text-white/70">
-                  {item.desc}
-                </p>
-              </CircleBox>
-            ))}
-          </div>
-
-          <p className="alabama-anim mt-6 text-xs sm:text-sm text-charcoal/60 dark:text-white/55">
-            These give your site a sound base. They do not guarantee a ranking.
-          </p>
-        </div>
-      </section>
-
-      {/* 9. WHY WORK WITH ME? */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim mb-10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              THE DIFFERENCE
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">Why Work With Me?</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {WHY_WORK_WITH_ME.map((item) => (
-              <CircleBox
-                key={item.title}
-                overlayClass="bg-volt/15"
-                className="alabama-anim rounded-2xl p-6 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt/50 transition-colors"
-              >
-                <div className="text-2xl sm:text-3xl font-black text-volt-light dark:text-volt mb-3">
-                  {item.metric}
-                </div>
-                <h3 className="text-base font-extrabold mb-2">{item.title}</h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-charcoal/70 dark:text-white/70">
-                  {item.desc}
-                </p>
-              </CircleBox>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. SELECTED WORDPRESS PROJECTS */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim flex flex-wrap items-end justify-between gap-4 mb-10">
-            <div>
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-                PROOF &amp; PORTFOLIO
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                Selected WordPress Projects
-              </h2>
-            </div>
-            <CircleButton
-              type="button"
-              onClick={() => navigate('works')}
-              overlayClass="bg-volt text-charcoal-ink"
-              className="px-5 py-2.5 rounded-full border border-charcoal/20 dark:border-white/20 text-xs font-extrabold uppercase tracking-[0.14em]"
-            >
-              See my WordPress projects →
-            </CircleButton>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SELECTED_PROJECTS.map((proj) => (
-              <CircleBox
-                as="article"
-                key={proj.name}
-                overlayClass="bg-volt/15"
-                onClick={() => navigate('works')}
-                className="alabama-anim group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-alt dark:bg-charcoal-ink">
-                  <img
-                    src={proj.image}
-                    alt={proj.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-charcoal/85 text-white text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur-sm">
-                    {proj.tag}
-                  </span>
-                </div>
-                <div className="p-6 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-lg font-extrabold mb-1.5 group-hover:text-volt-light dark:group-hover:text-volt transition-colors">
-                      {proj.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-charcoal/65 dark:text-white/65 leading-relaxed">
-                      {proj.desc}
-                    </p>
-                  </div>
-                  <span className="shrink-0 w-9 h-9 rounded-full border border-charcoal/15 dark:border-white/15 flex items-center justify-center text-sm group-hover:bg-volt group-hover:text-charcoal-ink group-hover:border-volt transition-colors">
-                    ↗
-                  </span>
-                </div>
-              </CircleBox>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11. HOW A PROJECT WORKS (CONNECTED STEPPER TIMELINE) */}
-      <section className="w-full border-b border-charcoal/12 dark:border-white/10">
-        <div className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-          <div className="alabama-anim mb-10">
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-              WORKFLOW
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">How a Project Works</h2>
-          </div>
-
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute top-9 left-8 right-8 h-px bg-charcoal/15 dark:bg-white/15"
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3.5 relative z-10">
-              {PROCESS_STEPS.map((st) => (
-                <CircleBox
-                  key={st.step}
-                  overlayClass="bg-volt/15"
-                  className="alabama-anim group rounded-2xl p-5 bg-white dark:bg-charcoal-card border border-charcoal/12 dark:border-white/10 hover:border-volt-light dark:hover:border-volt transition-colors"
-                >
-                  <div className="w-8 h-8 rounded-full bg-paper-alt dark:bg-charcoal border border-charcoal/15 dark:border-white/15 flex items-center justify-center text-[11px] font-extrabold text-volt-light dark:text-volt mb-3.5 group-hover:bg-volt group-hover:text-charcoal-ink group-hover:border-volt transition-colors">
-                    {st.step}
-                  </div>
-                  <h3 className="text-sm font-extrabold mb-1.5">{st.title}</h3>
-                  <p className="text-xs leading-relaxed text-charcoal/65 dark:text-white/65">
-                    {st.desc}
-                  </p>
-                </CircleBox>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 12. FREQUENTLY ASKED QUESTIONS (1520px Interactive Accordion) */}
-      <section className="w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,40px)] py-[clamp(48px,6vw,88px)]">
-        <div className="alabama-anim mb-8">
-          <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-volt-light dark:text-volt mb-2.5">
-            FAQ
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div className="space-y-3">
-          {FAQS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={item.q}
-                className={`alabama-anim rounded-2xl border transition-colors ${
-                  isOpen
-                    ? 'bg-white dark:bg-charcoal-card border-volt-light dark:border-volt/60'
-                    : 'bg-white dark:bg-charcoal-card border-charcoal/12 dark:border-white/10 hover:border-charcoal/25 dark:hover:border-white/25'
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-                >
-                  <span className="text-sm sm:text-base font-extrabold">{item.q}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-lg font-bold transition-transform duration-300 ${
-                      isOpen
-                        ? 'bg-volt text-charcoal-ink rotate-45'
-                        : 'bg-paper-alt dark:bg-white/10 text-charcoal dark:text-white'
-                    }`}
-                  >
-                    +
-                  </span>
-                </button>
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-6 pb-5 pt-3.5 text-xs sm:text-sm text-charcoal/75 dark:text-white/75 leading-relaxed border-t border-charcoal/8 dark:border-white/8">
-                      {item.a}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 13. READY TO TALK ABOUT YOUR WEBSITE? (Full-Width Volt CTA, No Border Radius) */}
-      <section className="w-full">
-        <div className="alabama-anim w-full bg-volt text-charcoal-ink px-6 sm:px-12 py-14 sm:py-16 text-center">
-          <h2 className="text-3xl sm:text-5xl font-black uppercase leading-[1.02] tracking-tight">
-            Ready to Talk About Your Website?
-          </h2>
-          <p className="mt-3 text-sm sm:text-base font-medium text-charcoal-ink/85 max-w-xl mx-auto">
-            Tell me about your business, your current site and what you want to improve.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <CircleButton
-              type="button"
-              onClick={() => navigate('contact')}
-              overlayClass="bg-white text-charcoal-ink"
-              className="px-8 py-3.5 rounded-full bg-charcoal-ink text-white text-xs font-extrabold uppercase tracking-[0.14em] border border-charcoal-ink"
-            >
-              Discuss Your WordPress Project
-            </CircleButton>
-          </div>
-          <div className="mt-5 text-xs sm:text-sm font-bold text-charcoal-ink/85">
-            Email:{' '}
+            <p>
+              A WordPress website designed around helping customers explore transportation services
+              and request vehicle shipping estimates.
+            </p>
+            <ul>
+              <li>Multi-step quotation calculator</li>
+              <li>Transportation route guides</li>
+              <li>Structured service pages</li>
+              <li>Local SEO implementation</li>
+            </ul>
             <a
-              href="mailto:mdtoufikhasan35@gmail.com"
-              className="underline underline-offset-4 hover:opacity-75"
-            >
-              mdtoufikhasan35@gmail.com
-            </a>{' '}
-            · WhatsApp:{' '}
-            <a
-              href="https://wa.me/8801511548165"
+              className="btn"
+              href="https://carexpresstransport.com/"
               target="_blank"
               rel="noreferrer"
-              className="underline underline-offset-4 hover:opacity-75"
             >
-              +880 1511 548165
+              View Project
             </a>
           </div>
+          <div className="box work">
+            <h3>Evolutionary Catalyst</h3>
+            <p>
+              <b>Nonprofit &amp; Community</b>
+            </p>
+            <p>
+              A content-focused WordPress platform designed to organize educational resources and
+              encourage community engagement.
+            </p>
+            <ul>
+              <li>Structured resource libraries</li>
+              <li>Educational content organization</li>
+              <li>Dialogue guides</li>
+              <li>Newsletter integration</li>
+            </ul>
+            <a
+              className="btn"
+              href="https://evolutionarycatalyst.net/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Project
+            </a>
+          </div>
+        </div>
+        <div className="btns">
+          <a className="btn fill" href="/works" onClick={go('works')}>
+            Explore My Full Portfolio
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <div className="eyebrow">Built For Growth</div>
+        <h2>A Website That Works for Your Business Every Day</h2>
+        <div className="grid">
+          <div>
+            <h3>Built for Mobile Customers</h3>
+            <p>
+              Responsive layouts, accessible navigation and convenient contact options help visitors
+              explore your business from their phones.
+            </p>
+          </div>
+          <div>
+            <h3>Easy Content Management</h3>
+            <p>
+              Editable WordPress sections allow you to publish new projects, update services and
+              manage everyday business information.
+            </p>
+          </div>
+          <div>
+            <h3>Search-Friendly Structure</h3>
+            <p>
+              Logical page hierarchy, descriptive headings and relevant internal links help
+              customers and search engines understand your website.
+            </p>
+          </div>
+          <div>
+            <h3>Performance Optimization</h3>
+            <p>
+              Efficient layouts, optimized images and controlled resource loading support faster
+              browsing experiences.
+            </p>
+          </div>
+          <div>
+            <h3>Lead Tracking</h3>
+            <p>
+              Analytics and event tracking can help you understand which pages generate calls,
+              estimate requests and other valuable customer actions.
+            </p>
+          </div>
+          <div>
+            <h3>Website Protection</h3>
+            <p>
+              Appropriate access controls, regular updates, backup procedures and security
+              configurations help protect your website.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sage">
+        <div className="eyebrow">Our Process</div>
+        <h2>From Business Goals to a Live Website</h2>
+        <ol>
+          <li>
+            <h3>Discover</h3>
+            <p>
+              We identify your most valuable services, ideal customers, competitors and website
+              objectives.
+            </p>
+          </li>
+          <li>
+            <h3>Plan</h3>
+            <p>
+              I prepare a sitemap, keyword-focused page structure and customer journey for your most
+              important services.
+            </p>
+          </li>
+          <li>
+            <h3>Design</h3>
+            <p>
+              I create visual layouts that communicate your expertise and guide visitors toward
+              meaningful actions.
+            </p>
+          </li>
+          <li>
+            <h3>Develop</h3>
+            <p>
+              I build your WordPress website, configure custom functionality and integrate the
+              necessary business tools.
+            </p>
+          </li>
+          <li>
+            <h3>Test</h3>
+            <p>
+              I review mobile responsiveness, navigation, performance, inquiry functionality and
+              essential SEO settings.
+            </p>
+          </li>
+          <li>
+            <h3>Launch</h3>
+            <p>
+              Your website goes live after approval, followed by management training and agreed
+              technical assistance.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <div className="eyebrow">Starting Points</div>
+        <h2>Choose the Right Starting Point</h2>
+        <p className="lead">
+          Every business has different requirements. I provide personalized project estimates based
+          on the functionality and level of customization you need.
+        </p>
+        <div className="plans">
+          <div className="box">
+            <h3>Small Business Website</h3>
+            <p>For local businesses establishing their online presence.</p>
+            <ul>
+              <li>Professional homepage</li>
+              <li>Individual service pages</li>
+              <li>Mobile-responsive design</li>
+              <li>Essential on-page SEO</li>
+              <li>Business contact integration</li>
+              <li>WordPress management guidance</li>
+            </ul>
+            <a className="btn" href="/contact" onClick={go('contact')}>
+              Discuss a Business Website
+            </a>
+          </div>
+          <div className="box after">
+            <span className="badge">Recommended</span>
+            <h3>Custom WordPress Website</h3>
+            <p>For established businesses requiring specialized functionality.</p>
+            <ul>
+              <li>Personalized website architecture</li>
+              <li>Custom theme development</li>
+              <li>Advanced content management</li>
+              <li>Project and resource libraries</li>
+              <li>Third-party integrations</li>
+              <li>Performance optimization</li>
+            </ul>
+            <a className="btn fill" href="/contact" onClick={go('contact')}>
+              Discuss Custom Development
+            </a>
+          </div>
+          <div className="box">
+            <h3>WooCommerce Store</h3>
+            <p>For businesses selling products online.</p>
+            <ul>
+              <li>Custom storefront design</li>
+              <li>Product and collection setup</li>
+              <li>Payment gateway integration</li>
+              <li>Shipping configuration</li>
+              <li>Inventory management</li>
+              <li>Store management training</li>
+            </ul>
+            <a className="btn" href="/contact" onClick={go('contact')}>
+              Discuss an Online Store
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="sage faq-sec">
+        <div className="eyebrow">FAQ</div>
+        <h2 style={{ marginBottom: 36 }}>
+          What Alabama Business Owners Ask Before Hiring a WordPress Developer
+        </h2>
+        <details open>
+          <summary>How much does a WordPress website cost in Alabama?</summary>
+          <p>
+            The cost depends on the number of pages, design requirements, custom functionality and
+            integrations. I provide a detailed project estimate after reviewing your business
+            requirements.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Can I hire you as a freelance WordPress developer for my Alabama business?
+          </summary>
+          <p>
+            Yes. I work remotely with businesses throughout Alabama, including Birmingham,
+            Huntsville, Montgomery, Mobile and Tuscaloosa. We collaborate through scheduled calls,
+            project previews and direct communication.
+          </p>
+        </details>
+        <details>
+          <summary>Do you build websites for contractors?</summary>
+          <p>
+            Yes. I develop contractor websites with individual service pages, project galleries,
+            service area information and estimate request functionality.
+          </p>
+        </details>
+        <details>
+          <summary>Can you create a manufacturing website with a product catalog?</summary>
+          <p>
+            Yes. I can develop searchable product catalogs, technical specification pages and
+            quotation functionality using custom WordPress content structures.
+          </p>
+        </details>
+        <details>
+          <summary>Should my business use WordPress or WooCommerce?</summary>
+          <p>
+            WordPress is suitable for service-based websites, portfolios and business information.
+            WooCommerce extends WordPress with product management, online payments and eCommerce
+            functionality.
+          </p>
+        </details>
+        <details>
+          <summary>Can you redesign my website without losing existing search rankings?</summary>
+          <p>
+            I review your current URLs, important content, backlinks and indexed pages before
+            redesigning. I also plan necessary redirects and post-launch checks to reduce SEO
+            disruption. Search rankings cannot be guaranteed.
+          </p>
+        </details>
+        <details>
+          <summary>Can I manage my website without coding experience?</summary>
+          <p>
+            Yes. I develop editable page sections using suitable WordPress tools and provide
+            practical guidance on updating your website independently.
+          </p>
+        </details>
+        <details>
+          <summary>Can you improve a slow WordPress website?</summary>
+          <p>
+            Yes. I evaluate hosting performance, plugins, database issues, images and website
+            resources before implementing appropriate improvements.
+          </p>
+        </details>
+        <details>
+          <summary>Can you add functionality to my existing WordPress website?</summary>
+          <p>
+            Yes. I can develop custom plugins, integrate external applications and introduce
+            additional features after reviewing your existing website.
+          </p>
+        </details>
+        <details>
+          <summary>How long does WordPress website development take?</summary>
+          <p>
+            A straightforward business website may take a few weeks. Larger websites involving
+            custom functionality, content migration or complex integrations require additional
+            development time.
+          </p>
+        </details>
+        <details>
+          <summary>Do you provide ongoing WordPress support?</summary>
+          <p>
+            Yes. I offer maintenance services covering updates, backup checks, performance
+            improvements, technical troubleshooting and additional development.
+          </p>
+        </details>
+      </section>
+
+      <section className="clay">
+        <div className="eyebrow">Available For New Projects</div>
+        <h2>Let&apos;s Build a Website That Supports Your Next Business Opportunity</h2>
+        <p className="lead">
+          Your website should help customers understand your services, recognize your expertise and
+          take the next step with confidence.
+        </p>
+        <p className="lead">
+          Tell me about your business, your existing website and what you want to achieve.
+          I&apos;ll help you identify the right WordPress solution for your Alabama business.
+        </p>
+        <div className="btns">
+          <a className="btn fill" href="/contact" onClick={go('contact')}>
+            Start Your Project
+          </a>
+          <a className="btn" href="/works" onClick={go('works')}>
+            View My Portfolio
+          </a>
         </div>
       </section>
     </main>
